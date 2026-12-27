@@ -1,0 +1,58 @@
+{
+  "common": {
+    "brand": "HerVoice",
+    "exit": "Exit",
+    "exitLabel": "Quick exit: leave this site now",
+    "emergency": "Emergency",
+    "language": "Language",
+    "demoBanner": "Demo version · all community posts are fictional",
+    "close": "Close",
+    "comingSoon": "This section is being built."
+  },
+  "nav": {
+    "label": "Main",
+    "home": "Home",
+    "space": "SafeSpace",
+    "hub": "Support",
+    "learn": "Learn",
+    "me": "Me"
+  },
+  "home": {
+    "title": "Speak. Connect. Be safe.",
+    "lead": "A free, anonymous place to find support, talk with peers, and learn about your rights.",
+    "continue": "Continue anonymously",
+    "haveRecovery": "I have a recovery phrase",
+    "alias": "You appear as Linh or Mya, never your real name.",
+    "mascotsAlt": "Linh, with long dark hair and a violet áo dài, beside Mya, with a hair bun, a gold flower and thanaka on her cheeks",
+    "spaceTitle": "SafeSpace",
+    "spaceDesc": "Share and ask anonymously. Every post is reviewed.",
+    "hubTitle": "Support Hub",
+    "hubDesc": "NGOs, hotlines, counselling and legal aid.",
+    "learnTitle": "Learn",
+    "learnDesc": "Plain guides on rights, relationships and safety.",
+    "disclaimer": "Peer support is not counselling, legal advice or emergency help. In danger now? Tap Emergency.",
+    "about": "About",
+    "privacy": "Privacy & Safety",
+    "guidelines": "Guidelines"
+  },
+  "emergency": {
+    "title": "Emergency contacts",
+    "lead": "If you are in immediate danger, call now.",
+    "police": "Police",
+    "ambulance": "Ambulance",
+    "child": "Child protection hotline",
+    "note": "Calls are free from any phone in Vietnam."
+  },
+  "space": { "title": "SafeSpace", "sub": "You are not alone." },
+  "hub": { "title": "Support Hub", "sub": "Organisations in Vietnam you can reach." },
+  "learn": { "title": "Learn", "sub": "Short guides, written locally." },
+  "me": {
+    "title": "Me",
+    "sub": "Your privacy settings",
+    "preferences": "Preferences",
+    "theme": "Theme",
+    "themeAuto": "Auto",
+    "themeLight": "Light",
+    "themeDark": "Dark"
+  }
+}

@@ -1,0 +1,44 @@
+"use client";
+
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { Icon, type IconName } from "./Icon";
+
+const ITEMS: { href: string; icon: IconName; key: "home" | "space" | "hub" | "learn" | "me" }[] = [
+  { href: "/", icon: "home", key: "home" },
+  { href: "/space", icon: "space", key: "space" },
+  { href: "/hub", icon: "hub", key: "hub" },
+  { href: "/learn", icon: "learn", key: "learn" },
+  { href: "/me", icon: "me", key: "me" },
+];
+
+function isActive(pathname: string, href: string) {
+  return href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(`${href}/`);
+}
+
+/** Bottom tab bar on phones, left sidebar from 900px (as in the prototype). */
+export function MainNav({ label, labels }: { label: string; labels: Record<(typeof ITEMS)[number]["key"], string> }) {
+  const pathname = usePathname();
+
+  return (
+    <nav
+      aria-label={label}
+      className="fixed inset-x-0 bottom-0 z-20 flex border-t border-bd bg-bg pb-[env(safe-area-inset-bottom)] min-[900px]:top-16 min-[900px]:right-auto min-[900px]:w-[220px] min-[900px]:flex-col min-[900px]:gap-1 min-[900px]:border-t-0 min-[900px]:border-r min-[900px]:p-3"
+    >
+      {ITEMS.map((item) => {
+        const active = isActive(pathname, item.href);
+        return (
+          <Link
+            key={item.href}
+            href={item.href}
+            aria-current={active ? "page" : undefined}
+            className="flex flex-1 flex-col items-center gap-0.5 pt-2 pb-2.5 text-[11px] text-mu no-underline aria-[current=page]:font-semibold aria-[current=page]:text-p min-[900px]:flex-none min-[900px]:flex-row min-[900px]:gap-3 min-[900px]:rounded-btn min-[900px]:px-3 min-[900px]:py-2.5 min-[900px]:text-[15px] min-[900px]:aria-[current=page]:bg-tint min-[900px]:aria-[current=page]:text-pd"
+          >
+            <Icon name={item.icon} />
+            {labels[item.key]}
+          </Link>
+        );
+      })}
+    </nav>
+  );
+}
