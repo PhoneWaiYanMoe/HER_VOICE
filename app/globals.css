@@ -1,0 +1,131 @@
+@import "tailwindcss";
+
+/* Design tokens: docs/REQUIREMENTS.md §8 (approved 2026-12-27).
+   <html data-theme="auto|light|dark"> is set on the server from a cookie,
+   so the first paint already has the right theme. */
+:root {
+  --p: #8b5bbf;
+  --pd: #5c3585;
+  --p-soft: #b9a0d6;
+  --p-softer: #d8c9ea;
+  --tint: #efe9f7;
+  --bg: #ffffff;
+  --sf: #f7f5fa;
+  --chip: #e4e0ea;
+  --track: #e8e4ee;
+  --bd: #e5e1ea;
+  --bd-strong: #cfc9d8;
+  --tx: #211a2b;
+  --tx-2: #4a4253;
+  --mu: #675f70;
+  --switch-off: #8a8194;
+  --al: #b3261e;
+  --on-p: #ffffff;
+  --on-al: #ffffff;
+  --gold: #e9b44c;
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  --p: #b48be0;
+  --pd: #d9c2f2;
+  --p-soft: #8d74ac;
+  --p-softer: #4a3a60;
+  --tint: #2a2236;
+  --bg: #15111b;
+  --sf: #1f1a27;
+  --chip: #2e2838;
+  --track: #2e2838;
+  --bd: #332c3d;
+  --bd-strong: #4a4256;
+  --tx: #f3f0f7;
+  --tx-2: #d6d0de;
+  --mu: #a69db2;
+  --switch-off: #6a6276;
+  --al: #ff8a80;
+  --on-p: #1a0b2a;
+  --on-al: #2a0a08;
+  color-scheme: dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root[data-theme="auto"] {
+    --p: #b48be0;
+    --pd: #d9c2f2;
+    --p-soft: #8d74ac;
+    --p-softer: #4a3a60;
+    --tint: #2a2236;
+    --bg: #15111b;
+    --sf: #1f1a27;
+    --chip: #2e2838;
+    --track: #2e2838;
+    --bd: #332c3d;
+    --bd-strong: #4a4256;
+    --tx: #f3f0f7;
+    --tx-2: #d6d0de;
+    --mu: #a69db2;
+    --switch-off: #6a6276;
+    --al: #ff8a80;
+    --on-p: #1a0b2a;
+    --on-al: #2a0a08;
+    color-scheme: dark;
+  }
+}
+
+@theme inline {
+  --color-p: var(--p);
+  --color-pd: var(--pd);
+  --color-p-soft: var(--p-soft);
+  --color-p-softer: var(--p-softer);
+  --color-tint: var(--tint);
+  --color-bg: var(--bg);
+  --color-sf: var(--sf);
+  --color-chip: var(--chip);
+  --color-track: var(--track);
+  --color-bd: var(--bd);
+  --color-bd-strong: var(--bd-strong);
+  --color-tx: var(--tx);
+  --color-tx-2: var(--tx-2);
+  --color-mu: var(--mu);
+  --color-switch-off: var(--switch-off);
+  --color-al: var(--al);
+  --color-on-p: var(--on-p);
+  --color-on-al: var(--on-al);
+  --color-gold: var(--gold);
+
+  --font-sans: var(--font-be-vietnam), var(--font-noto-myanmar), ui-sans-serif, system-ui, sans-serif;
+  --font-brand: var(--font-playfair), Georgia, serif;
+  --radius-btn: 12px;
+  --radius-panel: 20px;
+  --radius-badge: 6px;
+  --radius-chip: 10px;
+}
+
+body {
+  background: var(--bg);
+  color: var(--tx);
+  font-size: 15px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Burmese script needs extra line height to keep stacked marks readable. */
+:lang(my) {
+  line-height: 1.8;
+}
+
+:focus-visible {
+  outline: 3px solid var(--p);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

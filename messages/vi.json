@@ -1,0 +1,58 @@
+{
+  "common": {
+    "brand": "HerVoice",
+    "exit": "Thoát",
+    "exitLabel": "Thoát nhanh: rời trang này ngay",
+    "emergency": "Khẩn cấp",
+    "language": "Ngôn ngữ",
+    "demoBanner": "Bản demo · mọi bài viết cộng đồng đều là hư cấu",
+    "close": "Đóng",
+    "comingSoon": "Phần này đang được xây dựng."
+  },
+  "nav": {
+    "label": "Chính",
+    "home": "Trang chủ",
+    "space": "SafeSpace",
+    "hub": "Hỗ trợ",
+    "learn": "Học hỏi",
+    "me": "Tôi"
+  },
+  "home": {
+    "title": "Lên tiếng. Kết nối. An toàn.",
+    "lead": "Nơi miễn phí, ẩn danh để tìm hỗ trợ, trò chuyện cùng bạn bè đồng cảnh và tìm hiểu quyền của mình.",
+    "continue": "Tiếp tục ẩn danh",
+    "haveRecovery": "Tôi có cụm từ khôi phục",
+    "alias": "Bạn hiển thị là Linh hoặc Mya, không bao giờ là tên thật.",
+    "mascotsAlt": "Linh với mái tóc đen dài và áo dài tím, bên cạnh Mya với búi tóc, bông hoa vàng và thanaka trên má",
+    "spaceTitle": "SafeSpace",
+    "spaceDesc": "Chia sẻ và hỏi ẩn danh. Mọi bài viết đều được kiểm duyệt.",
+    "hubTitle": "Trung tâm hỗ trợ",
+    "hubDesc": "NGO, đường dây nóng, tư vấn và trợ giúp pháp lý.",
+    "learnTitle": "Học hỏi",
+    "learnDesc": "Hướng dẫn dễ hiểu về quyền, các mối quan hệ và an toàn.",
+    "disclaimer": "Hỗ trợ đồng đẳng không thay thế tư vấn, pháp lý hay cấp cứu. Đang gặp nguy hiểm? Bấm Khẩn cấp.",
+    "about": "Giới thiệu",
+    "privacy": "Quyền riêng tư & An toàn",
+    "guidelines": "Quy tắc cộng đồng"
+  },
+  "emergency": {
+    "title": "Liên hệ khẩn cấp",
+    "lead": "Nếu đang gặp nguy hiểm ngay lúc này, hãy gọi ngay.",
+    "police": "Công an",
+    "ambulance": "Cấp cứu",
+    "child": "Tổng đài bảo vệ trẻ em",
+    "note": "Gọi miễn phí từ mọi điện thoại tại Việt Nam."
+  },
+  "space": { "title": "SafeSpace", "sub": "Bạn không đơn độc." },
+  "hub": { "title": "Trung tâm hỗ trợ", "sub": "Các tổ chức tại Việt Nam bạn có thể liên hệ." },
+  "learn": { "title": "Học hỏi", "sub": "Hướng dẫn ngắn, viết cho địa phương." },
+  "me": {
+    "title": "Tôi",
+    "sub": "Cài đặt riêng tư",
+    "preferences": "Tùy chọn",
+    "theme": "Giao diện",
+    "themeAuto": "Tự động",
+    "themeLight": "Sáng",
+    "themeDark": "Tối"
+  }
+}
