@@ -13,8 +13,6 @@ export default defineConfig({
   test: {
     include: ["tests/rls/**/*.test.ts"],
     environment: "node",
-    // Vitest 5's on-disk module cache went stale after dependency installs (Day 2); the suite is small.
-    fsModuleCache: false,
     testTimeout: 30_000,
     hookTimeout: 60_000,
     fileParallelism: false,

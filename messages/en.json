@@ -84,12 +84,14 @@
     "status": {
       "pending": "Waiting for review",
       "hidden": "Hidden after reports",
-      "removed": "Removed"
+      "removed": "Removed",
+      "private": "Kept private"
     },
     "statusNote": {
       "pending": "Only you can see this until a moderator approves it.",
       "hidden": "Several people reported this. A moderator will review it.",
-      "removed": "A moderator removed this for breaking the community guidelines. Only you can see it."
+      "removed": "A moderator removed this for breaking the community guidelines. Only you can see it.",
+      "private": "A moderator read this and kept it private for your safety. You did nothing wrong. If you need help now:"
     },
     "replyCount": "Reply · {count}",
     "replies": "{count, plural, =0 {Replies} one {# reply} other {# replies}}",
@@ -130,7 +132,33 @@
       "ownPost": "You can't report your own post.",
       "alreadyReported": "You already reported this.",
       "notFound": "Not found.",
-      "failed": "Something went wrong. Please try again."
+      "failed": "Something went wrong. Please try again.",
+      "alreadyAppealed": "You already appealed this decision."
+    },
+    "reasonLabel": "Reason:",
+    "rejectReasons": {
+      "identifying_info": "Shares identifying information",
+      "hate_harassment": "Hate, harassment or threats",
+      "explicit": "Sexual or explicit content",
+      "recruiting": "Selling, recruiting, or job, travel or money offers",
+      "fake_advice": "Medical or legal claims presented as advice",
+      "spam": "Spam",
+      "off_topic": "Off topic"
+    },
+    "privateHelp": {
+      "emergency": "Emergency numbers",
+      "hub": "Support services"
+    },
+    "appeal": {
+      "open": "Appeal this decision",
+      "label": "Why should we look again? (up to 500 characters)",
+      "submit": "Send appeal",
+      "sent": "Appeal sent. An admin will review it.",
+      "status": {
+        "open": "Appeal sent · waiting for an admin",
+        "upheld": "Appeal reviewed · the decision stands",
+        "overturned": "Appeal reviewed · your post was restored"
+      }
     }
   },
   "hub": {
@@ -194,5 +222,234 @@
     "lostPhrase": "Lost your phrase? It can't be recovered, but you can start again with a new identity.",
     "signOut": "Sign out",
     "signOutHint": "On a shared phone, sign out when you finish. You'll need your phrase to come back."
+  },
+  "categories": {
+    "hotline": "Hotline",
+    "counselling": "Counselling",
+    "legal": "Legal aid",
+    "shelter": "Shelter",
+    "lgbtq": "LGBTQ+",
+    "health": "Health",
+    "migrants": "Migrants"
+  },
+  "staff": {
+    "badge": "Staff",
+    "roles": {
+      "member": "Member",
+      "moderator": "Moderator",
+      "admin": "Admin"
+    },
+    "signOut": "Sign out",
+    "nav": {
+      "label": "Staff",
+      "queue": "Review queue",
+      "appeals": "Appeals",
+      "aliases": "Suspended aliases",
+      "adminOnly": "Admin only",
+      "hub": "Support Hub entries",
+      "learn": "Learn articles",
+      "team": "Staff & roles",
+      "audit": "Audit log",
+      "settings": "Settings",
+      "needs2fa": "Verify with 2FA to use admin tools"
+    },
+    "login": {
+      "title": "Staff sign in",
+      "lead": "For HerVoice moderators and admins.",
+      "email": "Email",
+      "password": "Password",
+      "submit": "Sign in",
+      "submitting": "Signing in…",
+      "memberLink": "Not staff? Go to HerVoice"
+    },
+    "verify": {
+      "title": "Two-step verification",
+      "lead": "Enter the 6-digit code from your authenticator app.",
+      "code": "6-digit code",
+      "submit": "Verify",
+      "enrollTitle": "Set up two-step verification",
+      "enrollLead": "Admin tools need an authenticator app, such as Google Authenticator, Microsoft Authenticator or 1Password. Scan the code, then enter the 6 digits it shows.",
+      "start": "Show QR code",
+      "qrAlt": "QR code to add HerVoice to your authenticator app",
+      "secret": "Can't scan? Enter this key instead:",
+      "skip": "Continue with moderator tools only"
+    },
+    "queue": {
+      "title": "Review queue",
+      "lead": "Urgent first, then oldest first. Every action is logged.",
+      "tabs": {
+        "all": "All",
+        "urgent": "Urgent",
+        "pending": "New posts",
+        "hidden": "Reported"
+      },
+      "empty": "Nothing waiting for review.",
+      "urgentBadge": "URGENT · possible danger",
+      "newPost": "New post",
+      "newReply": "New reply",
+      "reported": "Reported · {count} reports · auto-hidden",
+      "escalated": "Escalated to admin",
+      "trusted": "trusted",
+      "newMember": "new member",
+      "progress": "{count} of {total} approvals to trusted",
+      "strikes": "{count, plural, =0 {0 strikes} one {# strike} other {# strikes}}",
+      "staffAuthor": "staff",
+      "replyTo": "Reply to:",
+      "matched": "Matched danger keywords · The author was shown the Emergency sheet automatically",
+      "reportReasons": "Report reasons:",
+      "approve": "Approve",
+      "keepPrivate": "Keep private, show help",
+      "escalate": "Escalate to admin",
+      "reject": "Reject",
+      "remove": "Remove",
+      "restore": "Restore",
+      "reasonLabel": "Reason",
+      "strike": "Add a strike",
+      "strikeHint1": "A first strike removes the post and shows the author the reason.",
+      "strikeHint2": "A second strike returns this alias to pre-review.",
+      "strikeHint3": "A third strike suspends this alias.",
+      "suspend": "Suspend alias now",
+      "suspendNote": "Only for a severe violation. Reason (no personal details)",
+      "done": "Done."
+    },
+    "appeals": {
+      "title": "Appeals",
+      "lead": "Members can appeal a removal once. An admin decides.",
+      "empty": "No open appeals.",
+      "message": "Member's message",
+      "removedFor": "Removed for:",
+      "uphold": "Keep removed",
+      "overturn": "Restore post",
+      "note": "Note to the member (optional, no personal details)",
+      "adminOnly": "Only an admin signed in with two-step verification can decide.",
+      "resolved": "Recently resolved"
+    },
+    "aliases": {
+      "title": "Suspended aliases",
+      "lead": "Aliases suspended after 3 strikes or a severe violation.",
+      "empty": "No suspended aliases.",
+      "unsuspend": "Lift suspension",
+      "since": "Suspended {date}"
+    },
+    "hub": {
+      "title": "Support Hub entries",
+      "lead": "Use only an organisation's public information unless it has agreed to more.",
+      "new": "New entry",
+      "edit": "Edit",
+      "name": "Name",
+      "description": "Description",
+      "categories": "Categories",
+      "city": "City or region",
+      "website": "Website (https://…)",
+      "phone": "Phone",
+      "verification": "Verification",
+      "verifiedHint": "Choose Verified partner only if the organisation has agreed.",
+      "lastChecked": "Last checked",
+      "empty": "No entries yet."
+    },
+    "learn": {
+      "title": "Learn articles",
+      "lead": "Short guides in plain language.",
+      "new": "New article",
+      "slug": "Web address name (a-z, 0-9, -)",
+      "category": "Category",
+      "titleField": "Title",
+      "body": "Text",
+      "bodyHint": "Plain text. Leave a blank line between paragraphs.",
+      "readMinutes": "Minutes to read",
+      "empty": "No articles yet."
+    },
+    "content": {
+      "published": "Published",
+      "draft": "Draft",
+      "sortOrder": "Order in the list",
+      "save": "Save",
+      "delete": "Delete",
+      "cancel": "Cancel",
+      "langHint": "Fill in all three languages. A missing language shows the English text with a “Not yet translated” note.",
+      "missing": "Missing: {langs}",
+      "required": "required"
+    },
+    "team": {
+      "title": "Staff & roles",
+      "lead": "Moderators review content. Admins also edit content, staff and settings, and must use two-step verification.",
+      "add": "Add a staff member",
+      "addLead": "Creates a login with a temporary password. Share it privately; it is shown only once.",
+      "email": "Email",
+      "role": "Role",
+      "create": "Create login",
+      "created": "Account created. Temporary password (shown once):",
+      "you": "you",
+      "makeModerator": "Make moderator",
+      "makeAdmin": "Make admin",
+      "removeAccess": "Remove staff access"
+    },
+    "audit": {
+      "title": "Audit log",
+      "lead": "Every staff action, newest first. No content text is stored. Kept for 12 months.",
+      "when": "When",
+      "who": "Staff",
+      "action": "Action",
+      "target": "Target",
+      "reason": "Reason",
+      "formerStaff": "Former staff",
+      "empty": "No actions yet.",
+      "actions": {
+        "approve": "Approved",
+        "reject": "Rejected",
+        "remove_strike": "Removed + strike",
+        "hide": "Hidden",
+        "restore": "Restored",
+        "keep_private": "Kept private",
+        "escalate": "Escalated",
+        "strike": "Strike",
+        "suspend": "Suspended",
+        "unsuspend": "Suspension lifted",
+        "appeal_overturn": "Appeal: restored",
+        "appeal_uphold": "Appeal: kept removed",
+        "set_role": "Role changed",
+        "insert": "Created",
+        "update": "Edited",
+        "delete": "Deleted"
+      }
+    },
+    "settings": {
+      "title": "Settings",
+      "lead": "Changes take effect immediately and are logged.",
+      "moderation": "Moderation",
+      "reportThreshold": "Reports before a post is hidden",
+      "trustThreshold": "Approved posts before an alias is trusted",
+      "limits": "Rate limits",
+      "postsPerHour": "Posts per member per hour",
+      "repliesPerHour": "Replies per member per hour",
+      "reportsPerHour": "Reports per member per hour",
+      "signupsPerHour": "New identities per hour (whole site)",
+      "save": "Save settings",
+      "saved": "Saved.",
+      "phrases": "Urgent-disclosure phrases",
+      "phrasesLead": "Posts containing any of these, in any language, go to the top of the queue, and the author sees the Emergency sheet.",
+      "phrase": "Phrase",
+      "language": "Language",
+      "addPhrase": "Add phrase",
+      "removePhrase": "Remove"
+    },
+    "errors": {
+      "invalid": "Please check the form.",
+      "signIn": "Email or password is wrong, or this isn't a staff account.",
+      "staffOnly": "Staff only.",
+      "needs2fa": "This needs an admin signed in with two-step verification.",
+      "decided": "Someone already decided on this item. Refresh the page.",
+      "urgentNoStrike": "Urgent disclosures can't get a strike.",
+      "ownRole": "You can't change your own role.",
+      "notFound": "Not found.",
+      "badCode": "That code didn't work. Check that your phone's clock is right and try again.",
+      "exists": "That already exists.",
+      "failed": "Something went wrong. Please try again."
+    }
+  },
+  "verification": {
+    "listed": "Listed",
+    "contacted": "Contacted",
+    "verified": "✓ Verified partner"
   }
 }

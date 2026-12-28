@@ -7,6 +7,8 @@ import { supabasePublicEnv } from "@/lib/supabase/env";
  * Runs before every page request:
  * 1. Generates a fresh CSP nonce (Next.js applies it to its own scripts).
  * 2. Refreshes the Supabase session cookie so Server Components see a valid JWT.
+ * 3. Sends signed-out visitors on /staff/* to the staff login. This is only the
+ *    first gate: each staff page checks the role again, and RLS enforces it.
  */
 export async function proxy(request: NextRequest) {
   const nonce = Buffer.from(crypto.randomUUID()).toString("base64");
@@ -39,7 +41,15 @@ export async function proxy(request: NextRequest) {
       },
     });
     // Validates and, if needed, refreshes the session. Do not remove.
-    await supabase.auth.getClaims();
+    const { data } = await supabase.auth.getClaims();
+
+    const path = request.nextUrl.pathname;
+    const open = path === "/staff/login";
+    if (path.startsWith("/staff") && !open && !data?.claims?.sub) {
+      const login = NextResponse.redirect(new URL("/staff/login", request.url));
+      login.headers.set("Content-Security-Policy", csp);
+      return login;
+    }
   }
 
   response.headers.set("Content-Security-Policy", csp);

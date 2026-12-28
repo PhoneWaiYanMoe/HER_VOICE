@@ -3,7 +3,7 @@ import { Be_Vietnam_Pro, Noto_Sans_Myanmar, Playfair_Display } from "next/font/g
 import { cookies } from "next/headers";
 import { NextIntlClientProvider } from "next-intl";
 import { getLocale, getTranslations } from "next-intl/server";
-import { MainNav } from "@/components/MainNav";
+import { AppFrame, MainNav } from "@/components/MainNav";
 import { THEME_COOKIE, toTheme } from "@/i18n/config";
 import "./globals.css";
 
@@ -59,7 +59,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
     >
       <body className="min-h-dvh font-sans">
         <NextIntlClientProvider>
-          <div className="pb-20 min-[900px]:pb-0 min-[900px]:pl-[220px]">{children}</div>
+          <AppFrame>{children}</AppFrame>
           <MainNav
             label={t("label")}
             labels={{ home: t("home"), space: t("space"), hub: t("hub"), learn: t("learn"), me: t("me") }}

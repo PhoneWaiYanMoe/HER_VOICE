@@ -27,6 +27,8 @@ export const postSchema = z.object({ body: body(POST_MAX), tag: z.enum(tags), la
 export const replySchema = z.object({ parentId: z.uuid(), body: body(REPLY_MAX), lang: z.enum(locales) });
 export const reportSchema = z.object({ postId: z.uuid(), reason: z.enum(reportReasons) });
 export const idSchema = z.object({ postId: z.uuid() });
+export const APPEAL_MAX = 500;
+export const appealSchema = z.object({ postId: z.uuid(), message: body(APPEAL_MAX) });
 
 /** Database error codes from migration 2 → message keys in messages/*.json (space.errors). */
 export type SpaceError =
@@ -39,6 +41,7 @@ export type SpaceError =
   | "ownPost"
   | "alreadyReported"
   | "notFound"
+  | "alreadyAppealed"
   | "failed";
 
 export function spaceErrorFor(code: string | undefined): SpaceError {

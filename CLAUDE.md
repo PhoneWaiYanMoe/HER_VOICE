@@ -33,6 +33,7 @@ npm run lint        # ESLint
 npm run build       # production build
 npx supabase db push --remote  # apply migrations to the linked Supabase project
 npm run db:types    # regenerate lib/supabase/database.types.ts after a migration
+npm run staff:create -- <email> <moderator|admin>  # create a staff login (first admin); prints a one-time password
 ```
 
 ## Rules for working in this repo

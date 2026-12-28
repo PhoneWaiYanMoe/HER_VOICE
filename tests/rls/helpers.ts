@@ -1,6 +1,7 @@
 import { randomBytes } from "node:crypto";
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import type { Database } from "@/lib/supabase/database.types";
+import { totp } from "./totp";
 
 type Client = SupabaseClient<Database>;
 
@@ -41,6 +42,15 @@ export async function makeUser(
   const { error: signInError } = await client.auth.signInWithPassword({ email, password });
   if (signInError) throw signInError;
   return { id: data.user.id, client };
+}
+
+/** Enrols a TOTP factor and verifies it, raising the session to aal2 (admin 2FA). */
+export async function withTwoFactor(user: TestUser): Promise<TestUser> {
+  const { data, error } = await user.client.auth.mfa.enroll({ factorType: "totp", friendlyName: "test" });
+  if (error) throw error;
+  const verify = await user.client.auth.mfa.challengeAndVerify({ factorId: data.id, code: totp(data.totp.secret) });
+  if (verify.error) throw verify.error;
+  return user;
 }
 
 /** Removes everything the test accounts wrote, then the accounts. */

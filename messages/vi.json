@@ -84,12 +84,14 @@
     "status": {
       "pending": "Đang chờ duyệt",
       "hidden": "Bị ẩn do báo cáo",
-      "removed": "Đã gỡ"
+      "removed": "Đã gỡ",
+      "private": "Giữ riêng tư"
     },
     "statusNote": {
       "pending": "Chỉ bạn thấy bài này cho đến khi người kiểm duyệt phê duyệt.",
       "hidden": "Nhiều người đã báo cáo bài này. Người kiểm duyệt sẽ xem xét.",
-      "removed": "Người kiểm duyệt đã gỡ bài này vì vi phạm quy tắc cộng đồng. Chỉ bạn thấy được."
+      "removed": "Người kiểm duyệt đã gỡ bài này vì vi phạm quy tắc cộng đồng. Chỉ bạn thấy được.",
+      "private": "Người kiểm duyệt đã đọc và giữ bài này riêng tư để bảo vệ bạn. Bạn không làm gì sai. Nếu bạn cần giúp ngay:"
     },
     "replyCount": "Trả lời · {count}",
     "replies": "{count, plural, =0 {Trả lời} other {# trả lời}}",
@@ -130,7 +132,33 @@
       "ownPost": "Bạn không thể báo cáo bài của chính mình.",
       "alreadyReported": "Bạn đã báo cáo nội dung này rồi.",
       "notFound": "Không tìm thấy.",
-      "failed": "Đã có lỗi xảy ra. Vui lòng thử lại."
+      "failed": "Đã có lỗi xảy ra. Vui lòng thử lại.",
+      "alreadyAppealed": "Bạn đã khiếu nại quyết định này rồi."
+    },
+    "reasonLabel": "Lý do:",
+    "rejectReasons": {
+      "identifying_info": "Tiết lộ thông tin nhận diện",
+      "hate_harassment": "Thù ghét, quấy rối hoặc đe doạ",
+      "explicit": "Nội dung tình dục hoặc phản cảm",
+      "recruiting": "Mua bán, tuyển người, hoặc mời việc, đi lại, tiền bạc",
+      "fake_advice": "Khẳng định y tế hoặc pháp lý như lời khuyên chuyên môn",
+      "spam": "Thư rác",
+      "off_topic": "Lạc chủ đề"
+    },
+    "privateHelp": {
+      "emergency": "Số khẩn cấp",
+      "hub": "Dịch vụ hỗ trợ"
+    },
+    "appeal": {
+      "open": "Khiếu nại quyết định này",
+      "label": "Vì sao chúng tôi nên xem lại? (tối đa 500 ký tự)",
+      "submit": "Gửi khiếu nại",
+      "sent": "Đã gửi khiếu nại. Quản trị viên sẽ xem xét.",
+      "status": {
+        "open": "Đã gửi khiếu nại · đang chờ quản trị viên",
+        "upheld": "Đã xem xét · giữ nguyên quyết định",
+        "overturned": "Đã xem xét · bài của bạn đã được khôi phục"
+      }
     }
   },
   "hub": {
@@ -194,5 +222,234 @@
     "lostPhrase": "Mất cụm từ? Không thể khôi phục, nhưng bạn có thể bắt đầu lại với danh tính mới.",
     "signOut": "Đăng xuất",
     "signOutHint": "Nếu dùng chung điện thoại, hãy đăng xuất khi xong. Bạn cần cụm từ để quay lại."
+  },
+  "categories": {
+    "hotline": "Đường dây nóng",
+    "counselling": "Tư vấn tâm lý",
+    "legal": "Trợ giúp pháp lý",
+    "shelter": "Nhà tạm lánh",
+    "lgbtq": "LGBTQ+",
+    "health": "Sức khoẻ",
+    "migrants": "Người di cư"
+  },
+  "staff": {
+    "badge": "Nhân sự",
+    "roles": {
+      "member": "Thành viên",
+      "moderator": "Kiểm duyệt viên",
+      "admin": "Quản trị viên"
+    },
+    "signOut": "Đăng xuất",
+    "nav": {
+      "label": "Nhân sự",
+      "queue": "Hàng chờ duyệt",
+      "appeals": "Khiếu nại",
+      "aliases": "Biệt danh bị khoá",
+      "adminOnly": "Chỉ quản trị viên",
+      "hub": "Mục Hỗ trợ",
+      "learn": "Bài viết Học hỏi",
+      "team": "Nhân sự & vai trò",
+      "audit": "Nhật ký thao tác",
+      "settings": "Cài đặt",
+      "needs2fa": "Xác minh 2 bước để dùng công cụ quản trị"
+    },
+    "login": {
+      "title": "Đăng nhập nhân sự",
+      "lead": "Dành cho kiểm duyệt viên và quản trị viên HerVoice.",
+      "email": "Email",
+      "password": "Mật khẩu",
+      "submit": "Đăng nhập",
+      "submitting": "Đang đăng nhập…",
+      "memberLink": "Không phải nhân sự? Về HerVoice"
+    },
+    "verify": {
+      "title": "Xác minh 2 bước",
+      "lead": "Nhập mã 6 số từ ứng dụng xác thực.",
+      "code": "Mã 6 số",
+      "submit": "Xác minh",
+      "enrollTitle": "Thiết lập xác minh 2 bước",
+      "enrollLead": "Công cụ quản trị cần ứng dụng xác thực như Google Authenticator, Microsoft Authenticator hoặc 1Password. Quét mã, rồi nhập 6 số hiển thị.",
+      "start": "Hiện mã QR",
+      "qrAlt": "Mã QR để thêm HerVoice vào ứng dụng xác thực",
+      "secret": "Không quét được? Nhập khoá này:",
+      "skip": "Tiếp tục chỉ với công cụ kiểm duyệt"
+    },
+    "queue": {
+      "title": "Hàng chờ duyệt",
+      "lead": "Khẩn cấp trước, rồi cũ nhất trước. Mọi thao tác đều được ghi lại.",
+      "tabs": {
+        "all": "Tất cả",
+        "urgent": "Khẩn cấp",
+        "pending": "Bài mới",
+        "hidden": "Bị báo cáo"
+      },
+      "empty": "Không có gì chờ duyệt.",
+      "urgentBadge": "KHẨN CẤP · có thể nguy hiểm",
+      "newPost": "Bài mới",
+      "newReply": "Trả lời mới",
+      "reported": "Bị báo cáo · {count} báo cáo · tự động ẩn",
+      "escalated": "Đã chuyển quản trị viên",
+      "trusted": "tin cậy",
+      "newMember": "thành viên mới",
+      "progress": "{count}/{total} lần duyệt để được tin cậy",
+      "strikes": "{count, plural, other {# lần cảnh cáo}}",
+      "staffAuthor": "nhân sự",
+      "replyTo": "Trả lời cho:",
+      "matched": "Khớp từ khoá nguy hiểm · Người viết đã tự động được hiện bảng Khẩn cấp",
+      "reportReasons": "Lý do báo cáo:",
+      "approve": "Duyệt",
+      "keepPrivate": "Giữ riêng tư, hiện trợ giúp",
+      "escalate": "Chuyển quản trị viên",
+      "reject": "Từ chối",
+      "remove": "Gỡ",
+      "restore": "Khôi phục",
+      "reasonLabel": "Lý do",
+      "strike": "Thêm một lần cảnh cáo",
+      "strikeHint1": "Cảnh cáo lần 1 gỡ bài và cho người viết thấy lý do.",
+      "strikeHint2": "Cảnh cáo lần 2 đưa biệt danh về chế độ duyệt trước.",
+      "strikeHint3": "Cảnh cáo lần 3 khoá biệt danh này.",
+      "suspend": "Khoá biệt danh ngay",
+      "suspendNote": "Chỉ dùng cho vi phạm nghiêm trọng. Lý do (không ghi thông tin cá nhân)",
+      "done": "Xong."
+    },
+    "appeals": {
+      "title": "Khiếu nại",
+      "lead": "Thành viên có thể khiếu nại một lần cho mỗi lần gỡ bài. Quản trị viên quyết định.",
+      "empty": "Không có khiếu nại đang mở.",
+      "message": "Lời nhắn của thành viên",
+      "removedFor": "Bị gỡ vì:",
+      "uphold": "Giữ nguyên",
+      "overturn": "Khôi phục bài",
+      "note": "Ghi chú cho thành viên (tuỳ chọn, không ghi thông tin cá nhân)",
+      "adminOnly": "Chỉ quản trị viên đã xác minh 2 bước mới quyết định được.",
+      "resolved": "Đã giải quyết gần đây"
+    },
+    "aliases": {
+      "title": "Biệt danh bị khoá",
+      "lead": "Biệt danh bị khoá sau 3 lần cảnh cáo hoặc vi phạm nghiêm trọng.",
+      "empty": "Không có biệt danh bị khoá.",
+      "unsuspend": "Mở khoá",
+      "since": "Bị khoá {date}"
+    },
+    "hub": {
+      "title": "Mục Hỗ trợ",
+      "lead": "Chỉ dùng thông tin công khai của tổ chức, trừ khi họ đồng ý cung cấp thêm.",
+      "new": "Mục mới",
+      "edit": "Sửa",
+      "name": "Tên",
+      "description": "Mô tả",
+      "categories": "Danh mục",
+      "city": "Thành phố hoặc khu vực",
+      "website": "Trang web (https://…)",
+      "phone": "Điện thoại",
+      "verification": "Xác minh",
+      "verifiedHint": "Chỉ chọn Đối tác đã xác minh khi tổ chức đã đồng ý.",
+      "lastChecked": "Kiểm tra lần cuối",
+      "empty": "Chưa có mục nào."
+    },
+    "learn": {
+      "title": "Bài viết Học hỏi",
+      "lead": "Hướng dẫn ngắn, ngôn ngữ dễ hiểu.",
+      "new": "Bài mới",
+      "slug": "Tên địa chỉ web (a-z, 0-9, -)",
+      "category": "Chuyên mục",
+      "titleField": "Tiêu đề",
+      "body": "Nội dung",
+      "bodyHint": "Văn bản thường. Để một dòng trống giữa các đoạn.",
+      "readMinutes": "Số phút đọc",
+      "empty": "Chưa có bài nào."
+    },
+    "content": {
+      "published": "Đã đăng",
+      "draft": "Bản nháp",
+      "sortOrder": "Thứ tự trong danh sách",
+      "save": "Lưu",
+      "delete": "Xoá",
+      "cancel": "Huỷ",
+      "langHint": "Điền đủ ba ngôn ngữ. Ngôn ngữ còn thiếu sẽ hiện bản tiếng Anh kèm ghi chú “Chưa được dịch”.",
+      "missing": "Còn thiếu: {langs}",
+      "required": "bắt buộc"
+    },
+    "team": {
+      "title": "Nhân sự & vai trò",
+      "lead": "Kiểm duyệt viên duyệt nội dung. Quản trị viên còn sửa nội dung, nhân sự, cài đặt và phải dùng xác minh 2 bước.",
+      "add": "Thêm nhân sự",
+      "addLead": "Tạo tài khoản với mật khẩu tạm thời. Hãy gửi riêng; mật khẩu chỉ hiện một lần.",
+      "email": "Email",
+      "role": "Vai trò",
+      "create": "Tạo tài khoản",
+      "created": "Đã tạo tài khoản. Mật khẩu tạm thời (chỉ hiện một lần):",
+      "you": "bạn",
+      "makeModerator": "Đặt làm kiểm duyệt viên",
+      "makeAdmin": "Đặt làm quản trị viên",
+      "removeAccess": "Gỡ quyền nhân sự"
+    },
+    "audit": {
+      "title": "Nhật ký thao tác",
+      "lead": "Mọi thao tác của nhân sự, mới nhất trước. Không lưu nội dung bài viết. Lưu trong 12 tháng.",
+      "when": "Thời gian",
+      "who": "Nhân sự",
+      "action": "Thao tác",
+      "target": "Đối tượng",
+      "reason": "Lý do",
+      "formerStaff": "Cựu nhân sự",
+      "empty": "Chưa có thao tác nào.",
+      "actions": {
+        "approve": "Đã duyệt",
+        "reject": "Đã từ chối",
+        "remove_strike": "Gỡ + cảnh cáo",
+        "hide": "Đã ẩn",
+        "restore": "Đã khôi phục",
+        "keep_private": "Giữ riêng tư",
+        "escalate": "Đã chuyển",
+        "strike": "Cảnh cáo",
+        "suspend": "Đã khoá",
+        "unsuspend": "Đã mở khoá",
+        "appeal_overturn": "Khiếu nại: khôi phục",
+        "appeal_uphold": "Khiếu nại: giữ nguyên",
+        "set_role": "Đổi vai trò",
+        "insert": "Đã tạo",
+        "update": "Đã sửa",
+        "delete": "Đã xoá"
+      }
+    },
+    "settings": {
+      "title": "Cài đặt",
+      "lead": "Thay đổi có hiệu lực ngay và được ghi lại.",
+      "moderation": "Kiểm duyệt",
+      "reportThreshold": "Số báo cáo trước khi ẩn bài",
+      "trustThreshold": "Số bài được duyệt để được tin cậy",
+      "limits": "Giới hạn tốc độ",
+      "postsPerHour": "Bài viết mỗi thành viên mỗi giờ",
+      "repliesPerHour": "Trả lời mỗi thành viên mỗi giờ",
+      "reportsPerHour": "Báo cáo mỗi thành viên mỗi giờ",
+      "signupsPerHour": "Danh tính mới mỗi giờ (toàn trang)",
+      "save": "Lưu cài đặt",
+      "saved": "Đã lưu.",
+      "phrases": "Cụm từ báo hiệu khẩn cấp",
+      "phrasesLead": "Bài có chứa bất kỳ cụm nào, ở bất kỳ ngôn ngữ nào, sẽ lên đầu hàng chờ và người viết thấy bảng Khẩn cấp.",
+      "phrase": "Cụm từ",
+      "language": "Ngôn ngữ",
+      "addPhrase": "Thêm cụm từ",
+      "removePhrase": "Xoá"
+    },
+    "errors": {
+      "invalid": "Vui lòng kiểm tra biểu mẫu.",
+      "signIn": "Email hoặc mật khẩu sai, hoặc đây không phải tài khoản nhân sự.",
+      "staffOnly": "Chỉ dành cho nhân sự.",
+      "needs2fa": "Thao tác này cần quản trị viên đã xác minh 2 bước.",
+      "decided": "Đã có người quyết định mục này. Hãy tải lại trang.",
+      "urgentNoStrike": "Không thể cảnh cáo bài báo hiệu khẩn cấp.",
+      "ownRole": "Bạn không thể đổi vai trò của chính mình.",
+      "notFound": "Không tìm thấy.",
+      "badCode": "Mã không đúng. Kiểm tra giờ trên điện thoại rồi thử lại.",
+      "exists": "Mục này đã tồn tại.",
+      "failed": "Đã có lỗi xảy ra. Vui lòng thử lại."
+    }
+  },
+  "verification": {
+    "listed": "Đã liệt kê",
+    "contacted": "Đã liên hệ",
+    "verified": "✓ Đối tác đã xác minh"
   }
 }

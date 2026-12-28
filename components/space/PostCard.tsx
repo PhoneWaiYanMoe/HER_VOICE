@@ -3,6 +3,7 @@ import { getFormatter, getTranslations } from "next-intl/server";
 import { MascotAvatar } from "@/components/Mascot";
 import { Badge } from "@/components/ui";
 import type { FeedItem, FeedPost } from "@/lib/feed";
+import { AppealForm, EmergencyLink } from "./AppealForm";
 import { DeleteButton } from "./DeleteButton";
 import { ReportButton } from "./ReportButton";
 
@@ -22,10 +23,51 @@ function Body({ item, className = "" }: { item: FeedItem; className?: string }) 
   );
 }
 
+type HiddenStatus = "pending" | "hidden" | "removed" | "private";
+const hiddenStatus = (item: FeedItem): HiddenStatus =>
+  item.keptPrivate ? "private" : (item.status as Exclude<HiddenStatus, "private">);
+
+/**
+ * Why the author's item is not public, and what they can do: the removal reason
+ * and an appeal (MOD-5, MOD-6), or for an urgent post kept private, a
+ * supportive note with help, never a violation (MOD-7).
+ */
+async function StatusDetails({ item }: { item: FeedItem }) {
+  const { t } = await labels();
+  const status = hiddenStatus(item);
+  return (
+    <div className="text-[12px] text-mu">
+      <p>{t(`statusNote.${status}`)}</p>
+      {status === "removed" && item.rejectReason && (
+        <p className="mt-1">
+          <b className="font-semibold text-tx-2">{t("reasonLabel")}</b> {t(`rejectReasons.${item.rejectReason}`)}
+        </p>
+      )}
+      {status === "private" && (
+        <div className="mt-1 flex flex-wrap gap-x-4">
+          <EmergencyLink label={t("privateHelp.emergency")} />
+          <Link href="/hub" className="inline-flex min-h-11 items-center text-[13px] font-semibold text-pd">
+            {t("privateHelp.hub")}
+          </Link>
+        </div>
+      )}
+      {status === "removed" &&
+        (item.appeal ? (
+          <p className="mt-1">
+            {t(`appeal.status.${item.appeal.status}`)}
+            {item.appeal.note && <> · {item.appeal.note}</>}
+          </p>
+        ) : (
+          <AppealForm postId={item.id} />
+        ))}
+    </div>
+  );
+}
+
 /** The member's own item that others can't see (SS-8): pending, hidden or removed. */
 export async function OwnUnpublishedCard({ item }: { item: FeedItem }) {
   const { t, when } = await labels();
-  const status = item.status as "pending" | "hidden" | "removed";
+  const status = hiddenStatus(item);
   return (
     <article className="rounded-panel bg-sf p-[18px]">
       <div className="flex items-center justify-between gap-2">
@@ -36,7 +78,7 @@ export async function OwnUnpublishedCard({ item }: { item: FeedItem }) {
         <Badge>{t(`status.${status}`)}</Badge>
       </div>
       <Body item={item} className="mt-2.5 mb-2" />
-      <p className="text-[12px] text-mu">{t(`statusNote.${status}`)}</p>
+      <StatusDetails item={item} />
       <div className="mt-1 flex justify-end">
         <DeleteButton postId={item.id} />
       </div>
@@ -133,9 +175,14 @@ export async function ReplyRow({ reply, viewer }: { reply: FeedItem; viewer: Vie
           you={isOwn ? t("you") : null}
           formerMember={t("formerMember")}
         />
-        {unpublished && <Badge>{t(`status.${reply.status as "pending" | "hidden" | "removed"}`)}</Badge>}
+        {unpublished && <Badge>{t(`status.${hiddenStatus(reply)}`)}</Badge>}
       </div>
       <Body item={reply} className="mt-2 pl-11" />
+      {unpublished && (
+        <div className="pl-11">
+          <StatusDetails item={reply} />
+        </div>
+      )}
       <div className="flex justify-end">
         {isOwn ? <DeleteButton postId={reply.id} /> : viewer.memberId && <ReportButton postId={reply.id} />}
       </div>

@@ -15,6 +15,7 @@ export type Database = {
           id: string;
           message: string;
           post_id: string;
+          resolution_note: string | null;
           resolved_at: string | null;
           resolved_by: string | null;
           status: Database["public"]["Enums"]["appeal_status"];
@@ -26,6 +27,7 @@ export type Database = {
           id?: string;
           message: string;
           post_id: string;
+          resolution_note?: string | null;
           resolved_at?: string | null;
           resolved_by?: string | null;
           status?: Database["public"]["Enums"]["appeal_status"];
@@ -36,6 +38,7 @@ export type Database = {
           id?: string;
           message?: string;
           post_id?: string;
+          resolution_note?: string | null;
           resolved_at?: string | null;
           resolved_by?: string | null;
           status?: Database["public"]["Enums"]["appeal_status"];
@@ -238,7 +241,9 @@ export type Database = {
           author_id: string | null;
           body: string;
           created_at: string;
+          escalated_at: string | null;
           id: string;
+          kept_private: boolean;
           lang: Database["public"]["Enums"]["lang_code"];
           moderated_at: string | null;
           moderated_by: string | null;
@@ -247,6 +252,7 @@ export type Database = {
           reject_reason: Database["public"]["Enums"]["reject_reason"] | null;
           report_count: number;
           status: Database["public"]["Enums"]["post_status"];
+          strike_issued: boolean;
           tag: Database["public"]["Enums"]["post_tag"] | null;
           urgent: boolean;
         };
@@ -256,7 +262,9 @@ export type Database = {
           author_id?: string | null;
           body: string;
           created_at?: string;
+          escalated_at?: string | null;
           id?: string;
+          kept_private?: boolean;
           lang: Database["public"]["Enums"]["lang_code"];
           moderated_at?: string | null;
           moderated_by?: string | null;
@@ -265,6 +273,7 @@ export type Database = {
           reject_reason?: Database["public"]["Enums"]["reject_reason"] | null;
           report_count?: number;
           status?: Database["public"]["Enums"]["post_status"];
+          strike_issued?: boolean;
           tag?: Database["public"]["Enums"]["post_tag"] | null;
           urgent?: boolean;
         };
@@ -273,7 +282,9 @@ export type Database = {
           author_id?: string | null;
           body?: string;
           created_at?: string;
+          escalated_at?: string | null;
           id?: string;
+          kept_private?: boolean;
           lang?: Database["public"]["Enums"]["lang_code"];
           moderated_at?: string | null;
           moderated_by?: string | null;
@@ -282,6 +293,7 @@ export type Database = {
           reject_reason?: Database["public"]["Enums"]["reject_reason"] | null;
           report_count?: number;
           status?: Database["public"]["Enums"]["post_status"];
+          strike_issued?: boolean;
           tag?: Database["public"]["Enums"]["post_tag"] | null;
           urgent?: boolean;
         };
@@ -489,13 +501,66 @@ export type Database = {
       };
     };
     Functions: {
+      admin_resolve_appeal: { Args: { p_appeal_id: string; p_note?: string; p_overturn: boolean }; Returns: undefined };
+      admin_set_role: {
+        Args: { p_profile_id: string; p_role: Database["public"]["Enums"]["app_role"] };
+        Returns: undefined;
+      };
+      apply_strike: { Args: { p_member: string; p_reason: string }; Returns: undefined };
+      audit: {
+        Args: { p_action: string; p_reason?: string; p_target_id: string; p_target_type: string };
+        Returns: undefined;
+      };
       delete_my_post: { Args: { p_post_id: string }; Returns: undefined };
       is_admin: { Args: Record<PropertyKey, never>; Returns: boolean };
       is_staff: { Args: Record<PropertyKey, never>; Returns: boolean };
       matches_danger_phrase: { Args: { p_body: string }; Returns: boolean };
+      mod_approve: { Args: { p_post_id: string }; Returns: undefined };
+      mod_escalate: { Args: { p_post_id: string; p_reason?: string }; Returns: undefined };
+      mod_hide: { Args: { p_post_id: string; p_reason?: string }; Returns: undefined };
+      mod_keep_private: { Args: { p_post_id: string }; Returns: undefined };
+      mod_reject: {
+        Args: { p_post_id: string; p_reason: Database["public"]["Enums"]["reject_reason"]; p_strike?: boolean };
+        Returns: undefined;
+      };
+      mod_restore: { Args: { p_post_id: string }; Returns: undefined };
+      mod_suspend: { Args: { p_member: string; p_reason: string }; Returns: undefined };
+      mod_unsuspend: { Args: { p_member: string; p_reason?: string }; Returns: undefined };
+      post_for_decision: {
+        Args: { p_allowed: Database["public"]["Enums"]["post_status"][]; p_post_id: string };
+        Returns: {
+          author_deleted_at: string | null;
+          author_id: string | null;
+          body: string;
+          created_at: string;
+          escalated_at: string | null;
+          id: string;
+          kept_private: boolean;
+          lang: Database["public"]["Enums"]["lang_code"];
+          moderated_at: string | null;
+          moderated_by: string | null;
+          parent_id: string | null;
+          published_at: string | null;
+          reject_reason: Database["public"]["Enums"]["reject_reason"] | null;
+          report_count: number;
+          status: Database["public"]["Enums"]["post_status"];
+          strike_issued: boolean;
+          tag: Database["public"]["Enums"]["post_tag"] | null;
+          urgent: boolean;
+        };
+        SetofOptions: {
+          from: "*";
+          to: "posts";
+          isOneToOne: true;
+          isSetofReturn: false;
+        };
+      };
       rate_limit: { Args: { p_default: number; p_name: string }; Returns: number };
+      require_admin: { Args: Record<PropertyKey, never>; Returns: undefined };
+      require_staff: { Args: Record<PropertyKey, never>; Returns: undefined };
       setting_int: { Args: { p_default: number; p_key: string }; Returns: number };
       signups_last_hour: { Args: Record<PropertyKey, never>; Returns: number };
+      staff_counts: { Args: Record<PropertyKey, never>; Returns: Json };
     };
     Enums: {
       app_role: "member" | "moderator" | "admin";

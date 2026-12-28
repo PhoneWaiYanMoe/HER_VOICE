@@ -99,7 +99,23 @@ Emergency numbers are **not** in the database. They're a static file in the app,
 | `audit_log` | admin | ❌ (functions only) | ❌ | ❌ |
 | `settings` / `danger_phrases` | staff | admin | admin | admin |
 
-**Staff actions** are `SECURITY DEFINER` Postgres functions (`mod_approve`, `mod_reject`, `mod_hide`, `mod_restore`, `mod_strike`, `admin_resolve_appeal`, `admin_set_role`). Each one checks the caller's role, makes the change **and** writes `audit_log` in the same transaction, so an action can never happen without being logged (MOD-8).
+**Staff actions** are `SECURITY DEFINER` Postgres functions (migration 4). Each one checks the caller's role, makes the change **and** writes `audit_log` in the same transaction, so an action can never happen without being logged (MOD-8).
+
+| Function | Who | Does |
+|---|---|---|
+| `mod_approve` | staff | pending → published; author `approved_count + 1`; at `trust_threshold` → trusted (not with 2+ strikes) |
+| `mod_reject(reason, strike)` | staff | → removed with a reason; optional strike. **Refused for urgent posts** (HV103) |
+| `mod_hide` / `mod_restore` | staff | published ↔ hidden; restore resets `report_count` |
+| `mod_keep_private` | staff | Urgent post off the feed **without** a violation: no strike, no appeal; the author sees a supportive note with Emergency and Support Hub links |
+| `mod_escalate` | staff | Flags an item for an admin |
+| `mod_suspend` / `mod_unsuspend` | staff | Severe violation, or lifting a suspension |
+| `admin_resolve_appeal(overturn, note)` | admin + 2FA | Overturning republishes the post and takes back its strike |
+| `admin_set_role` | admin + 2FA | Changes a role; never your own (no lock-out) |
+| `staff_counts` | staff | Sidebar counts |
+
+Strikes (`apply_strike`, internal): 1 = removed with reason, 2 = back to pre-moderation (`trust = new`, count reset), 3 = suspended. Admin edits to `organizations`, `articles`, `settings` and `danger_phrases` go straight to the tables (RLS `is_admin()`), and an `AFTER` trigger audits each insert, update or delete in the same transaction.
+
+**Staff sign-in (Day 3):** `/staff/login` (email + password). Admins go to `/staff/verify`: on the first sign-in they scan a QR code (Supabase MFA, TOTP), afterwards they enter a 6-digit code. Without it they keep moderator tools only, and every admin page and admin RLS policy refuses them. The proxy sends signed-out visitors on `/staff/*` to the login, each staff page re-checks the role (`requireStaff()`), and the database checks it a third time. The first admin is created with `npm run staff:create -- <email> admin`; later staff are added in `/staff/team` (temporary password shown once).
 
 **Two layers (Day 2 finding).** This Supabase project grants nothing to `anon`/`authenticated` by default, so migration 2 has explicit `GRANT`s as well as policies. Members get **column-level** insert rights only (`posts`: `parent_id, tag, lang, body`; `reports`: `post_id, reason`) and update rights only on `profiles.avatar` / `country`. Every other column is set by triggers or staff functions. A forged `status: "published"` therefore fails with a permission error before RLS is even reached.
 

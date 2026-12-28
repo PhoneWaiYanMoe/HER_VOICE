@@ -26,6 +26,10 @@ export type FeedItem = {
   urgent: boolean;
   createdAt: string;
   publishedAt: string | null;
+  rejectReason: string | null;
+  keptPrivate: boolean;
+  /** The author's own appeal on a removed item, if any (MOD-6). */
+  appeal: { status: "open" | "upheld" | "overturned"; note: string | null } | null;
 };
 
 export type FeedPost = FeedItem & { replyCount: number; latestReply: FeedItem | null };
@@ -37,7 +41,8 @@ export const feedQuerySchema = z.object({
 });
 export type FeedQuery = z.infer<typeof feedQuerySchema>;
 
-const COLUMNS = "id, parent_id, author_id, tag, lang, body, status, urgent, created_at, published_at";
+const COLUMNS =
+  "id, parent_id, author_id, tag, lang, body, status, urgent, created_at, published_at, reject_reason, kept_private";
 
 type Row = {
   id: string;
@@ -50,6 +55,8 @@ type Row = {
   urgent: boolean;
   created_at: string;
   published_at: string | null;
+  reject_reason: string | null;
+  kept_private: boolean;
 };
 
 type Supabase = Awaited<ReturnType<typeof createSupabaseServerClient>>;
@@ -74,7 +81,19 @@ function toItem(row: Row, authors: Map<string, Author>): FeedItem {
     urgent: row.urgent,
     createdAt: row.created_at,
     publishedAt: row.published_at,
+    rejectReason: row.reject_reason,
+    keptPrivate: row.kept_private,
+    appeal: null,
   };
+}
+
+/** Appeals are readable by their author only (RLS), so this returns nothing for others. */
+async function attachAppeals<T extends FeedItem>(supabase: Supabase, items: T[]): Promise<T[]> {
+  const removed = items.filter((i) => i.status === "removed").map((i) => i.id);
+  if (removed.length === 0) return items;
+  const { data } = await supabase.from("appeals").select("post_id, status, resolution_note").in("post_id", removed);
+  const byPost = new Map((data ?? []).map((a) => [a.post_id, { status: a.status, note: a.resolution_note }]));
+  return items.map((i) => ({ ...i, appeal: byPost.get(i.id) ?? null }));
 }
 
 /** Published replies per post, plus the newest one for the preview. */
@@ -141,7 +160,10 @@ export async function getFeed(
   const authors = await authorsFor(supabase, [...page, ...mineRows]);
 
   return {
-    mine: mineRows.map((r) => ({ ...toItem(r, authors), replyCount: 0, latestReply: null })),
+    mine: await attachAppeals(
+      supabase,
+      mineRows.map((r) => ({ ...toItem(r, authors), replyCount: 0, latestReply: null })),
+    ),
     posts: await withReplies(supabase, page, authors),
     nextBefore: pubRows.length > PAGE_SIZE ? (page.at(-1)?.published_at ?? null) : null,
   };
@@ -159,8 +181,12 @@ export async function getThread(id: string): Promise<{ post: FeedItem; replies: 
 
   const rows = [post as Row, ...((replies ?? []) as Row[])];
   const authors = await authorsFor(supabase, rows);
+  const [main] = await attachAppeals(supabase, [toItem(post as Row, authors)]);
   return {
-    post: toItem(post as Row, authors),
-    replies: ((replies ?? []) as Row[]).map((r) => toItem(r, authors)),
+    post: main,
+    replies: await attachAppeals(
+      supabase,
+      ((replies ?? []) as Row[]).map((r) => toItem(r, authors)),
+    ),
   };
 }
