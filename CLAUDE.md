@@ -58,7 +58,8 @@ npm run staff:create -- <email> <moderator|admin>  # create a staff login (first
 | Script injection (XSS) | React escaping + nonce-based CSP with `strict-dynamic` | `proxy.ts`, `lib/csp.ts` |
 | Clickjacking, sniffing, referrer leaks | `X-Frame-Options: DENY`, `frame-ancestors 'none'`, `nosniff`, `Referrer-Policy: no-referrer`, HSTS | `next.config.ts` |
 | CSRF | Server Actions (origin check) + `SameSite=Lax` cookies | `app/actions/` |
-| Abuser seeing the app on the phone | Quick exit via `location.replace`, Esc×2; tab disguise, neutral PWA icon (Day 4) | `lib/quick-exit.ts` |
+| Abuser seeing the app on the phone | Quick exit via `location.replace` (button, Esc×2, shake); tab disguise; auto-lock screen; neutral "Notes" PWA icon by default; settings only in httpOnly cookies | `lib/quick-exit.ts`, `lib/device.ts`, `components/AutoLock.tsx` |
+| Keeping data longer than needed | Nightly `pg_cron` purge: removed posts after 30 days, inactive members and audit logs after 12 months; members can delete their account | `purge_expired()`, `delete_account()` |
 | Vulnerable dependencies | `npm audit` in CI; Dependabot | `.github/` |
 
 ## Maintenance
@@ -66,6 +67,8 @@ npm run staff:create -- <email> <moderator|admin>  # create a staff login (first
 <!-- Expanded on Day 5. -->
 
 - **Keep Supabase awake:** free projects pause after about a week with no activity. A scheduled GitHub Action pings it (added Day 5).
+- **Retention job:** `pg_cron` runs `purge_expired()` nightly at 03:00 ICT and logs a `system_purge` row in the audit log. To check it, look for that row in `/staff/audit`.
+- **Offline page:** `public/sw.js` caches only `/offline`. If emergency numbers change in `lib/emergency.ts`, bump `CACHE` in `sw.js` so phones fetch the new page.
 - **Schema changes:** only through new files in `supabase/migrations/`, never by editing the dashboard by hand.
 - **Content:** admins edit Support Hub and Learn in `/staff` (Day 3). No deploy is needed.
 - **Path to a real pilot:**

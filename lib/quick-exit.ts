@@ -18,6 +18,33 @@ export function createDoubleEscDetector(windowMs = DOUBLE_ESC_WINDOW_MS) {
   };
 }
 
+/** A shake is this many strong jolts within the window (SAFE-1). */
+export const SHAKE_THRESHOLD = 15; // m/s², gravity removed
+export const SHAKE_JOLTS = 3;
+export const SHAKE_WINDOW_MS = 1000;
+const JOLT_GAP_MS = 120; // one physical jolt fires several events; count it once
+
+/**
+ * Returns a function to call with each motion sample (acceleration without
+ * gravity, in m/s²). It returns true once enough jolts land in the window.
+ * Walking or putting the phone down stays well under the threshold.
+ */
+export function createShakeDetector({
+  threshold = SHAKE_THRESHOLD,
+  jolts = SHAKE_JOLTS,
+  windowMs = SHAKE_WINDOW_MS,
+} = {}) {
+  let hits: number[] = [];
+  return function onMotion(now: number, x: number, y: number, z: number): boolean {
+    if (Math.hypot(x, y, z) < threshold) return false;
+    if (hits.length && now - hits[hits.length - 1] < JOLT_GAP_MS) return false;
+    hits = [...hits.filter((t) => now - t <= windowMs), now];
+    if (hits.length < jolts) return false;
+    hits = [];
+    return true;
+  };
+}
+
 /**
  * Leaves the site at once. `replace` swaps the current history entry, so
  * pressing Back does not return to HerVoice.

@@ -1,5 +1,6 @@
 "use server";
 
+import { timingSafeEqual } from "node:crypto";
 import { redirect } from "next/navigation";
 import { z } from "zod";
 import { generatePhrase, isValidPhrase, memberEmailFor, memberPasswordFor } from "@/lib/phrase";
@@ -85,4 +86,38 @@ export async function signOut(): Promise<void> {
   const supabase = await createSupabaseServerClient();
   await supabase.auth.signOut();
   redirect("/");
+}
+
+export type DeleteAccountState =
+  { status: "idle" } | { status: "error"; error: "invalid" | "wrong" | "staff" | "failed" };
+
+/**
+ * ME-3: delete the account after re-entering the recovery phrase. The phrase
+ * must map to the signed-in account's email (HMAC with the server pepper).
+ * The database function then deletes or anonymises the posts and removes the
+ * auth user, which cascades to everything else.
+ */
+export async function deleteAccount(_prev: DeleteAccountState, formData: FormData): Promise<DeleteAccountState> {
+  const input = z.string().max(200).catch("").parse(formData.get("phrase"));
+  const keepPosts = formData.get("posts") === "keep";
+  if (!isValidPhrase(input)) return { status: "error", error: "invalid" };
+
+  const supabase = await createSupabaseServerClient();
+  const { data: claims } = await supabase.auth.getClaims();
+  const email = typeof claims?.claims?.email === "string" ? claims.claims.email : "";
+  const expected = Buffer.from(memberEmailFor(input, phrasePepper()));
+  const actual = Buffer.from(email);
+  if (!email || expected.length !== actual.length || !timingSafeEqual(expected, actual)) {
+    return { status: "error", error: "wrong" };
+  }
+
+  const { error } = await supabase.rpc("delete_account", { p_keep_posts: keepPosts });
+  if (error) {
+    if (error.code === "HV009") return { status: "error", error: "staff" };
+    console.error("deleteAccount failed", error.code);
+    return { status: "error", error: "failed" };
+  }
+  // The auth user is gone; clear the session cookies on this device.
+  await supabase.auth.signOut({ scope: "local" });
+  redirect("/?deleted=1");
 }

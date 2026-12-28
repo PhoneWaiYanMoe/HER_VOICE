@@ -7,7 +7,10 @@
     "language": "Ngôn ngữ",
     "demoBanner": "Bản demo · mọi bài viết cộng đồng đều là hư cấu",
     "close": "Đóng",
-    "comingSoon": "Phần này đang được xây dựng."
+    "comingSoon": "Phần này đang được xây dựng.",
+    "notTranslated": "Chưa được dịch",
+    "cancel": "Huỷ",
+    "footer": "Chân trang"
   },
   "nav": {
     "label": "Chính",
@@ -33,7 +36,8 @@
     "disclaimer": "Hỗ trợ đồng đẳng không thay thế tư vấn, pháp lý hay cấp cứu. Đang gặp nguy hiểm? Bấm Khẩn cấp.",
     "about": "Giới thiệu",
     "privacy": "Quyền riêng tư & An toàn",
-    "guidelines": "Quy tắc cộng đồng"
+    "guidelines": "Quy tắc cộng đồng",
+    "deleted": "Tài khoản của bạn đã được xoá. Cảm ơn bạn đã đồng hành cùng HerVoice."
   },
   "emergency": {
     "title": "Liên hệ khẩn cấp",
@@ -41,7 +45,9 @@
     "police": "Công an",
     "ambulance": "Cấp cứu",
     "child": "Tổng đài bảo vệ trẻ em",
-    "note": "Gọi miễn phí từ mọi điện thoại tại Việt Nam."
+    "note": "Gọi miễn phí từ mọi điện thoại tại Việt Nam.",
+    "social": "Tổng đài trợ giúp xã hội",
+    "noteOther": "Số điện thoại lấy từ nguồn công khai. Đối tác sẽ xác nhận trước khi ra mắt."
   },
   "space": {
     "title": "SafeSpace",
@@ -163,11 +169,45 @@
   },
   "hub": {
     "title": "Trung tâm hỗ trợ",
-    "sub": "Các tổ chức tại Việt Nam bạn có thể liên hệ."
+    "sub": "Các tổ chức tại Việt Nam bạn có thể liên hệ.",
+    "searchLabel": "Tìm dịch vụ",
+    "searchPlaceholder": "Tìm dịch vụ…",
+    "search": "Tìm",
+    "filterLabel": "Lọc theo danh mục",
+    "all": "Tất cả",
+    "callHotline": "Gọi đường dây nóng",
+    "call": "Gọi",
+    "website": "Trang web",
+    "save": "Lưu {name}",
+    "unsave": "Bỏ lưu {name}",
+    "checked": "Kiểm tra {date}",
+    "awaiting": "đang chờ phản hồi",
+    "publicInfo": "thông tin công khai",
+    "confirmed": "Đối tác xác nhận {date}",
+    "results": "{count, plural, other {# dịch vụ}}",
+    "empty": "Không có dịch vụ phù hợp. Hãy thử từ khác hoặc danh mục khác.",
+    "emptyAll": "Các dịch vụ đang được bổ sung. Đang gặp nguy hiểm? Bấm Khẩn cấp.",
+    "clear": "Xoá tìm kiếm",
+    "legendTitle": "Cách chúng tôi kiểm tra dịch vụ",
+    "legendLabel": "Ý nghĩa các nhãn",
+    "legendListed": "Đã liệt kê: chỉ dựa trên thông tin công khai.",
+    "legendContacted": "Đã liên hệ: chúng tôi đã liên lạc và đang chờ phản hồi.",
+    "legendVerified": "Đối tác đã xác minh: tổ chức đã xác nhận thông tin với chúng tôi."
   },
   "learn": {
     "title": "Học hỏi",
-    "sub": "Hướng dẫn ngắn, viết cho địa phương."
+    "sub": "Hướng dẫn ngắn, viết cho địa phương.",
+    "minutes": "{n} phút đọc",
+    "back": "Tất cả hướng dẫn",
+    "save": "Lưu hướng dẫn",
+    "saved": "Đã lưu",
+    "empty": "Sắp có thêm hướng dẫn.",
+    "pinned": "Hướng dẫn an toàn",
+    "traces": {
+      "category": "An toàn thiết bị",
+      "title": "Xoá dấu vết",
+      "body": "Nếu có người khác kiểm tra điện thoại hoặc máy tính của bạn, các bước dưới đây giúp việc bạn vào HerVoice khó bị phát hiện hơn. Không bước nào gỡ được phần mềm theo dõi. Nếu bạn nghĩ điện thoại đang bị theo dõi, hãy dùng một thiết bị họ không đụng tới được, như điện thoại của bạn bè hoặc máy tính ở thư viện.\n\n## Dùng chế độ duyệt riêng tư\n\n- Chrome: bấm ⋮, rồi chọn Thẻ ẩn danh mới.\n- Safari trên iPhone: bấm nút thẻ, rồi chọn Riêng tư.\n- Thẻ riêng tư không lưu lịch sử hay cookie sau khi đóng. Mỗi lần vào, bạn sẽ cần cụm từ khôi phục.\n\n## Xoá lịch sử trong Chrome\n\n- Android: bấm ⋮ › Lịch sử › Xoá dữ liệu duyệt web. Chọn khoảng thời gian, đánh dấu Lịch sử duyệt web và Cookie và dữ liệu trang web, rồi bấm Xoá dữ liệu.\n- Máy tính: nhấn Ctrl+H (Cmd+Y trên Mac), rồi chọn Xoá dữ liệu duyệt web.\n- Chỉ xoá trang này: mở Lịch sử, tìm HerVoice và xoá các mục đó.\n\n## Xoá lịch sử trong Safari trên iPhone\n\n- Mở Cài đặt › Ứng dụng › Safari › Xoá lịch sử và dữ liệu trang web. Trên iPhone đời cũ: Cài đặt › Safari.\n- Chỉ xoá trang này: trong Safari, bấm biểu tượng quyển sách › Lịch sử, rồi vuốt sang trái trên các mục.\n\n## Những chỗ khác cần kiểm tra\n\n- Dấu trang, đường dẫn đã lưu và biểu tượng trên màn hình chính. HerVoice khi cài đặt sẽ hiện tên \"Notes\" trừ khi bạn đổi.\n- Bàn phím có thể gợi ý những từ bạn đã gõ ở đây. Bạn có thể đặt lại từ đã học trong cài đặt bàn phím.\n- Ảnh chụp màn hình và tệp đã tải.\n- Tài khoản Google hoặc Apple đang đăng nhập có thể đồng bộ lịch sử sang thiết bị khác.\n\n## Trước khi đặt điện thoại xuống\n\nĐăng xuất trong mục Tôi nếu dùng chung điện thoại. Nếu có người đến gần, bấm Thoát hoặc nhấn Esc hai lần."
+    }
   },
   "me": {
     "title": "Tôi",
@@ -178,7 +218,47 @@
     "themeLight": "Sáng",
     "themeDark": "Tối",
     "identity": "Danh tính của bạn",
-    "noIdentity": "Bạn chưa có danh tính trên thiết bị này."
+    "noIdentity": "Bạn chưa có danh tính trên thiết bị này.",
+    "statusTrusted": "Ẩn danh · thành viên tin cậy",
+    "statusNew": "Ẩn danh · thành viên mới",
+    "statusSuspended": "Ẩn danh · tạm dừng đăng bài",
+    "statPosts": "Bài viết",
+    "statSaved": "Đã lưu",
+    "statContacts": "Liên hệ",
+    "savedTitle": "Đã lưu",
+    "savedEmpty": "Chưa lưu gì. Bấm biểu tượng dấu trang ở một dịch vụ hoặc hướng dẫn.",
+    "savedServices": "Dịch vụ",
+    "savedGuides": "Hướng dẫn",
+    "safety": "An toàn thiết bị",
+    "quickExit": "Thoát nhanh",
+    "quickExitDesc": "Nút Thoát, nhấn Esc hai lần, hoặc lắc điện thoại",
+    "tryIt": "Thử ngay",
+    "shakeEnable": "Bật lắc để thoát",
+    "shakeOn": "Đã bật lắc để thoát",
+    "disguise": "Ngụy trang thẻ trình duyệt",
+    "disguiseDesc": "Thẻ hiện \"Ghi chú\" với biểu tượng đơn giản",
+    "autolock": "Tự khoá sau 5 phút",
+    "autolockDesc": "Hiện màn hình trống khi không dùng",
+    "appIcon": "Ứng dụng đã cài",
+    "appIconDesc": "Tên và biểu tượng trên màn hình chính",
+    "appIconNeutral": "Notes",
+    "appIconBranded": "HerVoice",
+    "safetyNote": "Thoát nhanh rời trang ngay lập tức và không thể quay lại bằng nút Back. Nó không xoá được lịch sử trình duyệt hay chặn phần mềm theo dõi.",
+    "tracesLink": "Cách xoá dấu vết",
+    "country": "Số khẩn cấp cho",
+    "countryDesc": "Nơi bạn đang ở, không phải ngôn ngữ của bạn",
+    "account": "Tài khoản",
+    "deleteAccount": "Xoá tài khoản",
+    "deleteNote": "Khi xoá, bạn cần nhập cụm từ khôi phục. Bạn chọn xoá bài viết hay giữ lại dưới tên \"Cựu thành viên\".",
+    "deleteTitle": "Xoá tài khoản của bạn",
+    "deleteLead": "Không thể hoàn tác. Bí danh, mục đã lưu, báo cáo và cụm từ khôi phục của bạn sẽ bị xoá vĩnh viễn.",
+    "postsLegend": "Bài viết và trả lời của bạn",
+    "postsDelete": "Xoá luôn",
+    "postsKeep": "Giữ các bài đã đăng dưới tên \"Cựu thành viên\"",
+    "confirmDelete": "Xoá tài khoản của tôi",
+    "deleting": "Đang xoá…",
+    "errorWrong": "Đó không phải cụm từ khôi phục của tài khoản này.",
+    "errorStaff": "Tài khoản nhân viên do quản trị viên xoá."
   },
   "identity": {
     "step": "Bước {n}/2",
@@ -410,8 +490,10 @@
         "set_role": "Đổi vai trò",
         "insert": "Đã tạo",
         "update": "Đã sửa",
-        "delete": "Đã xoá"
-      }
+        "delete": "Đã xoá",
+        "system_purge": "Dọn dẹp hằng đêm"
+      },
+      "system": "Hệ thống"
     },
     "settings": {
       "title": "Cài đặt",
@@ -451,5 +533,103 @@
     "listed": "Đã liệt kê",
     "contacted": "Đã liên hệ",
     "verified": "✓ Đối tác đã xác minh"
+  },
+  "countries": {
+    "VN": "Việt Nam",
+    "TH": "Thái Lan",
+    "MM": "Myanmar"
+  },
+  "lock": {
+    "title": "Ghi chú",
+    "empty": "Không có ghi chú",
+    "continue": "Tiếp tục"
+  },
+  "disguise": {
+    "tabTitle": "Ghi chú"
+  },
+  "offline": {
+    "title": "Bạn đang ngoại tuyến",
+    "lead": "Số khẩn cấp vẫn gọi được khi không có mạng."
+  },
+  "about": {
+    "sub": "Vì sao có HerVoice và HerVoice dành cho ai.",
+    "problem": {
+      "title": "Vấn đề",
+      "body": "Nhiều phụ nữ và người LGBTQ+ ở Việt Nam gặp bạo lực, quấy rối hoặc phân biệt đối xử nhưng không lên tiếng. Tìm kiếm giúp đỡ có vẻ rủi ro: có thể bị người khác phát hiện, dịch vụ khó tìm, và phần lớn thông tin chỉ có bằng tiếng Việt hoặc tiếng Anh. Người di cư Myanmar gặp những rào cản tương tự, bằng một ngôn ngữ mà rất ít dịch vụ sử dụng."
+    },
+    "who": {
+      "title": "Dành cho ai",
+      "body": "- Phụ nữ và trẻ em gái tại Việt Nam\n- Người LGBTQ+\n- Người di cư Myanmar sống và làm việc tại Việt Nam\n- Bất kỳ ai đang hỗ trợ bạn bè hoặc người thân"
+    },
+    "what": {
+      "title": "HerVoice làm gì",
+      "body": "HerVoice miễn phí và ẩn danh. Bạn không bao giờ phải cung cấp tên, email hay số điện thoại. Chia sẻ và hỏi đáp trong SafeSpace, nơi bài viết được duyệt trước khi người khác thấy. Tìm tổ chức phi chính phủ, đường dây nóng và trợ giúp pháp lý trong Trung tâm hỗ trợ. Đọc hướng dẫn ngắn bằng tiếng Anh, tiếng Việt và tiếng Myanmar."
+    },
+    "impact": {
+      "title": "Tác động chúng tôi hướng tới",
+      "body": "- Nhiều người tìm đến dịch vụ hỗ trợ sớm hơn, trước khi sự việc trở thành khẩn cấp\n- Hỗ trợ đồng đẳng an toàn, vì người kiểm duyệt duyệt bài viết\n- Dịch vụ dễ tìm, kèm nhãn trung thực về mức độ chúng tôi đã kiểm tra"
+    },
+    "model": {
+      "title": "Cách duy trì miễn phí",
+      "body": "HerVoice sẽ luôn miễn phí cho những người mà nó phục vụ, và chi phí vận hành được thiết kế ở mức thấp. Chúng tôi dự định trang trải bằng tài trợ và hợp tác với các tổ chức phi chính phủ và tổ chức quốc tế, tài trợ từ chương trình trách nhiệm xã hội của doanh nghiệp, và công cụ trả phí cho tổ chức đối tác, như danh sách đã xác minh và báo cáo ẩn danh về nhu cầu mà người dùng nêu ra."
+    },
+    "team": {
+      "title": "Đội ngũ",
+      "body": "HerVoice được xây dựng bởi một nhóm sinh viên cho một cuộc thi khởi nghiệp kinh doanh cấp quốc gia tại Việt Nam. Đây là bản demo: bài viết cộng đồng là hư cấu, và thông tin dịch vụ sẽ được xác nhận với từng tổ chức trước khi ra mắt chính thức."
+    }
+  },
+  "privacy": {
+    "sub": "Chúng tôi lưu gì, không bao giờ lưu gì, và lưu trong bao lâu.",
+    "stored": {
+      "title": "Chúng tôi lưu",
+      "body": "- Bí danh của bạn (như \"Linh #1234\") và nhân vật bạn chọn\n- Cụm từ khôi phục, chỉ dưới dạng mã băm không thể chuyển ngược lại thành chữ\n- Bài viết, trả lời, báo cáo, kháng nghị và mục đã lưu của bạn\n- Mức tin cậy và các lần cảnh cáo, dùng cho việc kiểm duyệt"
+    },
+    "never": {
+      "title": "Chúng tôi không bao giờ thu thập",
+      "body": "- Tên, email hay số điện thoại của bạn\n- Địa chỉ IP hay vị trí của bạn\n- Danh bạ, ảnh hay mã định danh thiết bị\n- Cookie quảng cáo hay theo dõi. Không có công cụ theo dõi của bên thứ ba."
+    },
+    "device": {
+      "title": "Trên thiết bị của bạn",
+      "body": "Chỉ có các cookie cài đặt nhỏ: phiên đăng nhập, ngôn ngữ, giao diện, quốc gia và cài đặt an toàn. Không có bài viết, bản nháp hay lịch sử nào được giữ trên điện thoại. Ứng dụng lưu một trang ngoại tuyến có số khẩn cấp."
+    },
+    "retention": {
+      "title": "Lưu trong bao lâu",
+      "body": "- Bài viết bị gỡ sẽ bị xoá sau 30 ngày.\n- Tài khoản không hoạt động trong 12 tháng sẽ bị xoá.\n- Nhật ký kiểm duyệt được giữ 12 tháng rồi xoá.\n- Bạn có thể xoá tài khoản bất cứ lúc nào trong mục Tôi, và chọn xoá bài viết hay giữ lại dưới tên \"Cựu thành viên\"."
+    },
+    "moderation": {
+      "title": "Kiểm duyệt",
+      "body": "Bài viết của thành viên mới được người kiểm duyệt xem trước khi người khác thấy. Người kiểm duyệt chỉ thấy bí danh và bài viết, không bao giờ biết bạn là ai. Mọi thao tác của nhân viên đều được ghi vào nhật ký, và tài khoản nhân viên phải đăng nhập hai bước."
+    },
+    "limits": {
+      "title": "Những điều chúng tôi không làm được",
+      "body": "- Thoát nhanh không xoá được lịch sử trình duyệt hay chặn phần mềm theo dõi. Đọc \"Xoá dấu vết\" trong mục Học hỏi.\n- Chúng tôi không phải dịch vụ khẩn cấp. Nếu đang gặp nguy hiểm, bấm Khẩn cấp.\n- Hỗ trợ đồng đẳng không phải tư vấn tâm lý hay tư vấn pháp lý."
+    },
+    "law": {
+      "title": "Quyền của bạn",
+      "body": "HerVoice được thiết kế theo tinh thần Nghị định 13/2023/NĐ-CP về bảo vệ dữ liệu cá nhân: thu thập ít nhất có thể, giải thích rõ những gì được lưu, và cho phép bạn xoá."
+    }
+  },
+  "guidelines": {
+    "sub": "Cùng giữ SafeSpace an toàn cho mọi người.",
+    "rules": {
+      "title": "Quy tắc",
+      "body": "- Không đưa thông tin nhận dạng của bạn hay người khác: không tên, số điện thoại, địa chỉ, nơi làm việc hay ảnh.\n- Không thù ghét, quấy rối hay đe doạ.\n- Không nội dung tình dục hay khiêu dâm.\n- Không mua bán, tuyển người, hay mời chào việc làm, du lịch hoặc tiền bạc. Đây là thủ đoạn buôn người phổ biến.\n- Không đưa nhận định y tế hay pháp lý như lời khuyên chuyên môn. Hãy chia sẻ trải nghiệm của chính bạn."
+    },
+    "review": {
+      "title": "Cách duyệt bài",
+      "body": "Bài viết của thành viên mới chờ người kiểm duyệt. Sau vài bài được duyệt, bạn trở thành thành viên tin cậy và bài viết hiện ngay. Ai cũng có thể báo cáo bài viết. Sau nhiều lượt báo cáo, bài sẽ bị ẩn cho đến khi người kiểm duyệt xem xét."
+    },
+    "strikes": {
+      "title": "Cảnh cáo",
+      "body": "Khi bài viết vi phạm quy tắc, người kiểm duyệt sẽ gỡ bài và cho bạn biết quy tắc nào. Vi phạm nghiêm trọng hoặc lặp lại sẽ bị cảnh cáo. Với 2 lần cảnh cáo, bài viết của bạn sẽ được duyệt lại từ đầu; với 3 lần, bạn bị tạm dừng đăng bài."
+    },
+    "appeals": {
+      "title": "Kháng nghị",
+      "body": "Nếu bạn nghĩ quyết định chưa đúng, bạn có thể kháng nghị một lần từ bài viết bị gỡ. Quản trị viên sẽ xem xét. Nếu họ đồng ý với bạn, lần cảnh cáo sẽ được xoá."
+    },
+    "danger": {
+      "title": "Nếu bạn đang gặp nguy hiểm",
+      "body": "Nếu bạn viết rằng mình đang gặp nguy hiểm, bài sẽ không được đăng công khai. Chúng tôi hiện ngay số khẩn cấp và người kiểm duyệt sẽ đọc riêng. Nếu có thể, hãy gọi các số trong mục Khẩn cấp."
+    }
   }
 }

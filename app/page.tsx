@@ -3,10 +3,15 @@ import { getTranslations } from "next-intl/server";
 import { AppHeader } from "@/components/AppHeader";
 import { DemoBanner } from "@/components/DemoBanner";
 import { Icon, type IconName } from "@/components/Icon";
+import { InfoFooter } from "@/components/InfoFooter";
 import { HomeIllustration } from "@/components/Mascot";
 
-export default async function HomePage() {
-  const t = await getTranslations("home");
+export default async function HomePage({
+  searchParams,
+}: {
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
+}) {
+  const [t, { deleted }] = await Promise.all([getTranslations("home"), searchParams]);
   const pillars: { href: string; icon: IconName; title: string; desc: string }[] = [
     { href: "/space", icon: "space", title: t("spaceTitle"), desc: t("spaceDesc") },
     { href: "/hub", icon: "hub", title: t("hubTitle"), desc: t("hubDesc") },
@@ -20,6 +25,11 @@ export default async function HomePage() {
       <div className="mx-auto max-w-[760px]">
         <HomeIllustration alt={t("mascotsAlt")} />
         <main className="px-5 pt-7 pb-6">
+          {deleted === "1" && (
+            <p role="status" className="mb-5 rounded-panel bg-tint p-4 text-[14px] text-tx-2">
+              {t("deleted")}
+            </p>
+          )}
           <h1 className="mb-3 text-[38px] font-semibold leading-[1.12] tracking-[-0.035em]">{t("title")}</h1>
           <p className="mb-6 text-base text-mu">{t("lead")}</p>
 
@@ -59,17 +69,7 @@ export default async function HomePage() {
           </ul>
 
           <p className="mb-4 text-[13px] text-tx-2">{t("disclaimer")}</p>
-          <nav aria-label="Footer" className="flex flex-wrap gap-x-5 gap-y-1 text-[13px]">
-            <Link href="/about" className="text-pd">
-              {t("about")}
-            </Link>
-            <Link href="/privacy" className="text-pd">
-              {t("privacy")}
-            </Link>
-            <Link href="/guidelines" className="text-pd">
-              {t("guidelines")}
-            </Link>
-          </nav>
+          <InfoFooter />
         </main>
       </div>
     </>

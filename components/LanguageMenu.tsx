@@ -7,7 +7,8 @@ export const LOCALE_NAMES: Record<Locale, string> = { en: "English", vi: "Tiến
 /** Globe button with a pop-up list. Works without JavaScript (<details> + form). */
 export function LanguageMenu({ current, label }: { current: Locale; label: string }) {
   return (
-    <details className="relative">
+    // Keyed on the value so the menu closes after a choice re-renders the page.
+    <details key={current} className="relative">
       <summary
         aria-label={label}
         className="grid size-11 cursor-pointer list-none place-items-center rounded-btn text-mu [&::-webkit-details-marker]:hidden"

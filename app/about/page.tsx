@@ -1,7 +1,9 @@
 import { getTranslations } from "next-intl/server";
-import { SectionPage } from "@/components/SectionPage";
+import { InfoPage } from "@/components/InfoPage";
 
 export default async function AboutPage() {
   const t = await getTranslations("home");
-  return <SectionPage title={t("about")} />;
+  return (
+    <InfoPage namespace="about" title={t("about")} sections={["problem", "who", "what", "impact", "model", "team"]} />
+  );
 }

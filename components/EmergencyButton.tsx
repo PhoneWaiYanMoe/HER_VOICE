@@ -21,7 +21,7 @@ type Labels = {
 };
 
 /** Emergency button + sheet. Uses the native <dialog> for focus trapping and Esc. */
-export function EmergencyButton({ labels, numbers }: { labels: Labels; numbers: EmergencyLine[] }) {
+export function EmergencyButton({ labels, numbers }: { labels: Labels; numbers: readonly EmergencyLine[] }) {
   const dialogRef = useRef<HTMLDialogElement>(null);
 
   useEffect(() => {

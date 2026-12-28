@@ -7,7 +7,10 @@
     "language": "Language",
     "demoBanner": "Demo version · all community posts are fictional",
     "close": "Close",
-    "comingSoon": "This section is being built."
+    "comingSoon": "This section is being built.",
+    "notTranslated": "Not yet translated",
+    "cancel": "Cancel",
+    "footer": "Footer"
   },
   "nav": {
     "label": "Main",
@@ -33,7 +36,8 @@
     "disclaimer": "Peer support is not counselling, legal advice or emergency help. In danger now? Tap Emergency.",
     "about": "About",
     "privacy": "Privacy & Safety",
-    "guidelines": "Guidelines"
+    "guidelines": "Guidelines",
+    "deleted": "Your account was deleted. Thank you for being part of HerVoice."
   },
   "emergency": {
     "title": "Emergency contacts",
@@ -41,7 +45,9 @@
     "police": "Police",
     "ambulance": "Ambulance",
     "child": "Child protection hotline",
-    "note": "Calls are free from any phone in Vietnam."
+    "note": "Calls are free from any phone in Vietnam.",
+    "social": "Social assistance hotline",
+    "noteOther": "Numbers are from public sources. Partners confirm them before launch."
   },
   "space": {
     "title": "SafeSpace",
@@ -163,11 +169,45 @@
   },
   "hub": {
     "title": "Support Hub",
-    "sub": "Organisations in Vietnam you can reach."
+    "sub": "Organisations in Vietnam you can reach.",
+    "searchLabel": "Search services",
+    "searchPlaceholder": "Search services…",
+    "search": "Search",
+    "filterLabel": "Filter by category",
+    "all": "All",
+    "callHotline": "Call hotline",
+    "call": "Call",
+    "website": "Website",
+    "save": "Save {name}",
+    "unsave": "Remove {name} from saved",
+    "checked": "Checked {date}",
+    "awaiting": "awaiting reply",
+    "publicInfo": "public info",
+    "confirmed": "Confirmed by partner {date}",
+    "results": "{count, plural, one {# service} other {# services}}",
+    "empty": "No services match. Try another word or category.",
+    "emptyAll": "Services are being added. In danger now? Tap Emergency.",
+    "clear": "Clear search",
+    "legendTitle": "How we check services",
+    "legendLabel": "What the badges mean",
+    "legendListed": "Listed: from public information only.",
+    "legendContacted": "Contacted: we reached out and are waiting for a reply.",
+    "legendVerified": "Verified partner: the organisation confirmed its details with us."
   },
   "learn": {
     "title": "Learn",
-    "sub": "Short guides, written locally."
+    "sub": "Short guides, written locally.",
+    "minutes": "{n} min read",
+    "back": "All guides",
+    "save": "Save guide",
+    "saved": "Saved",
+    "empty": "More guides are on the way.",
+    "pinned": "Safety guide",
+    "traces": {
+      "category": "Device safety",
+      "title": "Clear your traces",
+      "body": "If someone else checks your phone or computer, these steps make your visit to HerVoice harder to find. Nothing here can remove spyware. If you think your phone is being watched, use a device they can't touch, like a friend's phone or a library computer.\n\n## Use private browsing\n\n- Chrome: tap ⋮, then New Incognito tab.\n- Safari on iPhone: tap the tabs button, then Private.\n- Private tabs keep no history or cookies after you close them. You'll need your recovery phrase each time.\n\n## Delete history in Chrome\n\n- Android: tap ⋮ › History › Delete browsing data. Choose a time range, tick Browsing history and Cookies and site data, then tap Delete data.\n- Computer: press Ctrl+H (Cmd+Y on a Mac), then Delete browsing data.\n- To remove only this site: open History, find HerVoice and remove those entries.\n\n## Delete history in Safari on iPhone\n\n- Open Settings › Apps › Safari › Clear History and Website Data. On older iPhones it is Settings › Safari.\n- To remove only this site: in Safari, tap the book icon › History, then swipe left on the entries.\n\n## Other places to check\n\n- Bookmarks, saved links and home screen icons. An installed HerVoice shows as \"Notes\" unless you changed it.\n- Your keyboard may suggest words you typed here. You can reset its learned words in the keyboard settings.\n- Screenshots and downloads.\n- A signed-in Google or Apple account may sync your history to other devices.\n\n## Before you put the phone down\n\nSign out in Me if the phone is shared. If someone comes close, tap Exit or press Esc twice."
+    }
   },
   "me": {
     "title": "Me",
@@ -178,7 +218,47 @@
     "themeLight": "Light",
     "themeDark": "Dark",
     "identity": "Your identity",
-    "noIdentity": "You don't have an identity on this device yet."
+    "noIdentity": "You don't have an identity on this device yet.",
+    "statusTrusted": "Anonymous · trusted member",
+    "statusNew": "Anonymous · new member",
+    "statusSuspended": "Anonymous · posting paused",
+    "statPosts": "Posts",
+    "statSaved": "Saved",
+    "statContacts": "Contacts",
+    "savedTitle": "Saved",
+    "savedEmpty": "Nothing saved yet. Tap the bookmark on a service or a guide.",
+    "savedServices": "Services",
+    "savedGuides": "Guides",
+    "safety": "Device safety",
+    "quickExit": "Quick exit",
+    "quickExitDesc": "Exit button, Esc twice, or shake your phone",
+    "tryIt": "Try it",
+    "shakeEnable": "Turn on shake to exit",
+    "shakeOn": "Shake to exit is on",
+    "disguise": "Disguise browser tab",
+    "disguiseDesc": "Tab shows \"Notes\" with a plain icon",
+    "autolock": "Auto-lock after 5 min",
+    "autolockDesc": "Shows a blank screen when idle",
+    "appIcon": "Installed app",
+    "appIconDesc": "Name and icon on your home screen",
+    "appIconNeutral": "Notes",
+    "appIconBranded": "HerVoice",
+    "safetyNote": "Quick exit leaves this site instantly and can't be undone with Back. It can't erase your browser history or stop spyware.",
+    "tracesLink": "How to clear your traces",
+    "country": "Emergency numbers for",
+    "countryDesc": "Where you are now, not your language",
+    "account": "Account",
+    "deleteAccount": "Delete account",
+    "deleteNote": "Deleting asks for your recovery phrase. You choose whether your posts are deleted or kept as \"Former member\".",
+    "deleteTitle": "Delete your account",
+    "deleteLead": "This can't be undone. Your alias, saved items, reports and recovery phrase are deleted for good.",
+    "postsLegend": "Your posts and replies",
+    "postsDelete": "Delete them too",
+    "postsKeep": "Keep published ones as \"Former member\"",
+    "confirmDelete": "Delete my account",
+    "deleting": "Deleting…",
+    "errorWrong": "That isn't this account's recovery phrase.",
+    "errorStaff": "Staff accounts are removed by an admin."
   },
   "identity": {
     "step": "Step {n} of 2",
@@ -410,8 +490,10 @@
         "set_role": "Role changed",
         "insert": "Created",
         "update": "Edited",
-        "delete": "Deleted"
-      }
+        "delete": "Deleted",
+        "system_purge": "Nightly clean-up"
+      },
+      "system": "System"
     },
     "settings": {
       "title": "Settings",
@@ -451,5 +533,103 @@
     "listed": "Listed",
     "contacted": "Contacted",
     "verified": "✓ Verified partner"
+  },
+  "countries": {
+    "VN": "Vietnam",
+    "TH": "Thailand",
+    "MM": "Myanmar"
+  },
+  "lock": {
+    "title": "Notes",
+    "empty": "No notes",
+    "continue": "Continue"
+  },
+  "disguise": {
+    "tabTitle": "Notes"
+  },
+  "offline": {
+    "title": "You're offline",
+    "lead": "Emergency numbers work without the internet."
+  },
+  "about": {
+    "sub": "Why HerVoice exists and who it is for.",
+    "problem": {
+      "title": "The problem",
+      "body": "Many women and LGBTQ+ people in Vietnam face violence, harassment or discrimination and don't speak up. Asking for help feels risky: someone might find out, services are hard to find, and most information is only in Vietnamese or English. Myanmar migrants face the same barriers in a language few services speak."
+    },
+    "who": {
+      "title": "Who it serves",
+      "body": "- Women and girls in Vietnam\n- LGBTQ+ people\n- Myanmar migrants living and working in Vietnam\n- Anyone supporting a friend or family member"
+    },
+    "what": {
+      "title": "What it does",
+      "body": "HerVoice is free and anonymous. You never give a name, email or phone number. Share and ask in SafeSpace, where posts are reviewed before others see them. Find NGOs, hotlines and legal aid in the Support Hub. Read short guides in English, Vietnamese and Burmese."
+    },
+    "impact": {
+      "title": "The impact we aim for",
+      "body": "- More people reach a support service early, before a situation becomes an emergency\n- Peer support that stays safe, because moderators review posts\n- Services that are easy to find, with an honest label for how well we've checked them"
+    },
+    "model": {
+      "title": "How it stays free",
+      "body": "HerVoice will always be free for the people it serves, and its running costs are low by design. We plan to cover them with grants and partnerships with NGOs and international organisations, sponsorship from company social-responsibility programmes, and paid tools for partner organisations, such as verified listings and anonymous reports on the needs people raise."
+    },
+    "team": {
+      "title": "The team",
+      "body": "HerVoice is built by a student team for a national business competition in Vietnam. This is a demo: community posts are fictional, and service details are confirmed with each organisation before a real launch."
+    }
+  },
+  "privacy": {
+    "sub": "What we keep, what we never keep, and for how long.",
+    "stored": {
+      "title": "What we store",
+      "body": "- Your alias (like \"Linh #1234\") and the companion you chose\n- Your recovery phrase, only as a scrambled hash that can't be turned back into the words\n- Your posts, replies, reports, appeals and saved items\n- Your trust level and any strikes, used for moderation"
+    },
+    "never": {
+      "title": "What we never collect",
+      "body": "- Your name, email or phone number\n- Your IP address or location\n- Your contacts, photos or device identifiers\n- Advertising or tracking cookies. There are no third-party trackers."
+    },
+    "device": {
+      "title": "On your device",
+      "body": "Only small settings cookies: your sign-in session, language, theme, country and safety settings. No posts, drafts or history are kept on your phone. The app saves one offline page with emergency numbers."
+    },
+    "retention": {
+      "title": "How long we keep it",
+      "body": "- Removed posts are deleted after 30 days.\n- Accounts with no activity for 12 months are deleted.\n- Moderation logs are kept for 12 months, then deleted.\n- You can delete your account at any time in Me, and choose whether your posts are deleted or kept as \"Former member\"."
+    },
+    "moderation": {
+      "title": "Moderation",
+      "body": "New members' posts are reviewed by a moderator before others see them. Moderators see your alias and your post, never who you are. Every staff action is recorded in a log, and staff accounts need two-step sign-in."
+    },
+    "limits": {
+      "title": "What we can't do",
+      "body": "- Quick exit can't erase your browser history or stop spyware. Read \"Clear your traces\" in Learn.\n- We are not an emergency service. If you are in danger, tap Emergency.\n- Peer support isn't counselling or legal advice."
+    },
+    "law": {
+      "title": "Your rights",
+      "body": "HerVoice is designed with Vietnam's Decree 13/2023/ND-CP on personal data protection in mind: we collect as little as possible, explain what we keep, and let you delete it."
+    }
+  },
+  "guidelines": {
+    "sub": "Keep SafeSpace safe for everyone.",
+    "rules": {
+      "title": "The rules",
+      "body": "- No identifying information, about yourself or anyone else: no names, phone numbers, addresses, workplaces or photos.\n- No hate, harassment or threats.\n- No sexual or explicit content.\n- No selling, recruiting, or offers of jobs, travel or money. These are common trafficking tactics.\n- No medical or legal claims presented as professional advice. Share your own experience instead."
+    },
+    "review": {
+      "title": "How posts are reviewed",
+      "body": "New members' posts wait for a moderator. After a few approved posts you become a trusted member and your posts appear straight away. Anyone can report a post. After several reports it is hidden until a moderator checks it."
+    },
+    "strikes": {
+      "title": "Strikes",
+      "body": "When a post breaks a rule, a moderator removes it and tells you which rule. A serious or repeated break adds a strike. With 2 strikes your posts are reviewed again; with 3, posting is paused."
+    },
+    "appeals": {
+      "title": "Appeals",
+      "body": "If you think a decision was wrong, you can appeal once from the removed post. An admin reviews it. If they agree with you, the strike is removed."
+    },
+    "danger": {
+      "title": "If you are in danger",
+      "body": "If you write that you are in danger, the post is not published. We show you emergency numbers straight away and a moderator reads it privately. If you can, call the numbers in Emergency."
+    }
   }
 }

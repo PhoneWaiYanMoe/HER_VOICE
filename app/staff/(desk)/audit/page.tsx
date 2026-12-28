@@ -21,6 +21,7 @@ const KNOWN = new Set([
   "insert",
   "update",
   "delete",
+  "system_purge",
 ]);
 
 /** MOD-8: read-only audit log (admin + 2FA; RLS enforces the same). */
@@ -69,7 +70,11 @@ export default async function AuditPage() {
                   <td className="py-2 pr-4 whitespace-nowrap text-mu">
                     {format.dateTime(new Date(r.created_at), { dateStyle: "short", timeStyle: "short" })}
                   </td>
-                  <td className="py-2 pr-4">{(r.staff_id && emails.get(r.staff_id)) || t("formerStaff")}</td>
+                  <td className="py-2 pr-4">
+                    {r.action === "system_purge"
+                      ? t("system")
+                      : (r.staff_id && emails.get(r.staff_id)) || t("formerStaff")}
+                  </td>
                   <td className="py-2 pr-4 font-semibold">
                     {KNOWN.has(r.action) ? t(`actions.${r.action}` as "actions.approve") : r.action}
                   </td>

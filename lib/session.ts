@@ -1,4 +1,5 @@
 import "server-only";
+import { after } from "next/server";
 import { cache } from "react";
 import { createSupabaseServerClient } from "./supabase/server";
 import { supabasePublicEnv } from "./supabase/env";
@@ -26,6 +27,12 @@ export const getMember = cache(async (): Promise<Member | null> => {
     .eq("id", userId)
     .maybeSingle();
   if (!data) return null;
+
+  // DATA-3: keeps last_seen_at fresh for the 12-month inactivity purge. Runs
+  // after the response is sent; the database writes at most once a day.
+  after(async () => {
+    await supabase.rpc("touch_last_seen");
+  });
 
   return {
     id: data.id,

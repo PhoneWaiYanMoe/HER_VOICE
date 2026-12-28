@@ -82,6 +82,8 @@ Emergency numbers are **not** in the database. They're a static file in the app,
 | `reports_after_insert` | Report filed | Increments `posts.report_count`; if ≥ `report_threshold`, sets `status = hidden` (MOD-2). |
 | `on_approve` (inside `mod_approve()`) | Moderator approves | `approved_count += 1`; at `trust_threshold`, `trust = trusted` (MOD-1). |
 | `on_strike` (inside `mod_strike()`) | Strike added | Strike 2 → `trust = new` (back to pre-moderation); strike 3 → `suspended_at = now()` (MOD-5). |
+| `saved_items_before_insert` | Member saves an item | Only a **published** organisation or article can be saved (`HV008`). |
+| `*_saved_cleanup` | Organisation or article deleted | Removes it from everyone's saved list. |
 
 ## 5. Row Level Security (deny by default)
 
@@ -121,7 +123,15 @@ Strikes (`apply_strike`, internal): 1 = removed with reason, 2 = back to pre-mod
 
 **Own deletion** (`delete_my_post()`): sets `author_deleted_at` and `status = removed`. The item disappears for everyone, including its author; staff can still see it for moderation history, and the nightly job purges it after 30 days. Replies to a deleted post are removed with it.
 
-**Error codes:** triggers raise `HV001`–`HV007` (no profile, suspended, can't reply here, rate limited, can't report, own post, not found). `lib/space.ts` maps them to translated messages.
+**Error codes:** triggers raise `HV001`–`HV007` (no profile, suspended, can't reply here, rate limited, can't report, own post, not found). `lib/space.ts` maps them to translated messages. Day 4 adds `HV008` (saved item not found or unpublished) and `HV009` (a staff account can't delete itself).
+
+**Account and retention functions (Day 4, migration 5):**
+
+| Function | Who | Does |
+|---|---|---|
+| `delete_account(keep_posts)` | member | ME-3. The server action first checks the re-entered phrase maps to this account (HMAC email, constant-time compare). Deletes the posts, or keeps only **published** ones with `author_id = null` ("Former member"); then deletes the `auth.users` row, which cascades to the profile, saved items, reports, appeals and the password hash. Staff must be demoted first (`HV009`). |
+| `touch_last_seen()` | member | Sets `last_seen_at = now()` at most once a day. Called from `getMember()` with `after()`, so it never slows a page. |
+| `purge_expired()` | `pg_cron` (and the service role) | DATA-3, nightly at 03:00 ICT (`0 20 * * *` UTC). Deletes `removed` posts older than 30 days (unless an appeal is open), members inactive 12 months, `audit_log` older than 12 months, orphaned saved items; writes one `system_purge` audit row with the counts. |
 
 **RLS tests** (`npm run test:rls`, Vitest). Docker isn't available on the dev machine, so they run against the linked Supabase project: each run creates throwaway accounts and deletes everything it wrote. They cover at least:
 - A member can't read others' pending, hidden or removed posts.
@@ -140,7 +150,13 @@ Strikes (`apply_strike`, internal): 1 = removed with reason, 2 = back to pre-mod
 
 **Delete account** → user re-enters the phrase (re-authenticates) → `delete_account(keep_posts bool)` → either deletes the posts or sets `author_id = null` → deletes saved items, reports and the profile → the auth user is deleted on the server with the service-role key.
 
-**Quick exit** → `window.location.replace('https://www.google.com/search?q=weather')`; triggered by the button, Esc pressed twice within 700 ms, or `devicemotion` shake (enabled after a tap, as iOS requires a permission gesture). No state is kept on the device apart from the Supabase session cookie.
+**Quick exit** → `window.location.replace('https://www.google.com/search?q=weather')`; triggered by the button, Esc pressed twice within 700 ms, or `devicemotion` shake: 3 jolts over 15 m/s² within 1 s (`createShakeDetector`). Where the browser asks for motion permission (iOS), Me › Quick exit shows "Turn on shake to exit". No state is kept on the device apart from the Supabase session cookie and the settings cookies below.
+
+**Device settings (Day 4)** are httpOnly cookies set by Server Actions, never `localStorage` (SAFE-3): `hv_locale`, `hv_theme`, `hv_country` (emergency numbers, EM-2: VN default, TH, MM; numbers live in `lib/emergency.ts`), `hv_disguise` (SAFE-2: every tab title becomes "Notes"/"Ghi chú"/"မှတ်စု" and the icon a plain notepad, via `generateMetadata` in the root layout), `hv_autolock` (SAFE-4: after 5 idle minutes, or on returning to the tab after that long, a full-screen "Notes" dialog covers the page; it hides the screen, it is not a password lock), `hv_app_icon` (SAFE-5: the layout links `/icons/neutral.webmanifest` ("Notes") by default or `/icons/branded.webmanifest`; a manifest request carries no cookies, so the choice is made in the page head).
+
+**Offline Emergency (EM-3)** → `public/sw.js` caches exactly one response, `/offline`: a static, script-free page (its own CSP `default-src 'none'`) listing every country's numbers in all three languages, since the worker can't read the language cookie. Page loads are network-only and fall back to it when offline. Nothing else is cached, so no posts or history stay on the device.
+
+**Content (Day 4):** the Support Hub lists published organisations, verified partners first; search folds case and Vietnamese tone marks (`foldForSearch`) and needs every word to match. Article bodies are plain text (blank line = paragraph, `## ` heading, `- ` list), parsed by `parseArticleBody` and rendered as React text, never HTML. "Clear your traces" (LRN-3) is built in (`messages/*.json`, slug reserved). Me counts: **Posts** = own top-level posts, **Saved** = saved guides, **Contacts** = saved Support Hub entries.
 
 **Nightly job** (`pg_cron`, 03:00 ICT) → hard-delete `removed` posts older than 30 days → delete members with `last_seen_at` older than 12 months → delete `audit_log` older than 12 months.
 

@@ -482,9 +482,9 @@ export type Database = {
     Views: {
       public_profiles: {
         Row: {
-          alias: string;
-          avatar: Database["public"]["Enums"]["avatar_kind"];
-          id: string;
+          alias: string | null;
+          avatar: Database["public"]["Enums"]["avatar_kind"] | null;
+          id: string | null;
         };
         ComputedFields: never;
         Insert: {
@@ -501,33 +501,67 @@ export type Database = {
       };
     };
     Functions: {
-      admin_resolve_appeal: { Args: { p_appeal_id: string; p_note?: string; p_overturn: boolean }; Returns: undefined };
+      admin_resolve_appeal: {
+        Args: { p_appeal_id: string; p_note?: string; p_overturn: boolean };
+        Returns: undefined;
+      };
       admin_set_role: {
-        Args: { p_profile_id: string; p_role: Database["public"]["Enums"]["app_role"] };
+        Args: {
+          p_profile_id: string;
+          p_role: Database["public"]["Enums"]["app_role"];
+        };
         Returns: undefined;
       };
-      apply_strike: { Args: { p_member: string; p_reason: string }; Returns: undefined };
+      apply_strike: {
+        Args: { p_member: string; p_reason: string };
+        Returns: undefined;
+      };
       audit: {
-        Args: { p_action: string; p_reason?: string; p_target_id: string; p_target_type: string };
+        Args: {
+          p_action: string;
+          p_reason?: string;
+          p_target_id: string;
+          p_target_type: string;
+        };
         Returns: undefined;
       };
+      delete_account: { Args: { p_keep_posts?: boolean }; Returns: undefined };
       delete_my_post: { Args: { p_post_id: string }; Returns: undefined };
       is_admin: { Args: Record<PropertyKey, never>; Returns: boolean };
       is_staff: { Args: Record<PropertyKey, never>; Returns: boolean };
       matches_danger_phrase: { Args: { p_body: string }; Returns: boolean };
       mod_approve: { Args: { p_post_id: string }; Returns: undefined };
-      mod_escalate: { Args: { p_post_id: string; p_reason?: string }; Returns: undefined };
-      mod_hide: { Args: { p_post_id: string; p_reason?: string }; Returns: undefined };
+      mod_escalate: {
+        Args: { p_post_id: string; p_reason?: string };
+        Returns: undefined;
+      };
+      mod_hide: {
+        Args: { p_post_id: string; p_reason?: string };
+        Returns: undefined;
+      };
       mod_keep_private: { Args: { p_post_id: string }; Returns: undefined };
       mod_reject: {
-        Args: { p_post_id: string; p_reason: Database["public"]["Enums"]["reject_reason"]; p_strike?: boolean };
+        Args: {
+          p_post_id: string;
+          p_reason: Database["public"]["Enums"]["reject_reason"];
+          p_strike?: boolean;
+        };
         Returns: undefined;
       };
       mod_restore: { Args: { p_post_id: string }; Returns: undefined };
-      mod_suspend: { Args: { p_member: string; p_reason: string }; Returns: undefined };
-      mod_unsuspend: { Args: { p_member: string; p_reason?: string }; Returns: undefined };
+      mod_suspend: {
+        Args: { p_member: string; p_reason: string };
+        Returns: undefined;
+      };
+      mod_unsuspend: {
+        Args: { p_member: string; p_reason?: string };
+        Returns: undefined;
+      };
       post_for_decision: {
-        Args: { p_allowed: Database["public"]["Enums"]["post_status"][]; p_post_id: string };
+        Args: {
+          p_allowed: Database["public"]["Enums"]["post_status"][];
+          p_post_id: string;
+        };
         Returns: {
           author_deleted_at: string | null;
           author_id: string | null;
@@ -555,12 +589,20 @@ export type Database = {
           isSetofReturn: false;
         };
       };
-      rate_limit: { Args: { p_default: number; p_name: string }; Returns: number };
+      purge_expired: { Args: Record<PropertyKey, never>; Returns: Json };
+      rate_limit: {
+        Args: { p_default: number; p_name: string };
+        Returns: number;
+      };
       require_admin: { Args: Record<PropertyKey, never>; Returns: undefined };
       require_staff: { Args: Record<PropertyKey, never>; Returns: undefined };
-      setting_int: { Args: { p_default: number; p_key: string }; Returns: number };
+      setting_int: {
+        Args: { p_default: number; p_key: string };
+        Returns: number;
+      };
       signups_last_hour: { Args: Record<PropertyKey, never>; Returns: number };
       staff_counts: { Args: Record<PropertyKey, never>; Returns: Json };
+      touch_last_seen: { Args: Record<PropertyKey, never>; Returns: undefined };
     };
     Enums: {
       app_role: "member" | "moderator" | "admin";
@@ -596,7 +638,9 @@ export type Tables<
     ? keyof (DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"] &
         DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Views"])
     : never) = never,
-> = DefaultSchemaTableNameOrOptions extends { schema: keyof DatabaseWithoutInternals }
+> = DefaultSchemaTableNameOrOptions extends {
+  schema: keyof DatabaseWithoutInternals;
+}
   ? (DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"] &
       DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Views"])[TableName] extends {
       Row: infer R;
@@ -618,7 +662,9 @@ export type TablesInsert<
   }
     ? keyof DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"]
     : never) = never,
-> = DefaultSchemaTableNameOrOptions extends { schema: keyof DatabaseWithoutInternals }
+> = DefaultSchemaTableNameOrOptions extends {
+  schema: keyof DatabaseWithoutInternals;
+}
   ? DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"][TableName] extends {
       Insert: infer I;
     }
@@ -639,7 +685,9 @@ export type TablesUpdate<
   }
     ? keyof DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"]
     : never) = never,
-> = DefaultSchemaTableNameOrOptions extends { schema: keyof DatabaseWithoutInternals }
+> = DefaultSchemaTableNameOrOptions extends {
+  schema: keyof DatabaseWithoutInternals;
+}
   ? DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"][TableName] extends {
       Update: infer U;
     }
@@ -660,7 +708,9 @@ export type Enums<
   }
     ? keyof DatabaseWithoutInternals[DefaultSchemaEnumNameOrOptions["schema"]]["Enums"]
     : never) = never,
-> = DefaultSchemaEnumNameOrOptions extends { schema: keyof DatabaseWithoutInternals }
+> = DefaultSchemaEnumNameOrOptions extends {
+  schema: keyof DatabaseWithoutInternals;
+}
   ? DatabaseWithoutInternals[DefaultSchemaEnumNameOrOptions["schema"]]["Enums"][EnumName]
   : DefaultSchemaEnumNameOrOptions extends keyof DefaultSchema["Enums"]
     ? DefaultSchema["Enums"][DefaultSchemaEnumNameOrOptions]
@@ -674,7 +724,9 @@ export type CompositeTypes<
   }
     ? keyof DatabaseWithoutInternals[PublicCompositeTypeNameOrOptions["schema"]]["CompositeTypes"]
     : never) = never,
-> = PublicCompositeTypeNameOrOptions extends { schema: keyof DatabaseWithoutInternals }
+> = PublicCompositeTypeNameOrOptions extends {
+  schema: keyof DatabaseWithoutInternals;
+}
   ? DatabaseWithoutInternals[PublicCompositeTypeNameOrOptions["schema"]]["CompositeTypes"][CompositeTypeName]
   : PublicCompositeTypeNameOrOptions extends keyof DefaultSchema["CompositeTypes"]
     ? DefaultSchema["CompositeTypes"][PublicCompositeTypeNameOrOptions]

@@ -4,7 +4,7 @@ import { randomBytes } from "node:crypto";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { z } from "zod";
-import { orgCategories } from "@/lib/content";
+import { CLEAR_TRACES_SLUG, orgCategories } from "@/lib/content";
 import { getStaff } from "@/lib/staff";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
@@ -347,7 +347,10 @@ export async function saveOrganization(_prev: StaffState, formData: FormData): P
 
 const articleSchema = z.object({
   id: z.uuid().optional(),
-  slug: z.string().regex(/^[a-z0-9-]{2,80}$/),
+  slug: z
+    .string()
+    .regex(/^[a-z0-9-]{2,80}$/)
+    .refine((slug) => slug !== CLEAR_TRACES_SLUG), // reserved for the built-in guide (LRN-3)
   category: trilingual(60, true),
   title: trilingual(160, true),
   body: trilingual(12000, true),

@@ -3,8 +3,11 @@ import { Be_Vietnam_Pro, Noto_Sans_Myanmar, Playfair_Display } from "next/font/g
 import { cookies } from "next/headers";
 import { NextIntlClientProvider } from "next-intl";
 import { getLocale, getTranslations } from "next-intl/server";
+import { AutoLock } from "@/components/AutoLock";
 import { AppFrame, MainNav } from "@/components/MainNav";
+import { ServiceWorker } from "@/components/ServiceWorker";
 import { THEME_COOKIE, toTheme } from "@/i18n/config";
+import { getDeviceSettings } from "@/lib/device";
 import "./globals.css";
 
 // Self-hosted by next/font: the browser never contacts Google at runtime.
@@ -30,12 +33,29 @@ const playfair = Playfair_Display({
   display: "swap",
 });
 
-export const metadata: Metadata = {
-  title: "HerVoice",
-  description: "Safety, support and equality: anonymous peer support and verified services in Vietnam.",
-  referrer: "no-referrer",
-  robots: { index: false, follow: false },
-};
+/**
+ * SAFE-2: with the disguise on, every tab says "Notes" with a plain icon.
+ * SAFE-5: the installed app is neutral ("Notes") unless the person picks branded.
+ * Both come from httpOnly cookies, read on the server.
+ */
+export async function generateMetadata(): Promise<Metadata> {
+  const [device, t] = await Promise.all([getDeviceSettings(), getTranslations("disguise")]);
+  const neutralApp = device.appIcon === "neutral";
+  return {
+    title: device.disguise ? t("tabTitle") : "HerVoice",
+    description: device.disguise
+      ? undefined
+      : "Safety, support and equality: anonymous peer support and verified services in Vietnam.",
+    referrer: "no-referrer",
+    robots: { index: false, follow: false },
+    icons: {
+      icon: device.disguise ? "/icons/notes.svg" : "/icons/hervoice.svg",
+      apple: neutralApp ? "/icons/notes-180.png" : "/icons/hervoice-180.png",
+    },
+    manifest: neutralApp ? "/icons/neutral.webmanifest" : "/icons/branded.webmanifest",
+    appleWebApp: { capable: true, title: neutralApp ? "Notes" : "HerVoice", statusBarStyle: "default" },
+  };
+}
 
 export const viewport: Viewport = {
   width: "device-width",
@@ -48,7 +68,13 @@ export const viewport: Viewport = {
 };
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
-  const [locale, t, cookieStore] = await Promise.all([getLocale(), getTranslations("nav"), cookies()]);
+  const [locale, t, tl, cookieStore, device] = await Promise.all([
+    getLocale(),
+    getTranslations("nav"),
+    getTranslations("lock"),
+    cookies(),
+    getDeviceSettings(),
+  ]);
   const theme = toTheme(cookieStore.get(THEME_COOKIE)?.value);
 
   return (
@@ -60,6 +86,11 @@ export default async function RootLayout({ children }: { children: React.ReactNo
       <body className="min-h-dvh font-sans">
         <NextIntlClientProvider>
           <AppFrame>{children}</AppFrame>
+          <AutoLock
+            minutes={device.autoLockMinutes}
+            labels={{ title: tl("title"), empty: tl("empty"), continue: tl("continue") }}
+          />
+          <ServiceWorker />
           <MainNav
             label={t("label")}
             labels={{ home: t("home"), space: t("space"), hub: t("hub"), learn: t("learn"), me: t("me") }}
