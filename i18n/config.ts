@@ -6,6 +6,12 @@ export const defaultLocale: Locale = "en";
 export const LOCALE_COOKIE = "hv_locale";
 export const THEME_COOKIE = "hv_theme";
 
+/** Device-safety settings (ME-2, SAFE-2, SAFE-4, SAFE-5), also httpOnly cookies. */
+export const COUNTRY_COOKIE = "hv_country";
+export const DISGUISE_COOKIE = "hv_disguise";
+export const AUTOLOCK_COOKIE = "hv_autolock";
+export const APP_ICON_COOKIE = "hv_app_icon";
+
 export const themes = ["auto", "light", "dark"] as const;
 export type Theme = (typeof themes)[number];
 

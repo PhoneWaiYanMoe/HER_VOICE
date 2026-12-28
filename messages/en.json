@@ -7,7 +7,10 @@
     "language": "Language",
     "demoBanner": "Demo version · all community posts are fictional",
     "close": "Close",
-    "comingSoon": "This section is being built."
+    "comingSoon": "This section is being built.",
+    "notTranslated": "Not yet translated",
+    "cancel": "Cancel",
+    "footer": "Footer"
   },
   "nav": {
     "label": "Main",
@@ -33,7 +36,8 @@
     "disclaimer": "Peer support is not counselling, legal advice or emergency help. In danger now? Tap Emergency.",
     "about": "About",
     "privacy": "Privacy & Safety",
-    "guidelines": "Guidelines"
+    "guidelines": "Guidelines",
+    "deleted": "Your account was deleted. Thank you for being part of HerVoice."
   },
   "emergency": {
     "title": "Emergency contacts",
@@ -41,11 +45,170 @@
     "police": "Police",
     "ambulance": "Ambulance",
     "child": "Child protection hotline",
-    "note": "Calls are free from any phone in Vietnam."
+    "note": "Calls are free from any phone in Vietnam.",
+    "social": "Social assistance hotline",
+    "noteOther": "Numbers are from public sources. Partners confirm them before launch."
   },
-  "space": { "title": "SafeSpace", "sub": "You are not alone." },
-  "hub": { "title": "Support Hub", "sub": "Organisations in Vietnam you can reach." },
-  "learn": { "title": "Learn", "sub": "Short guides, written locally." },
+  "space": {
+    "title": "SafeSpace",
+    "sub": "You are not alone.",
+    "compose": "Share something anonymously…",
+    "composeTitle": "New post",
+    "signInToPost": "Create an anonymous identity to post, reply and report.",
+    "getStarted": "Get started",
+    "bodyLabel": "Your post",
+    "replyLabel": "Your reply",
+    "replyPlaceholder": "Write a kind reply…",
+    "tagLabel": "Topic",
+    "langLabel": "Written in",
+    "warning": "Don't include names, addresses, phone numbers or photos of anyone, including yourself.",
+    "reviewNote": "Posts from new members are checked by a moderator before they appear.",
+    "submit": "Post",
+    "submitting": "Posting…",
+    "replySubmit": "Reply",
+    "cancel": "Cancel",
+    "chars": "{count} / {max}",
+    "filterTopic": "Filter by topic",
+    "postsIn": "Posts in:",
+    "langAll": "All languages",
+    "change": "Change",
+    "tags": {
+      "all": "All",
+      "share": "Share",
+      "lgbtq": "LGBTQ+",
+      "support": "Support",
+      "safety": "Safety",
+      "equality": "Equality"
+    },
+    "langs": {
+      "en": "English",
+      "vi": "Vietnamese",
+      "my": "Burmese"
+    },
+    "you": "You",
+    "formerMember": "Former member",
+    "status": {
+      "pending": "Waiting for review",
+      "hidden": "Hidden after reports",
+      "removed": "Removed",
+      "private": "Kept private"
+    },
+    "statusNote": {
+      "pending": "Only you can see this until a moderator approves it.",
+      "hidden": "Several people reported this. A moderator will review it.",
+      "removed": "A moderator removed this for breaking the community guidelines. Only you can see it.",
+      "private": "A moderator read this and kept it private for your safety. You did nothing wrong. If you need help now:"
+    },
+    "replyCount": "Reply · {count}",
+    "replies": "{count, plural, =0 {Replies} one {# reply} other {# replies}}",
+    "noReplies": "No replies yet. Be the first to say something kind.",
+    "report": "Report",
+    "reportTitle": "Report this",
+    "reportLead": "Reports are anonymous. A moderator will check it.",
+    "reportSubmit": "Send report",
+    "reported": "Thanks. A moderator will check it.",
+    "reasons": {
+      "identifying_info": "Shares identifying information",
+      "hate_harassment": "Hate, harassment or threats",
+      "explicit": "Sexual or explicit content",
+      "recruiting": "Selling, recruiting, or job, travel or money offers",
+      "fake_advice": "False medical or legal advice",
+      "spam": "Spam",
+      "other": "Something else"
+    },
+    "delete": "Delete",
+    "deleteTitle": "Delete this?",
+    "deleteLead": "It will disappear for everyone. This can't be undone.",
+    "empty": "No posts here yet.",
+    "emptyFilter": "No posts match these filters.",
+    "older": "Older posts",
+    "newest": "Back to newest",
+    "backToFeed": "Back to SafeSpace",
+    "notFound": "This post isn't available.",
+    "postedPending": "Posted. It will appear after a moderator approves it.",
+    "postedPublished": "Posted.",
+    "postedUrgent": "Your post went to a moderator first. If you are in danger now, please call one of the numbers on screen.",
+    "errors": {
+      "signIn": "Please create or restore your identity first.",
+      "invalid": "Please check what you wrote.",
+      "suspended": "This alias is suspended and can't post or report.",
+      "cannotReply": "You can't reply to this post.",
+      "rateLimited": "You're posting very fast. Please wait a while and try again.",
+      "cannotReport": "This can't be reported.",
+      "ownPost": "You can't report your own post.",
+      "alreadyReported": "You already reported this.",
+      "notFound": "Not found.",
+      "failed": "Something went wrong. Please try again.",
+      "alreadyAppealed": "You already appealed this decision."
+    },
+    "reasonLabel": "Reason:",
+    "rejectReasons": {
+      "identifying_info": "Shares identifying information",
+      "hate_harassment": "Hate, harassment or threats",
+      "explicit": "Sexual or explicit content",
+      "recruiting": "Selling, recruiting, or job, travel or money offers",
+      "fake_advice": "Medical or legal claims presented as advice",
+      "spam": "Spam",
+      "off_topic": "Off topic"
+    },
+    "privateHelp": {
+      "emergency": "Emergency numbers",
+      "hub": "Support services"
+    },
+    "appeal": {
+      "open": "Appeal this decision",
+      "label": "Why should we look again? (up to 500 characters)",
+      "submit": "Send appeal",
+      "sent": "Appeal sent. An admin will review it.",
+      "status": {
+        "open": "Appeal sent · waiting for an admin",
+        "upheld": "Appeal reviewed · the decision stands",
+        "overturned": "Appeal reviewed · your post was restored"
+      }
+    }
+  },
+  "hub": {
+    "title": "Support Hub",
+    "sub": "Organisations in Vietnam you can reach.",
+    "searchLabel": "Search services",
+    "searchPlaceholder": "Search services…",
+    "search": "Search",
+    "filterLabel": "Filter by category",
+    "all": "All",
+    "callHotline": "Call hotline",
+    "call": "Call",
+    "website": "Website",
+    "save": "Save {name}",
+    "unsave": "Remove {name} from saved",
+    "checked": "Checked {date}",
+    "awaiting": "awaiting reply",
+    "publicInfo": "public info",
+    "confirmed": "Confirmed by partner {date}",
+    "results": "{count, plural, one {# service} other {# services}}",
+    "empty": "No services match. Try another word or category.",
+    "emptyAll": "Services are being added. In danger now? Tap Emergency.",
+    "clear": "Clear search",
+    "legendTitle": "How we check services",
+    "legendLabel": "What the badges mean",
+    "legendListed": "Listed: from public information only.",
+    "legendContacted": "Contacted: we reached out and are waiting for a reply.",
+    "legendVerified": "Verified partner: the organisation confirmed its details with us."
+  },
+  "learn": {
+    "title": "Learn",
+    "sub": "Short guides, written locally.",
+    "minutes": "{n} min read",
+    "back": "All guides",
+    "save": "Save guide",
+    "saved": "Saved",
+    "empty": "More guides are on the way.",
+    "pinned": "Safety guide",
+    "traces": {
+      "category": "Device safety",
+      "title": "Clear your traces",
+      "body": "If someone else checks your phone or computer, these steps make your visit to HerVoice harder to find. Nothing here can remove spyware. If you think your phone is being watched, use a device they can't touch, like a friend's phone or a library computer.\n\n## Use private browsing\n\n- Chrome: tap ⋮, then New Incognito tab.\n- Safari on iPhone: tap the tabs button, then Private.\n- Private tabs keep no history or cookies after you close them. You'll need your recovery phrase each time.\n\n## Delete history in Chrome\n\n- Android: tap ⋮ › History › Delete browsing data. Choose a time range, tick Browsing history and Cookies and site data, then tap Delete data.\n- Computer: press Ctrl+H (Cmd+Y on a Mac), then Delete browsing data.\n- To remove only this site: open History, find HerVoice and remove those entries.\n\n## Delete history in Safari on iPhone\n\n- Open Settings › Apps › Safari › Clear History and Website Data. On older iPhones it is Settings › Safari.\n- To remove only this site: in Safari, tap the book icon › History, then swipe left on the entries.\n\n## Other places to check\n\n- Bookmarks, saved links and home screen icons. An installed HerVoice shows as \"Notes\" unless you changed it.\n- Your keyboard may suggest words you typed here. You can reset its learned words in the keyboard settings.\n- Screenshots and downloads.\n- A signed-in Google or Apple account may sync your history to other devices.\n\n## Before you put the phone down\n\nSign out in Me if the phone is shared. If someone comes close, tap Exit or press Esc twice."
+    }
+  },
   "me": {
     "title": "Me",
     "sub": "Your privacy settings",
@@ -53,6 +216,420 @@
     "theme": "Theme",
     "themeAuto": "Auto",
     "themeLight": "Light",
-    "themeDark": "Dark"
+    "themeDark": "Dark",
+    "identity": "Your identity",
+    "noIdentity": "You don't have an identity on this device yet.",
+    "statusTrusted": "Anonymous · trusted member",
+    "statusNew": "Anonymous · new member",
+    "statusSuspended": "Anonymous · posting paused",
+    "statPosts": "Posts",
+    "statSaved": "Saved",
+    "statContacts": "Contacts",
+    "savedTitle": "Saved",
+    "savedEmpty": "Nothing saved yet. Tap the bookmark on a service or a guide.",
+    "savedServices": "Services",
+    "savedGuides": "Guides",
+    "safety": "Device safety",
+    "quickExit": "Quick exit",
+    "quickExitDesc": "Exit button, Esc twice, or shake your phone",
+    "tryIt": "Try it",
+    "shakeEnable": "Turn on shake to exit",
+    "shakeOn": "Shake to exit is on",
+    "disguise": "Disguise browser tab",
+    "disguiseDesc": "Tab shows \"Notes\" with a plain icon",
+    "autolock": "Auto-lock after 5 min",
+    "autolockDesc": "Shows a blank screen when idle",
+    "appIcon": "Installed app",
+    "appIconDesc": "Name and icon on your home screen",
+    "appIconNeutral": "Notes",
+    "appIconBranded": "HerVoice",
+    "safetyNote": "Quick exit leaves this site instantly and can't be undone with Back. It can't erase your browser history or stop spyware.",
+    "tracesLink": "How to clear your traces",
+    "country": "Emergency numbers for",
+    "countryDesc": "Where you are now, not your language",
+    "account": "Account",
+    "deleteAccount": "Delete account",
+    "deleteNote": "Deleting asks for your recovery phrase. You choose whether your posts are deleted or kept as \"Former member\".",
+    "deleteTitle": "Delete your account",
+    "deleteLead": "This can't be undone. Your alias, saved items, reports and recovery phrase are deleted for good.",
+    "postsLegend": "Your posts and replies",
+    "postsDelete": "Delete them too",
+    "postsKeep": "Keep published ones as \"Former member\"",
+    "confirmDelete": "Delete my account",
+    "deleting": "Deleting…",
+    "errorWrong": "That isn't this account's recovery phrase.",
+    "errorStaff": "Staff accounts are removed by an admin."
+  },
+  "identity": {
+    "step": "Step {n} of 2",
+    "startTitle": "Choose how you appear",
+    "startLead": "Pick a companion. Your alias will be her name with a random number.",
+    "linh": "Linh",
+    "linhDesc": "Long dark hair, violet áo dài",
+    "mya": "Mya",
+    "myaDesc": "Hair bun, gold flower, thanaka",
+    "create": "Create my anonymous identity",
+    "creating": "Creating…",
+    "youAre": "You are {alias}",
+    "youAreLead": "This is the only name anyone sees. We never ask for your email, phone or real name.",
+    "phraseTitle": "Your recovery phrase",
+    "phraseLead": "Use it to get back in on any phone, or after clearing your history.",
+    "copy": "Copy",
+    "copied": "Copied",
+    "hide": "Hide",
+    "show": "Show again",
+    "hiddenWord": "Hidden",
+    "warningStrong": "Write it down or memorise it.",
+    "warning": "We can't recover it for you. Don't save it where someone who checks your phone could find it.",
+    "kept": "I've kept my phrase somewhere safe",
+    "enter": "Enter SafeSpace",
+    "whyTitle": "Why no email?",
+    "whyBody": "Even if our database were ever leaked, nothing in it could identify you. Your phrase is stored only as a scrambled hash, the same way passwords are.",
+    "alreadyIn": "You are signed in as {alias}.",
+    "goToSpace": "Go to SafeSpace",
+    "errorBusy": "Many people are joining right now. Please try again in a few minutes.",
+    "errorFailed": "Something went wrong. Please try again.",
+    "restoreTitle": "Welcome back",
+    "restoreLead": "Type your 4-word recovery phrase. Capitals and extra spaces don't matter.",
+    "phraseLabel": "Recovery phrase",
+    "restore": "Sign in",
+    "restoring": "Checking…",
+    "errorInvalid": "A recovery phrase is 4 English words from our list. Check the spelling.",
+    "errorWrong": "That phrase didn't match an account. Check each word and try again.",
+    "errorRate": "Too many attempts. Wait a few minutes, then try again.",
+    "noPhrase": "No phrase yet?",
+    "startLink": "Create an anonymous identity",
+    "lostPhrase": "Lost your phrase? It can't be recovered, but you can start again with a new identity.",
+    "signOut": "Sign out",
+    "signOutHint": "On a shared phone, sign out when you finish. You'll need your phrase to come back."
+  },
+  "categories": {
+    "hotline": "Hotline",
+    "counselling": "Counselling",
+    "legal": "Legal aid",
+    "shelter": "Shelter",
+    "lgbtq": "LGBTQ+",
+    "health": "Health",
+    "migrants": "Migrants"
+  },
+  "staff": {
+    "badge": "Staff",
+    "roles": {
+      "member": "Member",
+      "moderator": "Moderator",
+      "admin": "Admin"
+    },
+    "signOut": "Sign out",
+    "nav": {
+      "label": "Staff",
+      "queue": "Review queue",
+      "appeals": "Appeals",
+      "aliases": "Suspended aliases",
+      "adminOnly": "Admin only",
+      "hub": "Support Hub entries",
+      "learn": "Learn articles",
+      "team": "Staff & roles",
+      "audit": "Audit log",
+      "settings": "Settings",
+      "needs2fa": "Verify with 2FA to use admin tools"
+    },
+    "login": {
+      "title": "Staff sign in",
+      "lead": "For HerVoice moderators and admins.",
+      "email": "Email",
+      "password": "Password",
+      "submit": "Sign in",
+      "submitting": "Signing in…",
+      "memberLink": "Not staff? Go to HerVoice"
+    },
+    "verify": {
+      "title": "Two-step verification",
+      "lead": "Enter the 6-digit code from your authenticator app.",
+      "code": "6-digit code",
+      "submit": "Verify",
+      "enrollTitle": "Set up two-step verification",
+      "enrollLead": "Admin tools need an authenticator app, such as Google Authenticator, Microsoft Authenticator or 1Password. Scan the code, then enter the 6 digits it shows.",
+      "start": "Show QR code",
+      "qrAlt": "QR code to add HerVoice to your authenticator app",
+      "secret": "Can't scan? Enter this key instead:",
+      "skip": "Continue with moderator tools only"
+    },
+    "queue": {
+      "title": "Review queue",
+      "lead": "Urgent first, then oldest first. Every action is logged.",
+      "tabs": {
+        "all": "All",
+        "urgent": "Urgent",
+        "pending": "New posts",
+        "hidden": "Reported"
+      },
+      "empty": "Nothing waiting for review.",
+      "urgentBadge": "URGENT · possible danger",
+      "newPost": "New post",
+      "newReply": "New reply",
+      "reported": "Reported · {count} reports · auto-hidden",
+      "escalated": "Escalated to admin",
+      "trusted": "trusted",
+      "newMember": "new member",
+      "progress": "{count} of {total} approvals to trusted",
+      "strikes": "{count, plural, =0 {0 strikes} one {# strike} other {# strikes}}",
+      "staffAuthor": "staff",
+      "replyTo": "Reply to:",
+      "matched": "Matched danger keywords · The author was shown the Emergency sheet automatically",
+      "reportReasons": "Report reasons:",
+      "approve": "Approve",
+      "keepPrivate": "Keep private, show help",
+      "escalate": "Escalate to admin",
+      "reject": "Reject",
+      "remove": "Remove",
+      "restore": "Restore",
+      "reasonLabel": "Reason",
+      "strike": "Add a strike",
+      "strikeHint1": "A first strike removes the post and shows the author the reason.",
+      "strikeHint2": "A second strike returns this alias to pre-review.",
+      "strikeHint3": "A third strike suspends this alias.",
+      "suspend": "Suspend alias now",
+      "suspendNote": "Only for a severe violation. Reason (no personal details)",
+      "done": "Done."
+    },
+    "appeals": {
+      "title": "Appeals",
+      "lead": "Members can appeal a removal once. An admin decides.",
+      "empty": "No open appeals.",
+      "message": "Member's message",
+      "removedFor": "Removed for:",
+      "uphold": "Keep removed",
+      "overturn": "Restore post",
+      "note": "Note to the member (optional, no personal details)",
+      "adminOnly": "Only an admin signed in with two-step verification can decide.",
+      "resolved": "Recently resolved"
+    },
+    "aliases": {
+      "title": "Suspended aliases",
+      "lead": "Aliases suspended after 3 strikes or a severe violation.",
+      "empty": "No suspended aliases.",
+      "unsuspend": "Lift suspension",
+      "since": "Suspended {date}"
+    },
+    "hub": {
+      "title": "Support Hub entries",
+      "lead": "Use only an organisation's public information unless it has agreed to more.",
+      "new": "New entry",
+      "edit": "Edit",
+      "name": "Name",
+      "description": "Description",
+      "categories": "Categories",
+      "city": "City or region",
+      "website": "Website (https://…)",
+      "phone": "Phone",
+      "verification": "Verification",
+      "verifiedHint": "Choose Verified partner only if the organisation has agreed.",
+      "lastChecked": "Last checked",
+      "empty": "No entries yet."
+    },
+    "learn": {
+      "title": "Learn articles",
+      "lead": "Short guides in plain language.",
+      "new": "New article",
+      "slug": "Web address name (a-z, 0-9, -)",
+      "category": "Category",
+      "titleField": "Title",
+      "body": "Text",
+      "bodyHint": "Plain text. Leave a blank line between paragraphs.",
+      "readMinutes": "Minutes to read",
+      "empty": "No articles yet."
+    },
+    "content": {
+      "published": "Published",
+      "draft": "Draft",
+      "sortOrder": "Order in the list",
+      "save": "Save",
+      "delete": "Delete",
+      "cancel": "Cancel",
+      "langHint": "Fill in all three languages. A missing language shows the English text with a “Not yet translated” note.",
+      "missing": "Missing: {langs}",
+      "required": "required"
+    },
+    "team": {
+      "title": "Staff & roles",
+      "lead": "Moderators review content. Admins also edit content, staff and settings, and must use two-step verification.",
+      "add": "Add a staff member",
+      "addLead": "Creates a login with a temporary password. Share it privately; it is shown only once.",
+      "email": "Email",
+      "role": "Role",
+      "create": "Create login",
+      "created": "Account created. Temporary password (shown once):",
+      "you": "you",
+      "makeModerator": "Make moderator",
+      "makeAdmin": "Make admin",
+      "removeAccess": "Remove staff access"
+    },
+    "audit": {
+      "title": "Audit log",
+      "lead": "Every staff action, newest first. No content text is stored. Kept for 12 months.",
+      "when": "When",
+      "who": "Staff",
+      "action": "Action",
+      "target": "Target",
+      "reason": "Reason",
+      "formerStaff": "Former staff",
+      "empty": "No actions yet.",
+      "actions": {
+        "approve": "Approved",
+        "reject": "Rejected",
+        "remove_strike": "Removed + strike",
+        "hide": "Hidden",
+        "restore": "Restored",
+        "keep_private": "Kept private",
+        "escalate": "Escalated",
+        "strike": "Strike",
+        "suspend": "Suspended",
+        "unsuspend": "Suspension lifted",
+        "appeal_overturn": "Appeal: restored",
+        "appeal_uphold": "Appeal: kept removed",
+        "set_role": "Role changed",
+        "insert": "Created",
+        "update": "Edited",
+        "delete": "Deleted",
+        "system_purge": "Nightly clean-up"
+      },
+      "system": "System"
+    },
+    "settings": {
+      "title": "Settings",
+      "lead": "Changes take effect immediately and are logged.",
+      "moderation": "Moderation",
+      "reportThreshold": "Reports before a post is hidden",
+      "trustThreshold": "Approved posts before an alias is trusted",
+      "limits": "Rate limits",
+      "postsPerHour": "Posts per member per hour",
+      "repliesPerHour": "Replies per member per hour",
+      "reportsPerHour": "Reports per member per hour",
+      "signupsPerHour": "New identities per hour (whole site)",
+      "save": "Save settings",
+      "saved": "Saved.",
+      "phrases": "Urgent-disclosure phrases",
+      "phrasesLead": "Posts containing any of these, in any language, go to the top of the queue, and the author sees the Emergency sheet.",
+      "phrase": "Phrase",
+      "language": "Language",
+      "addPhrase": "Add phrase",
+      "removePhrase": "Remove"
+    },
+    "errors": {
+      "invalid": "Please check the form.",
+      "signIn": "Email or password is wrong, or this isn't a staff account.",
+      "staffOnly": "Staff only.",
+      "needs2fa": "This needs an admin signed in with two-step verification.",
+      "decided": "Someone already decided on this item. Refresh the page.",
+      "urgentNoStrike": "Urgent disclosures can't get a strike.",
+      "ownRole": "You can't change your own role.",
+      "notFound": "Not found.",
+      "badCode": "That code didn't work. Check that your phone's clock is right and try again.",
+      "exists": "That already exists.",
+      "failed": "Something went wrong. Please try again."
+    }
+  },
+  "verification": {
+    "listed": "Listed",
+    "contacted": "Contacted",
+    "verified": "✓ Verified partner"
+  },
+  "countries": {
+    "VN": "Vietnam",
+    "TH": "Thailand",
+    "MM": "Myanmar"
+  },
+  "lock": {
+    "title": "Notes",
+    "empty": "No notes",
+    "continue": "Continue"
+  },
+  "disguise": {
+    "tabTitle": "Notes"
+  },
+  "offline": {
+    "title": "You're offline",
+    "lead": "Emergency numbers work without the internet."
+  },
+  "about": {
+    "sub": "Why HerVoice exists and who it is for.",
+    "problem": {
+      "title": "The problem",
+      "body": "Many women and LGBTQ+ people in Vietnam face violence, harassment or discrimination and don't speak up. Asking for help feels risky: someone might find out, services are hard to find, and most information is only in Vietnamese or English. Myanmar migrants face the same barriers in a language few services speak."
+    },
+    "who": {
+      "title": "Who it serves",
+      "body": "- Women and girls in Vietnam\n- LGBTQ+ people\n- Myanmar migrants living and working in Vietnam\n- Anyone supporting a friend or family member"
+    },
+    "what": {
+      "title": "What it does",
+      "body": "HerVoice is free and anonymous. You never give a name, email or phone number. Share and ask in SafeSpace, where posts are reviewed before others see them. Find NGOs, hotlines and legal aid in the Support Hub. Read short guides in English, Vietnamese and Burmese."
+    },
+    "impact": {
+      "title": "The impact we aim for",
+      "body": "- More people reach a support service early, before a situation becomes an emergency\n- Peer support that stays safe, because moderators review posts\n- Services that are easy to find, with an honest label for how well we've checked them"
+    },
+    "model": {
+      "title": "How it stays free",
+      "body": "HerVoice will always be free for the people it serves, and its running costs are low by design. We plan to cover them with grants and partnerships with NGOs and international organisations, sponsorship from company social-responsibility programmes, and paid tools for partner organisations, such as verified listings and anonymous reports on the needs people raise."
+    },
+    "team": {
+      "title": "The team",
+      "body": "HerVoice is built by a student team for a national business competition in Vietnam. This is a demo: community posts are fictional, and service details are confirmed with each organisation before a real launch."
+    }
+  },
+  "privacy": {
+    "sub": "What we keep, what we never keep, and for how long.",
+    "stored": {
+      "title": "What we store",
+      "body": "- Your alias (like \"Linh #1234\") and the companion you chose\n- Your recovery phrase, only as a scrambled hash that can't be turned back into the words\n- Your posts, replies, reports, appeals and saved items\n- Your trust level and any strikes, used for moderation"
+    },
+    "never": {
+      "title": "What we never collect",
+      "body": "- Your name, email or phone number\n- Your IP address or location\n- Your contacts, photos or device identifiers\n- Advertising or tracking cookies. There are no third-party trackers."
+    },
+    "device": {
+      "title": "On your device",
+      "body": "Only small settings cookies: your sign-in session, language, theme, country and safety settings. No posts, drafts or history are kept on your phone. The app saves one offline page with emergency numbers."
+    },
+    "retention": {
+      "title": "How long we keep it",
+      "body": "- Removed posts are deleted after 30 days.\n- Accounts with no activity for 12 months are deleted.\n- Moderation logs are kept for 12 months, then deleted.\n- You can delete your account at any time in Me, and choose whether your posts are deleted or kept as \"Former member\"."
+    },
+    "moderation": {
+      "title": "Moderation",
+      "body": "New members' posts are reviewed by a moderator before others see them. Moderators see your alias and your post, never who you are. Every staff action is recorded in a log, and staff accounts need two-step sign-in."
+    },
+    "limits": {
+      "title": "What we can't do",
+      "body": "- Quick exit can't erase your browser history or stop spyware. Read \"Clear your traces\" in Learn.\n- We are not an emergency service. If you are in danger, tap Emergency.\n- Peer support isn't counselling or legal advice."
+    },
+    "law": {
+      "title": "Your rights",
+      "body": "HerVoice is designed with Vietnam's Decree 13/2023/ND-CP on personal data protection in mind: we collect as little as possible, explain what we keep, and let you delete it."
+    }
+  },
+  "guidelines": {
+    "sub": "Keep SafeSpace safe for everyone.",
+    "rules": {
+      "title": "The rules",
+      "body": "- No identifying information, about yourself or anyone else: no names, phone numbers, addresses, workplaces or photos.\n- No hate, harassment or threats.\n- No sexual or explicit content.\n- No selling, recruiting, or offers of jobs, travel or money. These are common trafficking tactics.\n- No medical or legal claims presented as professional advice. Share your own experience instead."
+    },
+    "review": {
+      "title": "How posts are reviewed",
+      "body": "New members' posts wait for a moderator. After a few approved posts you become a trusted member and your posts appear straight away. Anyone can report a post. After several reports it is hidden until a moderator checks it."
+    },
+    "strikes": {
+      "title": "Strikes",
+      "body": "When a post breaks a rule, a moderator removes it and tells you which rule. A serious or repeated break adds a strike. With 2 strikes your posts are reviewed again; with 3, posting is paused."
+    },
+    "appeals": {
+      "title": "Appeals",
+      "body": "If you think a decision was wrong, you can appeal once from the removed post. An admin reviews it. If they agree with you, the strike is removed."
+    },
+    "danger": {
+      "title": "If you are in danger",
+      "body": "If you write that you are in danger, the post is not published. We show you emergency numbers straight away and a moderator reads it privately. If you can, call the numbers in Emergency."
+    }
   }
 }

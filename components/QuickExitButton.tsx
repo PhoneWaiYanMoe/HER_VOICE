@@ -1,12 +1,12 @@
 "use client";
 
 import { useEffect } from "react";
-import { createDoubleEscDetector, quickExit } from "@/lib/quick-exit";
+import { createDoubleEscDetector, createShakeDetector, quickExit } from "@/lib/quick-exit";
 
 /**
  * Header "Exit" button plus a global listener: Escape twice within 700 ms
- * leaves the site (SAFE-1). The shake gesture is added with the device-safety
- * work on Day 4.
+ * leaves the site, and so does shaking the phone (SAFE-1). iPhones only send
+ * motion after the person allows it (Me › Device safety).
  */
 export function QuickExitButton({ label, ariaLabel }: { label: string; ariaLabel: string }) {
   useEffect(() => {
@@ -14,8 +14,17 @@ export function QuickExitButton({ label, ariaLabel }: { label: string; ariaLabel
     const handler = (event: KeyboardEvent) => {
       if (event.key === "Escape" && onEscape(performance.now())) quickExit();
     };
+    const onShake = createShakeDetector();
+    const motion = (event: DeviceMotionEvent) => {
+      const a = event.acceleration;
+      if (a && onShake(performance.now(), a.x ?? 0, a.y ?? 0, a.z ?? 0)) quickExit();
+    };
     window.addEventListener("keydown", handler);
-    return () => window.removeEventListener("keydown", handler);
+    window.addEventListener("devicemotion", motion);
+    return () => {
+      window.removeEventListener("keydown", handler);
+      window.removeEventListener("devicemotion", motion);
+    };
   }, []);
 
   return (

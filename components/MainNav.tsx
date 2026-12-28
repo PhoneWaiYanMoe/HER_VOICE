@@ -12,6 +12,16 @@ const ITEMS: { href: string; icon: IconName; key: "home" | "space" | "hub" | "le
   { href: "/me", icon: "me", key: "me" },
 ];
 
+export function isStaffPath(pathname: string) {
+  return pathname === "/staff" || pathname.startsWith("/staff/");
+}
+
+/** Leaves room for the member navigation, except on staff screens. */
+export function AppFrame({ children }: { children: React.ReactNode }) {
+  const pathname = usePathname();
+  return <div className={isStaffPath(pathname) ? "" : "pb-20 min-[900px]:pb-0 min-[900px]:pl-[220px]"}>{children}</div>;
+}
+
 function isActive(pathname: string, href: string) {
   return href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(`${href}/`);
 }
@@ -19,6 +29,7 @@ function isActive(pathname: string, href: string) {
 /** Bottom tab bar on phones, left sidebar from 900px (as in the prototype). */
 export function MainNav({ label, labels }: { label: string; labels: Record<(typeof ITEMS)[number]["key"], string> }) {
   const pathname = usePathname();
+  if (isStaffPath(pathname)) return null; // staff screens have their own navigation
 
   return (
     <nav
