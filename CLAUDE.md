@@ -27,10 +27,12 @@ An anonymous, trilingual (EN / VI / MY) support app for women and LGBTQ+ people 
 ```bash
 npm run dev         # local dev server on :3000
 npm test            # unit tests (Vitest)
+npm run test:rls    # database security tests against the linked Supabase project (needs .env.local)
 npm run typecheck   # tsc --noEmit
 npm run lint        # ESLint
 npm run build       # production build
-npx supabase db push  # apply migrations to the linked Supabase project
+npx supabase db push --remote  # apply migrations to the linked Supabase project
+npm run db:types    # regenerate lib/supabase/database.types.ts after a migration
 ```
 
 ## Rules for working in this repo

@@ -45,7 +45,7 @@ auth email  = <first 32 hex of lookup_id>@members.invalid
 auth pass   = normalise(phrase)                                // Supabase stores it bcrypt-hashed
 ```
 
-- **Sign up** (server action): generate the phrase → create the auth user with the service-role key (email confirmation off) → insert the `profiles` row (random alias, e.g. "Linh #3041") → sign in → show the phrase once.
+- **Sign up** (server action): generate the phrase → create the auth user with the service-role key (email confirmation off) → a database trigger inserts the `profiles` row (random alias, e.g. "Linh #3041") → sign in → show the phrase once. The phrase exists only in that one response and in the page's memory, never in storage or logs. A global limit (`rate_limits.signups_per_hour`, default 100) stops mass account creation without keeping IP addresses.
 - **Restore:** the user types the phrase → the server computes the email → `signInWithPassword`. A wrong phrase gives the same generic error and is rate-limited.
 - **Why it's safe:** the database holds only a bcrypt hash and an HMAC-derived email. Even with a full database dump, guessing phrases needs the pepper, which lives only in Vercel env vars.
 - **Decided:** 4 words (about 44 bits of randomness) for the demo. That's enough against online guessing with rate limits. For a real pilot we move to 5 words (about 55 bits), and CLAUDE.md records this.
@@ -60,7 +60,7 @@ All IDs are `uuid`. Timestamps are `timestamptz`. Multilingual staff content is 
 | Table | Key columns | Notes |
 |---|---|---|
 | `profiles` | `id` (= auth.users.id), `alias`, `avatar` (`linh`/`mya`), `role` (`member`/`moderator`/`admin`), `trust` (`new`/`trusted`), `approved_count`, `strikes`, `suspended_at`, `country` (default `VN`), `last_seen_at` | One row per account. Staff have staff roles. **No email column; members have no personal data.** |
-| `posts` | `id`, `parent_id` (null = top-level post, else a reply), `author_id` (nullable: null = "Former member"), `tag`, `lang` (`en`/`vi`/`my`), `body`, `status` (`pending`/`published`/`hidden`/`removed`), `urgent`, `report_count`, `reject_reason`, `created_at`, `published_at`, `moderated_by`, `moderated_at` | Posts and replies share one table, so there's one moderation queue and one set of policies. |
+| `posts` | `id`, `parent_id` (null = top-level post, else a reply), `author_id` (nullable: null = "Former member"), `tag`, `lang` (`en`/`vi`/`my`), `body`, `status` (`pending`/`published`/`hidden`/`removed`), `urgent`, `report_count`, `reject_reason`, `created_at`, `published_at`, `moderated_by`, `moderated_at`, `author_deleted_at` | Posts and replies share one table, so there's one moderation queue and one set of policies. |
 | `reports` | `id`, `post_id`, `reporter_id`, `reason` (enum), `created_at` | `unique(post_id, reporter_id)`: one report per person per item. |
 | `appeals` | `id`, `post_id`, `author_id`, `message`, `status` (`open`/`upheld`/`overturned`), `resolved_by`, `resolved_at` | `unique(post_id)`: one appeal per decision. |
 | `organizations` | `id`, `name`, `description` jsonb, `categories` text[], `city`, `website`, `phone`, `verification` (`listed`/`contacted`/`verified`), `last_checked`, `published` | Support Hub. |
@@ -76,7 +76,9 @@ Emergency numbers are **not** in the database. They're a static file in the app,
 
 | Trigger | When | Does |
 |---|---|---|
-| `posts_before_insert` | Member inserts a post or reply | Forces `author_id = auth.uid()`; rejects if suspended or over the rate limit; sets `status = published` if `trust = trusted`, else `pending`; sets `urgent` if the body matches `danger_phrases` for its `lang` (case-insensitive, also checked across all languages). Client-supplied `status`/`urgent` are ignored. |
+| `on_auth_user_created` | Any auth account is created | Creates the `profiles` row with a random alias ("Linh #3041") and the chosen avatar. Role is always `member`. |
+| `posts_before_insert` | Member inserts a post or reply | Forces `author_id = auth.uid()`; rejects if suspended or over the rate limit; replies only to published top-level posts; sets `status = published` if `trust = trusted`, else `pending`; sets `urgent` if the body contains any `danger_phrases` entry, in any language, case-insensitive. **Urgent items are always held as `pending`, even from trusted members**, so a person in danger reaches a moderator first. Members can't even send `status`/`urgent`: those columns aren't granted. |
+| `reports_before_insert` | Report filed | Sets `reporter_id = auth.uid()`; rejects own posts, unpublished posts, suspended reporters and the rate limit. |
 | `reports_after_insert` | Report filed | Increments `posts.report_count`; if ≥ `report_threshold`, sets `status = hidden` (MOD-2). |
 | `on_approve` (inside `mod_approve()`) | Moderator approves | `approved_count += 1`; at `trust_threshold`, `trust = trusted` (MOD-1). |
 | `on_strike` (inside `mod_strike()`) | Strike added | Strike 2 → `trust = new` (back to pre-moderation); strike 3 → `suspended_at = now()` (MOD-5). |
@@ -99,7 +101,13 @@ Emergency numbers are **not** in the database. They're a static file in the app,
 
 **Staff actions** are `SECURITY DEFINER` Postgres functions (`mod_approve`, `mod_reject`, `mod_hide`, `mod_restore`, `mod_strike`, `admin_resolve_appeal`, `admin_set_role`). Each one checks the caller's role, makes the change **and** writes `audit_log` in the same transaction, so an action can never happen without being logged (MOD-8).
 
-**RLS tests** (Vitest against the local Supabase via `supabase start`) will cover at least:
+**Two layers (Day 2 finding).** This Supabase project grants nothing to `anon`/`authenticated` by default, so migration 2 has explicit `GRANT`s as well as policies. Members get **column-level** insert rights only (`posts`: `parent_id, tag, lang, body`; `reports`: `post_id, reason`) and update rights only on `profiles.avatar` / `country`. Every other column is set by triggers or staff functions. A forged `status: "published"` therefore fails with a permission error before RLS is even reached.
+
+**Own deletion** (`delete_my_post()`): sets `author_deleted_at` and `status = removed`. The item disappears for everyone, including its author; staff can still see it for moderation history, and the nightly job purges it after 30 days. Replies to a deleted post are removed with it.
+
+**Error codes:** triggers raise `HV001`–`HV007` (no profile, suspended, can't reply here, rate limited, can't report, own post, not found). `lib/space.ts` maps them to translated messages.
+
+**RLS tests** (`npm run test:rls`, Vitest). Docker isn't available on the dev machine, so they run against the linked Supabase project: each run creates throwaway accounts and deletes everything it wrote. They cover at least:
 - A member can't read others' pending, hidden or removed posts.
 - A member can't change `status`, `trust` or `role`.
 - A member can't report twice or report their own post.

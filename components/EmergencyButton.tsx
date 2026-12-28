@@ -1,8 +1,15 @@
 "use client";
 
-import { useRef } from "react";
+import { useEffect, useRef } from "react";
 import { Icon } from "./Icon";
 import type { EmergencyLine } from "@/lib/emergency";
+
+/** Other components open the sheet with this event (MOD-7: urgent disclosure). */
+export const OPEN_EMERGENCY_EVENT = "hv:open-emergency";
+
+export function openEmergencySheet() {
+  window.dispatchEvent(new Event(OPEN_EMERGENCY_EVENT));
+}
 
 type Labels = {
   button: string;
@@ -16,6 +23,14 @@ type Labels = {
 /** Emergency button + sheet. Uses the native <dialog> for focus trapping and Esc. */
 export function EmergencyButton({ labels, numbers }: { labels: Labels; numbers: EmergencyLine[] }) {
   const dialogRef = useRef<HTMLDialogElement>(null);
+
+  useEffect(() => {
+    const open = () => {
+      if (!dialogRef.current?.open) dialogRef.current?.showModal();
+    };
+    window.addEventListener(OPEN_EMERGENCY_EVENT, open);
+    return () => window.removeEventListener(OPEN_EMERGENCY_EVENT, open);
+  }, []);
 
   return (
     <>
