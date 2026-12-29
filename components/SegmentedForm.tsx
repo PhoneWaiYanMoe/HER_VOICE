@@ -13,7 +13,7 @@ export function SegmentedForm({
   options: { value: string; label: string; lang?: string }[];
 }) {
   return (
-    <form action={action} role="group" aria-label={label} className="flex rounded-btn bg-track p-[3px]">
+    <form action={action} role="group" aria-label={label} className="flex shrink-0 rounded-full bg-bg p-[3px]">
       {options.map((option) => {
         const selected = option.value === current;
         return (
@@ -24,7 +24,7 @@ export function SegmentedForm({
             value={option.value}
             lang={option.lang}
             aria-pressed={selected}
-            className="h-[38px] rounded-[9px] px-3 text-[13px] text-mu aria-pressed:bg-bg aria-pressed:font-semibold aria-pressed:text-pd aria-pressed:shadow-[0_1px_2px_rgba(33,26,43,.16)]"
+            className="h-9 rounded-full px-3.5 text-[13px] text-mu transition-[background-color,color] duration-200 aria-pressed:bg-p aria-pressed:font-semibold aria-pressed:text-on-p"
           >
             {option.label}
           </button>

@@ -16,7 +16,7 @@
     "label": "Main",
     "home": "Home",
     "space": "SafeSpace",
-    "hub": "Support",
+    "hub": "Help",
     "learn": "Learn",
     "me": "Me"
   },
@@ -37,7 +37,14 @@
     "about": "About",
     "privacy": "Privacy & Safety",
     "guidelines": "Guidelines",
-    "deleted": "Your account was deleted. Thank you for being part of HerVoice."
+    "deleted": "Your account was deleted. Thank you for being part of HerVoice.",
+    "welcomeNote": "Free · No email · No real name",
+    "greeting": "Hi, {alias}",
+    "needTitle": "What do you need?",
+    "toTalk": "To talk",
+    "toFindHelp": "To find help",
+    "toLearn": "To learn my rights",
+    "peersNote": "Peers here are not professionals. In danger? Tap Emergency."
   },
   "emergency": {
     "title": "Emergency contacts",
@@ -165,10 +172,11 @@
         "upheld": "Appeal reviewed · the decision stands",
         "overturned": "Appeal reviewed · your post was restored"
       }
-    }
+    },
+    "share": "Share"
   },
   "hub": {
-    "title": "Support Hub",
+    "title": "Find help",
     "sub": "Organisations in Vietnam you can reach.",
     "searchLabel": "Search services",
     "searchPlaceholder": "Search services…",
@@ -235,9 +243,9 @@
     "tryIt": "Try it",
     "shakeEnable": "Turn on shake to exit",
     "shakeOn": "Shake to exit is on",
-    "disguise": "Disguise browser tab",
+    "disguise": "Disguise this tab as \"Notes\"",
     "disguiseDesc": "Tab shows \"Notes\" with a plain icon",
-    "autolock": "Auto-lock after 5 min",
+    "autolock": "Lock after 5 min",
     "autolockDesc": "Shows a blank screen when idle",
     "appIcon": "Installed app",
     "appIconDesc": "Name and icon on your home screen",
@@ -245,7 +253,7 @@
     "appIconBranded": "HerVoice",
     "safetyNote": "Quick exit leaves this site instantly and can't be undone with Back. It can't erase your browser history or stop spyware.",
     "tracesLink": "How to clear your traces",
-    "country": "Emergency numbers for",
+    "country": "Emergency numbers",
     "countryDesc": "Where you are now, not your language",
     "account": "Account",
     "deleteAccount": "Delete account",
@@ -258,7 +266,8 @@
     "confirmDelete": "Delete my account",
     "deleting": "Deleting…",
     "errorWrong": "That isn't this account's recovery phrase.",
-    "errorStaff": "Staff accounts are removed by an admin."
+    "errorStaff": "Staff accounts are removed by an admin.",
+    "clearTraces": "Clear my traces"
   },
   "identity": {
     "step": "Step {n} of 2",
@@ -281,8 +290,8 @@
     "hiddenWord": "Hidden",
     "warningStrong": "Write it down or memorise it.",
     "warning": "We can't recover it for you. Don't save it where someone who checks your phone could find it.",
-    "kept": "I've kept my phrase somewhere safe",
-    "enter": "Enter SafeSpace",
+    "kept": "I've kept them safe",
+    "enter": "Enter HerVoice",
     "whyTitle": "Why no email?",
     "whyBody": "Even if our database were ever leaked, nothing in it could identify you. Your phrase is stored only as a scrambled hash, the same way passwords are.",
     "alreadyIn": "You are signed in as {alias}.",
@@ -301,7 +310,15 @@
     "startLink": "Create an anonymous identity",
     "lostPhrase": "Lost your phrase? It can't be recovered, but you can start again with a new identity.",
     "signOut": "Sign out",
-    "signOutHint": "On a shared phone, sign out when you finish. You'll need your phrase to come back."
+    "signOutHint": "On a shared phone, sign out when you finish. You'll need your phrase to come back.",
+    "hereYouAre": "Here, you are",
+    "onlyName": "The only name anyone sees.",
+    "numberNext": "Your number is added when you continue.",
+    "continue": "Continue",
+    "chooseLabel": "Who you appear as",
+    "keyTitle": "Your 4 words\nare your key.",
+    "writeDown": "Write them down. We can't recover them.",
+    "hideThem": "Hide them from anyone who checks your phone."
   },
   "categories": {
     "hotline": "Hotline",

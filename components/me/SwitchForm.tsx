@@ -1,7 +1,10 @@
+import { Icon, type IconName } from "@/components/Icon";
+
 /**
- * An on/off setting row (ME-2). The switch is a submit button with
- * role="switch", so it works without JavaScript and screen readers announce
- * its state. The row title and description name it.
+ * An on/off setting row (ME-2), one line as in the 2026-12-28 design. The
+ * switch is a submit button with role="switch", so it works without
+ * JavaScript and screen readers announce its state; the description is
+ * read with it.
  */
 export function SwitchForm({
   id,
@@ -9,27 +12,23 @@ export function SwitchForm({
   checked,
   title,
   description,
-  last,
+  icon,
 }: {
   id: string;
   action: (formData: FormData) => Promise<void>;
   checked: boolean;
   title: string;
   description: string;
-  last?: boolean;
+  icon: IconName;
 }) {
   return (
-    <form
-      action={action}
-      className={`flex min-h-[68px] items-center justify-between gap-3 px-[18px] py-3 ${last ? "" : "border-b border-bd"}`}
-    >
-      <span>
-        <b id={`${id}-label`} className="block text-sm font-semibold">
-          {title}
-        </b>
-        <span id={`${id}-desc`} className="block text-[12px] text-mu">
-          {description}
-        </span>
+    <form action={action} className="flex min-h-14 items-center gap-3.5 border-b border-bd px-[18px] py-2">
+      <Icon name={icon} className="shrink-0 text-pd" />
+      <span id={`${id}-label`} className="flex-1 text-[15px] font-medium">
+        {title}
+      </span>
+      <span id={`${id}-desc`} className="sr-only">
+        {description}
       </span>
       <input type="hidden" name="value" value={checked ? "off" : "on"} />
       <button
@@ -38,7 +37,7 @@ export function SwitchForm({
         aria-checked={checked}
         aria-labelledby={`${id}-label`}
         aria-describedby={`${id}-desc`}
-        className="relative h-7 w-[46px] shrink-0 rounded-[14px] bg-switch-off transition-colors aria-checked:bg-p before:absolute before:top-[3.5px] before:left-[3.5px] before:size-[21px] before:rounded-full before:bg-white before:transition-transform aria-checked:before:translate-x-[18px]"
+        className="relative h-[30px] w-12 shrink-0 rounded-full bg-switch-off transition-colors before:absolute before:top-[3.5px] before:left-[3.5px] before:size-[23px] before:rounded-full before:bg-white before:transition-transform aria-checked:bg-p aria-checked:before:translate-x-[18px]"
       />
     </form>
   );

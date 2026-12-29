@@ -4,6 +4,7 @@ import { useActionState, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { createPost, createReply, type SpaceState } from "@/app/actions/space";
 import { openEmergencySheet } from "@/components/EmergencyButton";
+import { Icon } from "@/components/Icon";
 import { Sheet } from "@/components/Sheet";
 import { FormMessage, buttonStyles } from "@/components/ui";
 import { locales } from "@/i18n/config";
@@ -46,7 +47,7 @@ function BodyFields({
         autoComplete="off"
         onChange={(e) => setLength(e.target.value.length)}
         aria-describedby={`${name}-warning ${name}-count`}
-        className="w-full resize-y rounded-btn border border-bd-strong bg-bg px-4 py-3"
+        className="w-full resize-y rounded-[20px] border border-transparent bg-sf px-4 py-3 text-[17px] focus:border-p"
       />
       <div className="flex items-start justify-between gap-3 text-[12px] text-mu">
         <p id={`${name}-warning`}>{t("warning")}</p>
@@ -59,7 +60,7 @@ function BodyFields({
         {locales.map((l) => (
           <label
             key={l}
-            className="flex h-10 cursor-pointer items-center rounded-chip border border-bd px-3.5 text-[13px] text-mu has-checked:border-p has-checked:bg-p has-checked:font-semibold has-checked:text-on-p has-focus-visible:outline-3 has-focus-visible:outline-p"
+            className="flex h-11 cursor-pointer items-center rounded-full bg-sf px-4 text-[14px] font-medium text-tx has-checked:bg-tx has-checked:font-semibold has-checked:text-bg has-focus-visible:outline-3 has-focus-visible:outline-p"
           >
             <input type="radio" name="lang" value={l} defaultChecked={l === locale} className="sr-only" />
             {t(`langs.${l}`)}
@@ -92,26 +93,16 @@ export function Composer({ trusted }: { trusted: boolean }) {
 
   return (
     <>
+      {/* Floating "Share" button above the tab bar (2026-12-28 design). */}
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="flex h-14 w-full items-center gap-3 rounded-[14px] border border-bd bg-sf px-4 text-left text-mu"
+        aria-label={t("compose")}
+        style={{ "--i": 6 } as React.CSSProperties}
+        className="fixed right-4 bottom-[calc(88px+env(safe-area-inset-bottom))] z-10 flex h-[58px] animate-pop items-center gap-2 rounded-full transition-[scale] hover:scale-105 active:scale-95 bg-p pr-6 pl-[18px] text-[17px] font-semibold text-on-p shadow-[0_6px_20px_rgba(33,26,43,.28)] min-[900px]:right-8 min-[900px]:bottom-8"
       >
-        <svg
-          width="20"
-          height="20"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth={1.7}
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          className="shrink-0 text-p"
-          aria-hidden="true"
-        >
-          <path d="M12 20h9M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z" />
-        </svg>
-        {t("compose")}
+        <Icon name="plus" size={24} strokeWidth={2.2} />
+        {t("share")}
       </button>
       <FormMessage tone="ok">{message && t(message)}</FormMessage>
 
@@ -123,7 +114,7 @@ export function Composer({ trusted }: { trusted: boolean }) {
             {tags.map((tag, i) => (
               <label
                 key={tag}
-                className="flex h-10 cursor-pointer items-center rounded-chip border border-bd px-3.5 text-[13px] text-mu has-checked:border-p has-checked:bg-p has-checked:font-semibold has-checked:text-on-p has-focus-visible:outline-3 has-focus-visible:outline-p"
+                className="flex h-11 cursor-pointer items-center rounded-full bg-sf px-4 text-[14px] font-medium text-tx has-checked:bg-tx has-checked:font-semibold has-checked:text-bg has-focus-visible:outline-3 has-focus-visible:outline-p"
               >
                 <input type="radio" name="tag" value={tag} required defaultChecked={i === 0} className="sr-only" />
                 {t(`tags.${tag}`)}

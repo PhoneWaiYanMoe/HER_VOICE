@@ -10,12 +10,13 @@ import { getMember } from "@/lib/session";
 export default async function StartPage() {
   const member = await getMember();
   return (
-    <>
+    // Onboarding has no tab bar (2026-12-28 design).
+    <div data-no-main-nav className="flex min-h-dvh flex-col">
       <AppHeader />
       <DemoBanner />
-      <main className="mx-auto max-w-[560px] px-5 pt-5 pb-8">
+      <main className="mx-auto flex w-full max-w-[520px] flex-1 flex-col px-6 pt-3 pb-7">
         <StartFlow signedInAs={member?.alias ?? null} />
       </main>
-    </>
+    </div>
   );
 }

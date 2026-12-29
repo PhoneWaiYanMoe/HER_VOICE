@@ -8,7 +8,16 @@ import { createDoubleEscDetector, createShakeDetector, quickExit } from "@/lib/q
  * leaves the site, and so does shaking the phone (SAFE-1). iPhones only send
  * motion after the person allows it (Me › Device safety).
  */
-export function QuickExitButton({ label, ariaLabel }: { label: string; ariaLabel: string }) {
+export function QuickExitButton({
+  label,
+  ariaLabel,
+  onDeep = false,
+}: {
+  label: string;
+  ariaLabel: string;
+  /** Outlined white pill, for the deep violet Welcome header. */
+  onDeep?: boolean;
+}) {
   useEffect(() => {
     const onEscape = createDoubleEscDetector();
     const handler = (event: KeyboardEvent) => {
@@ -32,7 +41,9 @@ export function QuickExitButton({ label, ariaLabel }: { label: string; ariaLabel
       type="button"
       onClick={() => quickExit()}
       aria-label={ariaLabel}
-      className="h-11 whitespace-nowrap rounded-btn border border-bd-strong bg-bg px-3.5 text-[13px] font-semibold text-tx"
+      className={`h-11 whitespace-nowrap rounded-full px-4 text-[13px] font-semibold ${
+        onDeep ? "border border-[#a98bcb] text-white" : "bg-tint text-pd"
+      }`}
     >
       {label}
     </button>

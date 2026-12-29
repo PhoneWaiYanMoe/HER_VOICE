@@ -30,7 +30,7 @@ export function DeleteAccount({ labels }: { labels: Labels }) {
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="inline-flex h-11 flex-1 items-center justify-center rounded-btn border border-bd-strong bg-bg px-3.5 text-[14px] font-semibold text-al"
+        className="inline-flex h-11 items-center justify-center px-2 text-[14px] font-semibold text-al"
       >
         {labels.button}
       </button>

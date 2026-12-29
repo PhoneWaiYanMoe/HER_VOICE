@@ -21,7 +21,16 @@ type Labels = {
 };
 
 /** Emergency button + sheet. Uses the native <dialog> for focus trapping and Esc. */
-export function EmergencyButton({ labels, numbers }: { labels: Labels; numbers: readonly EmergencyLine[] }) {
+export function EmergencyButton({
+  labels,
+  numbers,
+  onDeep = false,
+}: {
+  labels: Labels;
+  numbers: readonly EmergencyLine[];
+  /** White pill with red text, for the deep violet Welcome header. */
+  onDeep?: boolean;
+}) {
   const dialogRef = useRef<HTMLDialogElement>(null);
 
   useEffect(() => {
@@ -37,7 +46,9 @@ export function EmergencyButton({ labels, numbers }: { labels: Labels; numbers: 
       <button
         type="button"
         onClick={() => dialogRef.current?.showModal()}
-        className="h-11 whitespace-nowrap rounded-btn bg-al px-3.5 text-[13px] font-semibold text-on-al"
+        className={`h-11 whitespace-nowrap rounded-full px-4 text-[13px] font-semibold ${
+          onDeep ? "bg-white text-[#b3261e]" : "bg-al text-on-al"
+        }`}
       >
         {labels.button}
       </button>

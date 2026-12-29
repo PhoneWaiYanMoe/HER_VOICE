@@ -79,7 +79,7 @@ export async function restoreIdentity(_prev: RestoreState, formData: FormData): 
     // Supabase Auth rate-limits sign-in attempts; tell the user to wait.
     return { status: "error", error: error.status === 429 ? "rate" : "wrong" };
   }
-  redirect("/space");
+  redirect("/");
 }
 
 export async function signOut(): Promise<void> {

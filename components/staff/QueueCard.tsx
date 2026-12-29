@@ -1,5 +1,6 @@
 import { getFormatter, getTranslations } from "next-intl/server";
 import { moderate } from "@/app/actions/staff";
+import { MascotAvatar } from "@/components/Mascot";
 import { Badge, buttonStyles } from "@/components/ui";
 import type { QueueItem } from "@/lib/staff";
 import { StaffForm } from "./StaffForm";
@@ -37,12 +38,16 @@ export async function QueueCard({ item, trustThreshold }: { item: QueueItem; tru
   const strikeHint = a && a.role === "member" ? t(`strikeHint${Math.min(a.strikes + 1, 3)}` as "strikeHint1") : null;
 
   return (
-    <article
-      className={
-        item.urgent ? "rounded-panel border border-al p-6" : "border-b border-bd px-6 pt-3 pb-7 last:border-b-0"
-      }
-    >
-      <div className="flex flex-wrap items-center gap-2.5 text-[13px]">
+    <article className={`rounded-group bg-sf p-6 ${item.urgent ? "shadow-[inset_0_0_0_2px_var(--al)]" : ""}`}>
+      <div className="flex flex-wrap items-center gap-3 text-[13px]">
+        <MascotAvatar who={a?.avatar ?? "linh"} size={44} />
+        <div className="min-w-0 flex-1 leading-[1.35]">
+          <b className="block text-[16px] font-semibold">{a?.alias ?? ts("formerMember")}</b>
+          <span className="text-mu">{meta}</span>
+        </div>
+        <span className="text-mu">{format.relativeTime(new Date(item.createdAt), new Date())}</span>
+      </div>
+      <div className="mt-3 flex flex-wrap items-center gap-2 text-[13px]">
         {item.urgent ? (
           <Badge tone="urgent">{t("urgentBadge")}</Badge>
         ) : isReported ? (
@@ -51,9 +56,6 @@ export async function QueueCard({ item, trustThreshold }: { item: QueueItem; tru
           <Badge tone="chip">{item.parent ? t("newReply") : t("newPost")}</Badge>
         )}
         {item.escalated && <Badge>{t("escalated")}</Badge>}
-        <b className="text-[14px] font-semibold">{a?.alias ?? ts("formerMember")}</b>
-        <span className="text-mu">{meta}</span>
-        <span className="ml-auto text-mu">{format.relativeTime(new Date(item.createdAt), new Date())}</span>
       </div>
 
       {item.parent && (
@@ -61,7 +63,10 @@ export async function QueueCard({ item, trustThreshold }: { item: QueueItem; tru
           {t("replyTo")} {item.parent.body}
         </p>
       )}
-      <p lang={item.lang} className="mt-3 max-w-[68ch] text-[16px] break-words whitespace-pre-line">
+      <p
+        lang={item.lang}
+        className="mt-3 max-w-[30em] text-[22px] leading-[1.38] font-semibold tracking-[-0.02em] break-words whitespace-pre-line [&:lang(my)]:text-[19px] [&:lang(my)]:leading-[1.8] [&:lang(my)]:tracking-normal"
+      >
         {item.body}
       </p>
       {item.urgent && <p className="mt-1 text-[13px] text-mu">{t("matched")}</p>}
@@ -76,7 +81,7 @@ export async function QueueCard({ item, trustThreshold }: { item: QueueItem; tru
           <StaffForm action={moderate}>
             <input type="hidden" name="op" value="approve" />
             <input type="hidden" name="postId" value={item.id} />
-            <button type="submit" className={`${buttonStyles.primary} h-11 text-[14px]`}>
+            <button type="submit" className={buttonStyles.decide}>
               {t("approve")}
             </button>
           </StaffForm>
@@ -95,7 +100,7 @@ export async function QueueCard({ item, trustThreshold }: { item: QueueItem; tru
             <StaffForm action={moderate}>
               <input type="hidden" name="op" value="keep_private" />
               <input type="hidden" name="postId" value={item.id} />
-              <button type="submit" className={buttonStyles.outline}>
+              <button type="submit" className={buttonStyles.decideSoft}>
                 {t("keepPrivate")}
               </button>
             </StaffForm>
@@ -103,7 +108,7 @@ export async function QueueCard({ item, trustThreshold }: { item: QueueItem; tru
               <StaffForm action={moderate}>
                 <input type="hidden" name="op" value="escalate" />
                 <input type="hidden" name="postId" value={item.id} />
-                <button type="submit" className={buttonStyles.outline}>
+                <button type="submit" className={buttonStyles.decideText}>
                   {t("escalate")}
                 </button>
               </StaffForm>
@@ -120,7 +125,7 @@ export async function QueueCard({ item, trustThreshold }: { item: QueueItem; tru
             </summary>
             <StaffForm
               action={moderate}
-              className="mt-2 flex w-[min(100%,360px)] flex-col gap-2 rounded-btn border border-bd bg-bg p-3"
+              className="mt-2 flex w-[min(100%,360px)] flex-col gap-2 rounded-[20px] border border-bd bg-bg p-4"
             >
               <input type="hidden" name="op" value="reject" />
               <input type="hidden" name="postId" value={item.id} />

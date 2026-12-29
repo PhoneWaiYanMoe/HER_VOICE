@@ -4,87 +4,90 @@ import Link from "next/link";
 import { useActionState, useState } from "react";
 import { useTranslations } from "next-intl";
 import { createIdentity, type CreateIdentityState } from "@/app/actions/identity";
+import { Icon } from "@/components/Icon";
 import { MascotAvatar } from "@/components/Mascot";
-import { FormMessage, buttonStyles } from "@/components/ui";
+import { FormMessage, buttonStyles, stagger } from "@/components/ui";
 
+type Who = "linh" | "mya";
+
+/** Two dots, the current one stretched into a pill (2026-12-28 design). */
 function Steps({ current, label }: { current: 1 | 2; label: string }) {
   return (
-    <div role="img" aria-label={label} className="flex gap-1.5">
-      <span className="h-1 flex-1 rounded-sm bg-p" />
-      <span className={`h-1 flex-1 rounded-sm ${current === 2 ? "bg-p" : "bg-chip"}`} />
+    <div role="img" aria-label={label} className="flex justify-center gap-1.5">
+      {[1, 2].map((n) => (
+        <span key={n} className={`h-2 rounded-full ${n === current ? "w-7 bg-p" : "w-2 bg-p-softer"}`} />
+      ))}
     </div>
   );
 }
 
 /**
- * ID-1, ID-2: choose a companion → create the account → show the phrase once.
- * The phrase lives only in this component's memory; it is never written to
- * storage, and leaving the page discards it.
+ * ID-1, ID-2: screen 2 "Your new name" (choose Linh or Mya, then create the
+ * account) and screen 3 "Your key" (the 4 words, shown once). The phrase
+ * lives only in this component's memory; it is never written to storage,
+ * and leaving the page discards it.
  */
 export function StartFlow({ signedInAs }: { signedInAs: string | null }) {
   const t = useTranslations("identity");
-  const th = useTranslations("home");
+  const [who, setWho] = useState<Who>("linh");
   const [state, action, pending] = useActionState<CreateIdentityState, FormData>(createIdentity, { status: "idle" });
 
   if (state.status === "created") return <PhraseStep state={state} />;
 
   if (signedInAs) {
     return (
-      <div className="flex flex-col gap-4">
+      <div className="my-auto flex flex-col gap-4 text-center">
         <p className="text-tx-2">{t("alreadyIn", { alias: signedInAs })}</p>
-        <Link href="/space" className={buttonStyles.primary}>
-          {t("goToSpace")}
+        <Link href="/" className={buttonStyles.primary}>
+          {t("continue")}
         </Link>
       </div>
     );
   }
 
   return (
-    <form action={action} className="flex flex-col gap-7">
+    <form action={action} className="flex flex-1 flex-col text-center">
       <Steps current={1} label={t("step", { n: 1 })} />
-      <div>
-        <h1 className="text-[26px] leading-tight font-semibold tracking-[-0.025em]">{t("startTitle")}</h1>
-        <p className="mt-1 text-mu">{t("startLead")}</p>
+      <div className="my-auto flex flex-col items-center py-6">
+        {/* Keyed on the choice, so switching replays the pop. */}
+        <MascotAvatar key={who} who={who} size={264} alive className="h-auto max-w-[62vw] animate-pop" />
+        <fieldset className="mt-5 flex rounded-full bg-sf p-1">
+          <legend className="sr-only">{t("chooseLabel")}</legend>
+          {(["linh", "mya"] as const).map((option) => (
+            <label
+              key={option}
+              className="flex h-11 min-w-24 cursor-pointer items-center justify-center rounded-full px-5 text-[15px] font-semibold text-mu transition-[background-color,color,scale] duration-200 active:scale-95 has-checked:bg-p has-checked:text-on-p has-focus-visible:outline-3 has-focus-visible:outline-p"
+            >
+              <input
+                type="radio"
+                name="avatar"
+                value={option}
+                checked={who === option}
+                onChange={() => setWho(option)}
+                className="sr-only"
+              />
+              {t(option)}
+            </label>
+          ))}
+        </fieldset>
+        <p className="mt-6 mb-1 text-[17px] text-mu">{t("hereYouAre")}</p>
+        <p aria-live="polite" className="text-[48px] leading-[1.08] font-bold tracking-[-0.04em]">
+          <span key={who} className="inline-block animate-rise">
+            {t(who)}
+          </span>
+        </p>
+        <p className="mt-3.5 text-[17px] text-mu">{t("onlyName")}</p>
+        <p className="mt-1 text-[13px] text-mu">{t("numberNext")}</p>
       </div>
-      <fieldset className="grid grid-cols-2 gap-3">
-        <legend className="sr-only">{t("startTitle")}</legend>
-        {(["linh", "mya"] as const).map((who) => (
-          <label
-            key={who}
-            className="flex cursor-pointer flex-col items-center gap-2 rounded-panel border-2 border-bd bg-sf p-4 text-center has-checked:border-p has-checked:bg-tint has-focus-visible:outline-3 has-focus-visible:outline-p"
-          >
-            <input type="radio" name="avatar" value={who} defaultChecked={who === "linh"} className="sr-only" />
-            <MascotAvatar who={who} size={72} />
-            <span className="font-semibold">{t(who)}</span>
-            <span className="text-[12px] text-mu">{t(`${who}Desc`)}</span>
-          </label>
-        ))}
-      </fieldset>
       <div className="flex flex-col gap-3">
-        <button type="submit" disabled={pending} className={buttonStyles.primary}>
-          {pending ? t("creating") : t("create")}
-        </button>
         <FormMessage tone="error">
           {state.status === "error" && t(state.error === "busy" ? "errorBusy" : "errorFailed")}
         </FormMessage>
-        <p className="text-center text-[14px] text-mu">
-          <Link href="/restore" className="font-semibold text-pd">
-            {th("haveRecovery")}
-          </Link>
-        </p>
+        <button type="submit" disabled={pending} className={buttonStyles.primary}>
+          {pending ? t("creating") : t("continue")}
+        </button>
       </div>
-      <WhyNoEmail />
     </form>
-  );
-}
-
-function WhyNoEmail() {
-  const t = useTranslations("identity");
-  return (
-    <details className="border-t border-bd pt-3.5 text-[13px] text-mu">
-      <summary className="min-h-6 cursor-pointer font-semibold text-tx">{t("whyTitle")}</summary>
-      <p className="mt-1">{t("whyBody")}</p>
-    </details>
   );
 }
 
@@ -105,76 +108,61 @@ function PhraseStep({ state }: { state: Extract<CreateIdentityState, { status: "
   }
 
   return (
-    <div className="flex flex-col gap-7">
+    <div className="flex flex-1 flex-col">
       <Steps current={2} label={t("step", { n: 2 })} />
-      <div>
-        <div className="mb-2.5 flex items-center gap-3.5">
-          <MascotAvatar who={state.avatar} size={56} />
-          <h1 className="text-[26px] leading-tight font-semibold tracking-[-0.025em]">
-            {t("youAre", { alias: state.alias })}
-          </h1>
-        </div>
-        <p className="text-mu">{t("youAreLead")}</p>
-      </div>
+      <p className="mt-6 flex items-center gap-2.5 text-[15px] text-mu">
+        <MascotAvatar who={state.avatar} size={36} />
+        <span>{t("youAre", { alias: state.alias })}</span>
+      </p>
+      <h1 className="mt-4 mb-5 text-[38px] leading-[1.08] font-bold tracking-[-0.04em] whitespace-pre-line">
+        {t("keyTitle")}
+      </h1>
 
-      <section aria-labelledby="rp" className="rounded-panel bg-sf">
-        <div className="p-5">
-          <h2 id="rp" className="text-[16px] font-semibold">
-            {t("phraseTitle")}
-          </h2>
-          <p className="mt-1 mb-3.5 text-[13px] text-mu">{t("phraseLead")}</p>
-          <ol className="grid grid-cols-2 gap-2" aria-live="polite">
-            {state.words.map((word, i) => (
-              <li key={i} className="rounded-btn bg-bg px-3.5 py-3 font-semibold" lang="en">
-                <span className="inline-block w-5 text-[13px] font-normal text-mu">{i + 1}</span>
-                {visible ? word : <span className="text-mu">••••</span>}
-              </li>
-            ))}
-          </ol>
-          {!visible && <p className="sr-only">{t("hiddenWord")}</p>}
-          <div className="mt-3 flex gap-2">
-            <button type="button" onClick={copy} className={`${buttonStyles.outline} flex-1`}>
-              {copied ? t("copied") : t("copy")}
-            </button>
-            <button type="button" onClick={() => setVisible((v) => !v)} className={`${buttonStyles.outline} flex-1`}>
-              {visible ? t("hide") : t("show")}
-            </button>
-          </div>
-        </div>
-        <div role="note" className="flex gap-3 border-t border-bd px-5 py-4 text-[13px]">
-          <svg
-            width="20"
-            height="20"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth={1.7}
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            className="shrink-0 text-pd"
-            aria-hidden="true"
-          >
-            <path d="M12 3l10 18H2z" />
-            <path d="M12 10v5M12 18v.5" />
-          </svg>
-          <span>
-            <b className="font-semibold">{t("warningStrong")}</b> {t("warning")}
-          </span>
+      <section
+        aria-label={t("phraseTitle")}
+        className="animate-rise rounded-card bg-deep px-[22px] pt-[18px] pb-[22px] text-on-deep"
+      >
+        <ol className="mb-3.5" aria-live="polite">
+          {state.words.map((word, i) => (
+            <li key={i} className="flex animate-word items-baseline gap-3.5 py-[11px]" style={stagger(i)}>
+              <span className="w-3.5 text-[14px] text-on-deep-mu">{i + 1}</span>
+              <span lang="en" className="text-[32px] leading-[1.2] font-bold tracking-[-0.03em]">
+                {visible ? word : "••••"}
+              </span>
+            </li>
+          ))}
+        </ol>
+        {!visible && <p className="sr-only">{t("hiddenWord")}</p>}
+        <div className="flex gap-2">
+          <button type="button" onClick={copy} className={`${buttonStyles.onDeep} flex-1`}>
+            <Icon name="copy" size={18} />
+            {copied ? t("copied") : t("copy")}
+          </button>
+          <button type="button" onClick={() => setVisible((v) => !v)} className={`${buttonStyles.onDeep} flex-1`}>
+            <Icon name="eye" size={18} />
+            {visible ? t("hide") : t("show")}
+          </button>
         </div>
       </section>
 
-      <div>
-        <label className="mb-2 flex min-h-11 items-center gap-3 text-[14px]">
+      <p role="note" className="mt-[18px] text-[15px]">
+        <b className="font-semibold">{t("writeDown")}</b>
+        <br />
+        <span className="text-mu">{t("hideThem")}</span>
+      </p>
+
+      <div className="mt-auto flex flex-col pt-6">
+        <label className="flex min-h-[52px] items-center gap-3 font-medium">
           <input
             type="checkbox"
             checked={kept}
             onChange={(e) => setKept(e.target.checked)}
-            className="size-5 accent-p"
+            className="size-6 accent-p"
           />
           {t("kept")}
         </label>
         {kept ? (
-          <Link href="/space" className={`${buttonStyles.primary} w-full`}>
+          <Link href="/" className={`${buttonStyles.primary} w-full`}>
             {t("enter")}
           </Link>
         ) : (
@@ -183,7 +171,6 @@ function PhraseStep({ state }: { state: Extract<CreateIdentityState, { status: "
           </button>
         )}
       </div>
-      <WhyNoEmail />
     </div>
   );
 }

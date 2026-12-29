@@ -80,7 +80,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
         </Link>
         <article lang={view.lang}>
           <p className="text-[12px] font-semibold text-pd">{view.category}</p>
-          <h1 className="mt-1 text-[28px] font-semibold leading-tight tracking-[-0.025em]">{view.title}</h1>
+          <h1 className="mt-1 text-[32px] leading-[1.15] font-bold tracking-[-0.03em]">{view.title}</h1>
           <p className="mt-1 mb-5 text-[13px] text-mu">
             {t("minutes", { n: view.minutes })}
             {view.fallback && <span lang={locale}> · {tc("notTranslated")}</span>}

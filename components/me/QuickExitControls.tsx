@@ -31,11 +31,11 @@ export function QuickExitControls({
   const [shakeOn, setShakeOn] = useState(false);
 
   return (
-    <div className="flex shrink-0 flex-col items-end gap-1">
+    <div className="flex shrink-0 flex-col items-end gap-0.5">
       <button
         type="button"
         onClick={() => quickExit()}
-        className="h-11 rounded-btn border border-bd-strong bg-bg px-3.5 text-[13px] font-semibold whitespace-nowrap text-tx"
+        className="h-10 rounded-full bg-bg px-4 text-[13px] font-semibold whitespace-nowrap text-pd"
       >
         {tryLabel}
       </button>

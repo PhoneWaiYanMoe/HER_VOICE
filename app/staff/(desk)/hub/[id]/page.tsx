@@ -162,7 +162,7 @@ export default async function EditOrgPage({ params }: { params: Promise<{ id: st
           </label>
         </div>
         <div className="flex flex-wrap gap-2">
-          <button type="submit" className={`${buttonStyles.primary} h-11 text-[14px]`}>
+          <button type="submit" className={buttonStyles.primaryCompact}>
             {tc("save")}
           </button>
           <Link href="/staff/hub" className={buttonStyles.outline}>

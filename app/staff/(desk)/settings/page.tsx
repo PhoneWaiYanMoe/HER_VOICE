@@ -51,7 +51,7 @@ export default async function SettingsPage() {
         {field("replies_per_hour", t("repliesPerHour"), limits.replies_per_hour, 500)}
         {field("reports_per_hour", t("reportsPerHour"), limits.reports_per_hour, 500)}
         {field("signups_per_hour", t("signupsPerHour"), limits.signups_per_hour, 5000)}
-        <button type="submit" className={`${buttonStyles.primary} mt-4 h-11 self-start text-[14px]`}>
+        <button type="submit" className={`${buttonStyles.primaryCompact} mt-4 self-start`}>
           {t("save")}
         </button>
       </StaffForm>

@@ -68,6 +68,7 @@ export type QueueItem = {
   author: {
     id: string;
     alias: string;
+    avatar: "linh" | "mya";
     trust: "new" | "trusted";
     approvedCount: number;
     strikes: number;
@@ -98,7 +99,7 @@ export async function getQueue(tab: QueueTab): Promise<QueueItem[]> {
 
   const [authors, parents, reports] = await Promise.all([
     authorIds.length
-      ? supabase.from("profiles").select("id, alias, trust, approved_count, strikes, role").in("id", authorIds)
+      ? supabase.from("profiles").select("id, alias, avatar, trust, approved_count, strikes, role").in("id", authorIds)
       : null,
     parentIds.length ? supabase.from("posts").select("id, body").in("id", parentIds) : null,
     hiddenIds.length ? supabase.from("reports").select("post_id, reason").in("post_id", hiddenIds) : null,
@@ -127,6 +128,7 @@ export async function getQueue(tab: QueueTab): Promise<QueueItem[]> {
         ? {
             id: a.id,
             alias: a.alias,
+            avatar: a.avatar,
             trust: a.trust,
             approvedCount: a.approved_count,
             strikes: a.strikes,

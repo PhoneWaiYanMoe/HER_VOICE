@@ -51,7 +51,7 @@ export default async function TeamPage() {
                     {t("makeAdmin")}
                   </button>
                 )}
-                <button type="submit" name="role" value="member" className={`${buttonStyles.outline} text-al`}>
+                <button type="submit" name="role" value="member" className={`${buttonStyles.outline} text-al!`}>
                   {t("removeAccess")}
                 </button>
               </StaffForm>
@@ -88,7 +88,7 @@ export default async function TeamPage() {
               <option value="admin">{tr("admin")}</option>
             </select>
           </div>
-          <button type="submit" className={`${buttonStyles.primary} h-11 text-[14px]`}>
+          <button type="submit" className={buttonStyles.primaryCompact}>
             {t("create")}
           </button>
         </StaffForm>

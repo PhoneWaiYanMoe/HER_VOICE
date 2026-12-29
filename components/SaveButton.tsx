@@ -2,8 +2,11 @@ import Link from "next/link";
 import { toggleSaved } from "@/app/actions/saved";
 import { Icon } from "./Icon";
 
-const square =
-  "grid size-11 shrink-0 place-items-center rounded-btn border border-bd-strong bg-bg p-0 text-pd aria-pressed:border-p aria-pressed:bg-tint";
+const SQUARE = {
+  default:
+    "grid size-11 shrink-0 place-items-center rounded-full border border-bd-strong bg-bg p-0 text-pd aria-pressed:border-p aria-pressed:bg-tint",
+  deep: "grid size-12 shrink-0 place-items-center rounded-full border border-white/40 p-0 text-on-deep aria-pressed:bg-white/15",
+};
 
 /**
  * Bookmark toggle (HUB-4, LRN-2). A plain form, so it works without
@@ -16,6 +19,7 @@ export function SaveButton({
   signedIn,
   label,
   wide,
+  tone = "default",
 }: {
   type: "org" | "article";
   id: string;
@@ -25,10 +29,13 @@ export function SaveButton({
   label: string;
   /** Visible text for a full-width button (article page). */
   wide?: string;
+  /** "deep" on the violet verified-partner card. */
+  tone?: "default" | "deep";
 }) {
+  const square = SQUARE[tone];
   const icon = <Icon name={saved ? "bookmarkOn" : "bookmark"} size={18} />;
   const wideClass =
-    "inline-flex h-11 items-center gap-2 rounded-btn border border-bd-strong bg-bg px-4 text-[14px] font-semibold text-pd aria-pressed:border-p aria-pressed:bg-tint";
+    "inline-flex h-11 items-center gap-2 rounded-full border border-bd-strong bg-bg px-5 text-[14px] font-semibold text-pd aria-pressed:border-p aria-pressed:bg-tint";
 
   if (!signedIn) {
     return (

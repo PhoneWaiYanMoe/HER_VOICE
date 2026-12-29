@@ -2,6 +2,7 @@ import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 import { PageIntro } from "@/components/PageIntro";
 import { QueueCard } from "@/components/staff/QueueCard";
+import { chipStyle } from "@/components/ui";
 import { getQueue, getStaffCounts, queueTabs, requireStaff, type QueueTab } from "@/lib/staff";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 
@@ -33,24 +34,24 @@ export default async function QueuePage({
   return (
     <>
       <PageIntro title={t("title")} sub={t("lead")} />
-      <nav aria-label={t("title")} className="flex flex-wrap gap-6 border-b border-bd">
+      <nav aria-label={t("title")} className="flex flex-wrap gap-1.5">
         {queueTabs.map((key) => (
           <Link
             key={key}
             href={key === "all" ? "/staff" : `/staff?tab=${key}`}
-            aria-current={tab === key ? "page" : undefined}
-            className={`flex h-11 items-center border-b-2 border-transparent text-[14px] no-underline aria-[current=page]:border-p aria-[current=page]:font-semibold aria-[current=page]:text-pd ${
-              key === "urgent" ? "font-semibold text-al" : "text-mu"
-            }`}
+            aria-current={tab === key ? "true" : undefined}
+            className={chipStyle}
           >
-            {t(`tabs.${key}`)} · {tabCount[key]}
+            <span className={key === "urgent" && tab !== key ? "text-al" : undefined}>
+              {t(`tabs.${key}`)} {tabCount[key]}
+            </span>
           </Link>
         ))}
       </nav>
       {items.length === 0 ? (
         <p className="py-10 text-center text-mu">{t("empty")}</p>
       ) : (
-        <div className="flex flex-col gap-4">
+        <div className="flex flex-col gap-3">
           {items.map((item) => (
             <QueueCard key={item.id} item={item} trustThreshold={trustThreshold} />
           ))}

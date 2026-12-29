@@ -14,7 +14,7 @@ export function RestoreForm() {
   const [state, action, pending] = useActionState<RestoreState, FormData>(restoreIdentity, { status: "idle" });
 
   return (
-    <form action={action} className="flex flex-col gap-4">
+    <form action={action} className="flex flex-1 flex-col gap-4">
       <label htmlFor="phrase" className="text-[14px] font-semibold">
         {t("phraseLabel")}
       </label>
@@ -31,21 +31,23 @@ export function RestoreForm() {
         spellCheck={false}
         aria-invalid={state.status === "error" || undefined}
         aria-describedby="phrase-error"
-        className="rounded-btn border border-bd-strong bg-bg px-4 py-3 text-[17px] tracking-wide"
+        className="rounded-group border border-transparent bg-sf px-5 py-4 text-[20px] font-semibold tracking-wide focus:border-p"
       />
       <div id="phrase-error">
         <FormMessage tone="error">{state.status === "error" && t(ERROR_KEY[state.error])}</FormMessage>
       </div>
-      <button type="submit" disabled={pending} className={buttonStyles.primary}>
-        {pending ? t("restoring") : t("restore")}
-      </button>
-      <p className="text-[14px] text-mu">
-        {t("noPhrase")}{" "}
-        <Link href="/start" className="font-semibold text-pd">
-          {t("startLink")}
-        </Link>
-      </p>
       <p className="text-[13px] text-mu">{t("lostPhrase")}</p>
+      <div className="mt-auto flex flex-col pt-4 text-center">
+        <button type="submit" disabled={pending} className={buttonStyles.primary}>
+          {pending ? t("restoring") : t("restore")}
+        </button>
+        <p className="mt-2 text-[14px] text-mu">
+          {t("noPhrase")}{" "}
+          <Link href="/start" className="inline-flex min-h-11 items-center font-semibold text-pd">
+            {t("startLink")}
+          </Link>
+        </p>
+      </div>
     </form>
   );
 }

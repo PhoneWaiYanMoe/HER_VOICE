@@ -2,18 +2,19 @@ import Link from "next/link";
 import { cookies } from "next/headers";
 import { getLocale, getTranslations } from "next-intl/server";
 import { signOut } from "@/app/actions/identity";
-import { setAppIcon, setAutoLock, setDisguise, setLocale, setTheme } from "@/app/actions/preferences";
+import { setAppIcon, setAutoLock, setCountry, setDisguise, setLocale, setTheme } from "@/app/actions/preferences";
 import { AppHeader } from "@/components/AppHeader";
 import { DemoBanner } from "@/components/DemoBanner";
+import { Icon, type IconName } from "@/components/Icon";
 import { InfoFooter } from "@/components/InfoFooter";
+import { LOCALE_NAMES } from "@/components/LanguageMenu";
 import { MascotAvatar } from "@/components/Mascot";
-import { PageIntro } from "@/components/PageIntro";
 import { SegmentedForm } from "@/components/SegmentedForm";
-import { CountryMenu } from "@/components/me/CountryMenu";
 import { DeleteAccount } from "@/components/me/DeleteAccount";
+import { PickerRow } from "@/components/me/PickerRow";
 import { QuickExitControls } from "@/components/me/QuickExitControls";
 import { SwitchForm } from "@/components/me/SwitchForm";
-import { buttonStyles } from "@/components/ui";
+import { buttonStyles, stagger } from "@/components/ui";
 import { THEME_COOKIE, locales, toTheme, type Locale } from "@/i18n/config";
 import { CLEAR_TRACES_SLUG, localized } from "@/lib/content";
 import { getDeviceSettings } from "@/lib/device";
@@ -21,10 +22,22 @@ import { countries } from "@/lib/emergency";
 import { getMeSummary } from "@/lib/library";
 import { getMember } from "@/lib/session";
 
-const SHORT: Record<string, string> = { en: "EN", vi: "VI", my: "MY" };
-const row = "flex min-h-[68px] items-center justify-between gap-3 px-[18px] py-3";
+const group = "flex-none overflow-hidden rounded-group bg-sf";
+const row = "flex min-h-14 items-center gap-3.5 border-b border-bd px-[18px] py-2 last:border-b-0";
 
-/** ME-1…3 and the device-safety settings (SAFE-1, 2, 4, 5, 6). */
+function LinkRow({ href, icon, label, lang }: { href: string; icon: IconName; label: string; lang?: string }) {
+  return (
+    <Link href={href} className={`${row} text-tx no-underline`}>
+      <Icon name={icon} className="shrink-0 text-pd" />
+      <span lang={lang} className="flex-1 text-[15px] font-medium">
+        {label}
+      </span>
+      <Icon name="chevron" size={16} className="shrink-0 text-mu" />
+    </Link>
+  );
+}
+
+/** ME-1…3 and the device-safety settings (SAFE-1, 2, 4, 5, 6), as screen 7 of the 2026-12-28 design. */
 export default async function MePage() {
   const [t, tc, ti, th, tcountry, locale, cookieStore, member, device] = await Promise.all([
     getTranslations("me"),
@@ -49,202 +62,168 @@ export default async function MePage() {
 
   return (
     <>
-      <AppHeader />
+      <AppHeader title={t("title")} />
       <DemoBanner />
-      <main className="mx-auto flex max-w-[760px] flex-col gap-7 px-5 pt-6 pb-8">
+      <main className="mx-auto flex max-w-[760px] flex-col gap-3 px-4 pb-8">
         {member && summary ? (
-          <div className="flex items-center gap-4">
-            <MascotAvatar who={member.avatar} size={64} />
-            <div>
-              <h1 className="text-[22px] font-semibold leading-tight tracking-[-0.025em]">{member.alias}</h1>
-              <div className="text-[13px] text-mu">{status}</div>
-              <div className="mt-0.5 flex gap-3.5 text-[13px] text-mu">
-                <span>
-                  <b className="font-semibold text-tx">{summary.posts}</b> {t("statPosts")}
-                </span>
-                <span>
-                  <b className="font-semibold text-tx">{summary.saved.articles.length}</b> {t("statSaved")}
-                </span>
-                <span>
-                  <b className="font-semibold text-tx">{summary.saved.orgs.length}</b> {t("statContacts")}
-                </span>
+          <section className="flex-none animate-rise rounded-card bg-deep px-5 pt-[18px] pb-3.5 text-on-deep">
+            <div className="flex items-center gap-4">
+              <MascotAvatar who={member.avatar} size={84} />
+              <div className="min-w-0">
+                <h2 className="text-[26px] leading-[1.2] font-bold tracking-[-0.03em]">{member.alias}</h2>
+                <span className="text-[14px] text-on-deep-mu">{status}</span>
               </div>
             </div>
-          </div>
+            <div className="mt-3 flex text-center">
+              {[
+                { href: "/space", n: summary.posts, label: t("statPosts") },
+                { href: "#saved", n: summary.saved.articles.length, label: t("statSaved") },
+                { href: "#saved", n: summary.saved.orgs.length, label: t("statContacts") },
+              ].map((stat) => {
+                const inner = (
+                  <>
+                    <b className="block text-[24px] font-bold tracking-[-0.03em]">{stat.n}</b>
+                    {stat.label}
+                  </>
+                );
+                const cls = "flex-1 py-1 text-[13px] leading-[1.3] text-on-deep no-underline";
+                // A count links to its list only when there is something to see.
+                return stat.n > 0 ? (
+                  <Link key={stat.label} href={stat.href} className={cls}>
+                    {inner}
+                  </Link>
+                ) : (
+                  <span key={stat.label} className={cls}>
+                    {inner}
+                  </span>
+                );
+              })}
+            </div>
+          </section>
         ) : (
-          <div>
-            <PageIntro title={t("title")} sub={t("sub")} />
-            <div className="flex flex-col gap-3 rounded-panel bg-sf p-[18px]">
-              <p className="text-[14px] text-tx-2">{t("noIdentity")}</p>
-              <Link href="/start" className={buttonStyles.primary}>
-                {th("continue")}
-              </Link>
-              <Link href="/restore" className={buttonStyles.outline}>
-                {th("haveRecovery")}
-              </Link>
-            </div>
-          </div>
-        )}
-
-        {summary && (
-          <section aria-labelledby="saved">
-            <h2 id="saved" className="mb-2 text-[15px] font-semibold">
-              {t("savedTitle")}
-            </h2>
-            {summary.saved.orgs.length + summary.saved.articles.length === 0 ? (
-              <p className="text-[13px] text-mu">{t("savedEmpty")}</p>
-            ) : (
-              <div className="flex flex-col gap-3 rounded-panel bg-sf p-[18px]">
-                {summary.saved.orgs.length > 0 && (
-                  <div>
-                    <h3 className="text-[12px] font-semibold text-mu">{t("savedServices")}</h3>
-                    <ul>
-                      {summary.saved.orgs.map((org) => (
-                        <li key={org.id}>
-                          <Link
-                            href={`/hub?q=${encodeURIComponent(org.name)}`}
-                            className="flex min-h-11 items-center text-[14px] font-semibold text-pd"
-                          >
-                            {org.name}
-                          </Link>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                )}
-                {summary.saved.articles.length > 0 && (
-                  <div>
-                    <h3 className="text-[12px] font-semibold text-mu">{t("savedGuides")}</h3>
-                    <ul>
-                      {summary.saved.articles.map((article) => {
-                        const title = localized(article.title, locale);
-                        return (
-                          <li key={article.id}>
-                            <Link
-                              href={`/learn/${article.slug}`}
-                              lang={title.lang}
-                              className="flex min-h-11 items-center text-[14px] font-semibold text-pd"
-                            >
-                              {title.text}
-                            </Link>
-                          </li>
-                        );
-                      })}
-                    </ul>
-                  </div>
-                )}
-              </div>
-            )}
+          <section className="flex flex-none animate-rise flex-col gap-3 rounded-card bg-sf p-5">
+            <p className="text-[15px] text-tx-2">{t("noIdentity")}</p>
+            <Link href="/start" className={buttonStyles.primary}>
+              {th("continue")}
+            </Link>
+            <Link
+              href="/restore"
+              className="inline-flex min-h-11 items-center justify-center text-[15px] font-semibold text-pd"
+            >
+              {th("haveRecovery")}
+            </Link>
           </section>
         )}
 
-        <section aria-labelledby="safety">
-          <h2 id="safety" className="mb-2 text-[15px] font-semibold">
-            {t("safety")}
-          </h2>
-          <div className="rounded-panel bg-sf">
-            <div className={`${row} border-b border-bd`}>
-              <span>
-                <b className="block text-sm font-semibold">{t("quickExit")}</b>
-                <span className="block text-[12px] text-mu">{t("quickExitDesc")}</span>
-              </span>
-              <QuickExitControls tryLabel={t("tryIt")} shakeLabel={t("shakeEnable")} shakeOnLabel={t("shakeOn")} />
+        {summary && summary.saved.orgs.length + summary.saved.articles.length > 0 && (
+          <section id="saved" aria-labelledby="saved-title" className="scroll-mt-24 animate-rise" style={stagger(1)}>
+            <h2 id="saved-title" className="mx-[18px] mb-1.5 text-[13px] font-semibold text-mu">
+              {t("savedTitle")}
+            </h2>
+            <div className={group}>
+              {summary.saved.orgs.map((org) => (
+                <LinkRow key={org.id} href={`/hub?q=${encodeURIComponent(org.name)}`} icon="hub" label={org.name} />
+              ))}
+              {summary.saved.articles.map((article) => {
+                const title = localized(article.title, locale);
+                return (
+                  <LinkRow
+                    key={article.id}
+                    href={`/learn/${article.slug}`}
+                    icon="learn"
+                    label={title.text}
+                    lang={title.lang}
+                  />
+                );
+              })}
             </div>
-            <SwitchForm
-              id="disguise"
-              action={setDisguise}
-              checked={device.disguise}
-              title={t("disguise")}
-              description={t("disguiseDesc")}
-            />
-            <SwitchForm
-              id="autolock"
-              action={setAutoLock}
-              checked={device.autoLockMinutes > 0}
-              title={t("autolock")}
-              description={t("autolockDesc")}
-            />
-            <div className={row}>
-              <span>
-                <b className="block text-sm font-semibold">{t("appIcon")}</b>
-                <span className="block text-[12px] text-mu">{t("appIconDesc")}</span>
-              </span>
-              <SegmentedForm
-                action={setAppIcon}
-                name="appIcon"
-                label={t("appIcon")}
-                current={device.appIcon}
-                options={[
-                  { value: "neutral", label: t("appIconNeutral") },
-                  { value: "branded", label: t("appIconBranded") },
-                ]}
-              />
-            </div>
-          </div>
-          <p className="mt-2.5 text-[13px] text-mu">
-            {t("safetyNote")}{" "}
-            <Link href={`/learn/${CLEAR_TRACES_SLUG}`} className="font-semibold text-pd">
-              {t("tracesLink")}
-            </Link>
-          </p>
-        </section>
+          </section>
+        )}
 
-        <section aria-labelledby="pref">
-          <h2 id="pref" className="mb-2 text-[15px] font-semibold">
-            {t("preferences")}
-          </h2>
-          <div className="rounded-panel bg-sf">
-            <div className={`${row} border-b border-bd`}>
-              <span className="text-sm font-semibold">{tc("language")}</span>
-              <SegmentedForm
-                action={setLocale}
-                name="locale"
-                label={tc("language")}
-                current={locale}
-                options={locales.map((l) => ({ value: l, label: SHORT[l], lang: l }))}
-              />
-            </div>
-            <div className={`${row} border-b border-bd`}>
-              <span>
-                <b className="block text-sm font-semibold">{t("country")}</b>
-                <span className="block text-[12px] text-mu">{t("countryDesc")}</span>
-              </span>
-              <CountryMenu
-                current={device.country}
-                label={t("country")}
-                names={
-                  Object.fromEntries(countries.map((c) => [c, tcountry(c)])) as Record<
-                    (typeof countries)[number],
-                    string
-                  >
-                }
-              />
-            </div>
-            <div className={row}>
-              <span className="text-sm font-semibold">{t("theme")}</span>
-              <SegmentedForm
-                action={setTheme}
-                name="theme"
-                label={t("theme")}
-                current={theme}
-                options={[
-                  { value: "auto", label: t("themeAuto") },
-                  { value: "light", label: t("themeLight") },
-                  { value: "dark", label: t("themeDark") },
-                ]}
-              />
-            </div>
+        <section aria-label={t("safety")} className={`${group} animate-rise`} style={stagger(2)}>
+          <div className={row}>
+            <Icon name="exit" className="shrink-0 text-pd" />
+            <span className="flex-1">
+              <span className="block text-[15px] font-medium">{t("quickExit")}</span>
+              <span className="block text-[12px] text-mu">{t("quickExitDesc")}</span>
+            </span>
+            <QuickExitControls tryLabel={t("tryIt")} shakeLabel={t("shakeEnable")} shakeOnLabel={t("shakeOn")} />
           </div>
+          <SwitchForm
+            id="disguise"
+            icon="tab"
+            action={setDisguise}
+            checked={device.disguise}
+            title={t("disguise")}
+            description={t("disguiseDesc")}
+          />
+          <SwitchForm
+            id="autolock"
+            icon="lock"
+            action={setAutoLock}
+            checked={device.autoLockMinutes > 0}
+            title={t("autolock")}
+            description={t("autolockDesc")}
+          />
+          <div className={row}>
+            <Icon name="app" className="shrink-0 text-pd" />
+            <span className="flex-1">
+              <span className="block text-[15px] font-medium">{t("appIcon")}</span>
+              <span className="block text-[12px] text-mu">{t("appIconDesc")}</span>
+            </span>
+            <SegmentedForm
+              action={setAppIcon}
+              name="appIcon"
+              label={t("appIcon")}
+              current={device.appIcon}
+              options={[
+                { value: "neutral", label: t("appIconNeutral") },
+                { value: "branded", label: t("appIconBranded") },
+              ]}
+            />
+          </div>
+          <LinkRow href={`/learn/${CLEAR_TRACES_SLUG}`} icon="trash" label={t("clearTraces")} />
+        </section>
+        <p className="mx-[18px] -mt-0.5 mb-0.5 text-[13px] text-mu">{t("safetyNote")}</p>
+
+        <section aria-label={t("preferences")} className={`${group} animate-rise`} style={stagger(3)}>
+          <PickerRow
+            icon="globe"
+            label={tc("language")}
+            action={setLocale}
+            name="locale"
+            current={locale}
+            options={locales.map((l) => ({ value: l, label: LOCALE_NAMES[l], lang: l }))}
+          />
+          <PickerRow
+            icon="callOut"
+            label={t("country")}
+            action={setCountry}
+            name="country"
+            current={device.country}
+            hint={t("countryDesc")}
+            options={countries.map((c) => ({ value: c, label: tcountry(c) }))}
+          />
+          <PickerRow
+            icon="sun"
+            label={t("theme")}
+            action={setTheme}
+            name="theme"
+            current={theme}
+            last
+            options={[
+              { value: "auto", label: t("themeAuto") },
+              { value: "light", label: t("themeLight") },
+              { value: "dark", label: t("themeDark") },
+            ]}
+          />
         </section>
 
         {member && (
-          <section aria-labelledby="account">
-            <h2 id="account" className="mb-2 text-[15px] font-semibold">
-              {t("account")}
-            </h2>
-            <div className="flex gap-2">
-              <form action={signOut} className="flex flex-1">
-                <button type="submit" className={`${buttonStyles.outline} flex-1 text-tx`}>
+          <section aria-label={t("account")} className="flex flex-none flex-col items-center text-center">
+            <div className="flex justify-center gap-7">
+              <form action={signOut}>
+                <button type="submit" className="h-11 px-2 text-[14px] font-semibold text-pd">
                   {ti("signOut")}
                 </button>
               </form>
@@ -270,12 +249,14 @@ export default async function MePage() {
                 }}
               />
             </div>
-            <p className="mt-2.5 text-[12px] text-mu">{t("deleteNote")}</p>
-            <p className="mt-1 text-[12px] text-mu">{ti("signOutHint")}</p>
+            <p className="mt-1 max-w-[46ch] text-[12px] text-mu">{ti("signOutHint")}</p>
+            <p className="mt-1 max-w-[46ch] text-[12px] text-mu">{t("deleteNote")}</p>
           </section>
         )}
 
-        <InfoFooter />
+        <div className="flex justify-center">
+          <InfoFooter />
+        </div>
       </main>
     </>
   );

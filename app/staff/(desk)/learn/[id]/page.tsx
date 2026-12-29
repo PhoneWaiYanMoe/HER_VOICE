@@ -101,7 +101,7 @@ export default async function EditArticlePage({ params }: { params: Promise<{ id
           />
         </div>
         <div className="flex flex-wrap gap-2">
-          <button type="submit" className={`${buttonStyles.primary} h-11 text-[14px]`}>
+          <button type="submit" className={buttonStyles.primaryCompact}>
             {tc("save")}
           </button>
           <Link href="/staff/learn" className={buttonStyles.outline}>

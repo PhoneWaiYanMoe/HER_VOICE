@@ -29,7 +29,8 @@ function LinhShapes() {
   );
 }
 
-function MyaShapes() {
+/** `alive` makes Mya blink now and then (big illustrations only, so feeds stay calm). */
+function MyaShapes({ alive = false }: { alive?: boolean }) {
   return (
     <>
       <circle cx="60" cy="21" r="12" fill="#211A2B" />
@@ -42,17 +43,32 @@ function MyaShapes() {
       <path d="M38 56 C35 33 48 27 60 27 C72 27 85 33 82 56 C78 42 70 36 60 36 C50 36 42 42 38 56 Z" fill="#211A2B" />
       <ellipse cx="46" cy="64" rx="6" ry="5" fill="#F3E3B8" opacity=".95" />
       <ellipse cx="74" cy="64" rx="6" ry="5" fill="#F3E3B8" opacity=".95" />
-      <circle cx="52" cy="56" r="2.6" fill="#211A2B" />
-      <circle cx="68" cy="56" r="2.6" fill="#211A2B" />
-      <circle cx="53" cy="55" r=".9" fill="#FFFFFF" />
-      <circle cx="69" cy="55" r=".9" fill="#FFFFFF" />
+      <g className={alive ? "animate-blink" : undefined}>
+        <circle cx="52" cy="56" r="2.6" fill="#211A2B" />
+        <circle cx="68" cy="56" r="2.6" fill="#211A2B" />
+        <circle cx="53" cy="55" r=".9" fill="#FFFFFF" />
+        <circle cx="69" cy="55" r=".9" fill="#FFFFFF" />
+      </g>
       <path d="M55 67 Q60 72 65 67" stroke="#8A4048" strokeWidth="2" fill="none" strokeLinecap="round" />
     </>
   );
 }
 
 /** Round avatar, cropped to head and shoulders. Decorative: the alias text names the person. */
-export function MascotAvatar({ who, size = 40 }: { who: "linh" | "mya"; size?: number }) {
+export function MascotAvatar({
+  who,
+  size = 40,
+  ground = "#D8C9EA",
+  className = "",
+  alive = false,
+}: {
+  alive?: boolean;
+  who: "linh" | "mya";
+  size?: number;
+  /** Circle colour behind the portrait. */
+  ground?: string;
+  className?: string;
+}) {
   return (
     <svg
       width={size}
@@ -60,31 +76,55 @@ export function MascotAvatar({ who, size = 40 }: { who: "linh" | "mya"; size?: n
       viewBox={who === "linh" ? "16 12 88 88" : "16 6 88 88"}
       aria-hidden="true"
       focusable="false"
-      className="block shrink-0 rounded-full bg-[#EFE9F7]"
+      className={`block shrink-0 rounded-full ${className}`}
+      style={{ background: ground }}
     >
-      <circle cx="60" cy="60" r="60" fill="#EFE9F7" />
-      {who === "linh" ? <LinhShapes /> : <MyaShapes />}
+      <rect width="120" height="120" fill={ground} />
+      {who === "linh" ? <LinhShapes /> : <MyaShapes alive={alive} />}
     </svg>
   );
 }
 
-/** Home illustration: Linh in front, Mya behind, on a soft violet ground. */
-export function HomeIllustration({ alt }: { alt: string }) {
+/** Welcome (2026-12-28 design): both friends, large, rising from the bottom of the violet screen. */
+export function WelcomeIllustration({ alt, className = "" }: { alt: string; className?: string }) {
   return (
     <svg
-      viewBox="0 0 390 196"
+      viewBox="0 0 390 340"
       role="img"
       aria-label={alt}
-      className="block h-auto w-full bg-[#EFE9F7]"
-      preserveAspectRatio="xMidYMax slice"
+      preserveAspectRatio="xMidYMax meet"
+      className={`block h-auto w-full ${className}`}
     >
-      <rect width="390" height="196" fill="#EFE9F7" />
-      <circle cx="195" cy="150" r="126" fill="#DFD2EF" />
-      <g transform="translate(166 30) scale(1.39)">
-        <MyaShapes />
+      <circle cx="195" cy="196" r="178" fill="#D8C9EA" />
+      {/* The outer groups move; the inner ones keep their placement. */}
+      <g className="animate-float" style={{ animationDelay: "-2.5s" }}>
+        <g transform="translate(130 38) scale(2.52)">
+          <MyaShapes alive />
+        </g>
       </g>
-      <g transform="translate(58 30) scale(1.39)">
-        <LinhShapes />
+      <g className="animate-float">
+        <g transform="translate(-32 38) scale(2.52)">
+          <LinhShapes />
+        </g>
+      </g>
+    </svg>
+  );
+}
+
+/** Home "To talk" card: the two friends at the bottom of the card. Decorative. */
+export function TalkIllustration({ className = "" }: { className?: string }) {
+  return (
+    <svg viewBox="0 -10 350 200" aria-hidden="true" focusable="false" className={`block h-auto ${className}`}>
+      <circle cx="175" cy="140" r="138" fill="#D8C9EA" />
+      <g className="animate-float" style={{ animationDelay: "-2.5s" }}>
+        <g transform="translate(138 -8) scale(1.65)">
+          <MyaShapes alive />
+        </g>
+      </g>
+      <g className="animate-float">
+        <g transform="translate(20 -8) scale(1.65)">
+          <LinhShapes />
+        </g>
       </g>
     </svg>
   );

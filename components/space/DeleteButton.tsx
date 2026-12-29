@@ -6,9 +6,19 @@ import { useTranslations } from "next-intl";
 import { deleteMyPost, type SpaceState } from "@/app/actions/space";
 import { Sheet } from "@/components/Sheet";
 import { FormMessage, buttonStyles } from "@/components/ui";
+import { MoreButton, type MoreTone } from "./ReportButton";
 
 /** SS-7: delete your own post or reply, after a confirmation. */
-export function DeleteButton({ postId, backToFeed = false }: { postId: string; backToFeed?: boolean }) {
+export function DeleteButton({
+  postId,
+  backToFeed = false,
+  icon,
+}: {
+  postId: string;
+  backToFeed?: boolean;
+  /** Show as the card's "⋯" button. */
+  icon?: MoreTone;
+}) {
   const router = useRouter();
   const t = useTranslations("space");
   const tc = useTranslations("common");
@@ -27,13 +37,17 @@ export function DeleteButton({ postId, backToFeed = false }: { postId: string; b
 
   return (
     <>
-      <button
-        type="button"
-        onClick={() => setOpen(true)}
-        className="inline-flex min-h-11 items-center text-[13px] text-mu"
-      >
-        {t("delete")}
-      </button>
+      {icon ? (
+        <MoreButton tone={icon} label={t("delete")} onClick={() => setOpen(true)} />
+      ) : (
+        <button
+          type="button"
+          onClick={() => setOpen(true)}
+          className="inline-flex min-h-11 items-center text-[13px] text-mu"
+        >
+          {t("delete")}
+        </button>
+      )}
       <Sheet open={open} onClose={() => setOpen(false)} title={t("deleteTitle")} closeLabel={tc("close")}>
         <form action={action} className="flex flex-col gap-4">
           <p className="text-[14px] text-mu">{t("deleteLead")}</p>

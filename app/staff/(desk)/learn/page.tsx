@@ -25,7 +25,7 @@ export default async function StaffLearnPage() {
     <>
       <div className="flex flex-wrap items-end justify-between gap-3">
         <PageIntro title={t("title")} sub={t("lead")} />
-        <Link href="/staff/learn/new" className={`${buttonStyles.primary} mb-4 h-11 text-[14px]`}>
+        <Link href="/staff/learn/new" className={`${buttonStyles.primaryCompact} mb-4`}>
           {t("new")}
         </Link>
       </div>
