@@ -36,7 +36,18 @@ export async function requireStaff(options: { admin?: boolean } = {}): Promise<S
   return staff;
 }
 
-export type StaffCounts = { queue: number; urgent: number; pending: number; hidden: number; appeals: number };
+export type StaffCounts = {
+  queue: number;
+  urgent: number;
+  pending: number;
+  hidden: number;
+  appeals: number;
+  /** When the oldest item in the queue arrived, or null when it is empty. */
+  oldest: string | null;
+};
+
+/** The queue page shows at most this many items (urgent first, then oldest). */
+export const QUEUE_LIMIT = 100;
 
 export async function getStaffCounts(): Promise<StaffCounts> {
   const supabase = await createSupabaseServerClient();
@@ -48,6 +59,7 @@ export async function getStaffCounts(): Promise<StaffCounts> {
     pending: c.pending ?? 0,
     hidden: c.hidden ?? 0,
     appeals: c.appeals ?? 0,
+    oldest: c.oldest ?? null,
   };
 }
 
@@ -68,6 +80,7 @@ export type QueueItem = {
   author: {
     id: string;
     alias: string;
+    avatar: "linh" | "mya";
     trust: "new" | "trusted";
     approvedCount: number;
     strikes: number;
@@ -85,7 +98,7 @@ export async function getQueue(tab: QueueTab): Promise<QueueItem[]> {
     .is("author_deleted_at", null)
     .order("urgent", { ascending: false })
     .order("created_at", { ascending: true })
-    .limit(100);
+    .limit(QUEUE_LIMIT);
   query = tab === "pending" || tab === "hidden" ? query.eq("status", tab) : query.in("status", ["pending", "hidden"]);
   if (tab === "urgent") query = query.eq("urgent", true);
 
@@ -98,7 +111,7 @@ export async function getQueue(tab: QueueTab): Promise<QueueItem[]> {
 
   const [authors, parents, reports] = await Promise.all([
     authorIds.length
-      ? supabase.from("profiles").select("id, alias, trust, approved_count, strikes, role").in("id", authorIds)
+      ? supabase.from("profiles").select("id, alias, avatar, trust, approved_count, strikes, role").in("id", authorIds)
       : null,
     parentIds.length ? supabase.from("posts").select("id, body").in("id", parentIds) : null,
     hiddenIds.length ? supabase.from("reports").select("post_id, reason").in("post_id", hiddenIds) : null,
@@ -127,6 +140,7 @@ export async function getQueue(tab: QueueTab): Promise<QueueItem[]> {
         ? {
             id: a.id,
             alias: a.alias,
+            avatar: a.avatar,
             trust: a.trust,
             approvedCount: a.approved_count,
             strikes: a.strikes,

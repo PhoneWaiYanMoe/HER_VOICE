@@ -1,7 +1,8 @@
 /**
- * An on/off setting row (ME-2). The switch is a submit button with
- * role="switch", so it works without JavaScript and screen readers announce
- * its state. The row title and description name it.
+ * An on/off setting row (ME-2; Figma screen 11): title and description on the
+ * left, a 50 × 30 switch on the right, violet when on. The switch is a submit
+ * button with role="switch", so it works without JavaScript and screen
+ * readers announce its state; the description is read with it.
  */
 export function SwitchForm({
   id,
@@ -9,25 +10,20 @@ export function SwitchForm({
   checked,
   title,
   description,
-  last,
 }: {
   id: string;
   action: (formData: FormData) => Promise<void>;
   checked: boolean;
   title: string;
   description: string;
-  last?: boolean;
 }) {
   return (
-    <form
-      action={action}
-      className={`flex min-h-[68px] items-center justify-between gap-3 px-[18px] py-3 ${last ? "" : "border-b border-bd"}`}
-    >
-      <span>
-        <b id={`${id}-label`} className="block text-sm font-semibold">
+    <form action={action} className="flex min-h-[65px] items-center gap-3 border-b border-mist px-[18px] py-[13px]">
+      <span className="min-w-0 flex-1 leading-[1.4]">
+        <span id={`${id}-label`} className="block text-[14px] font-semibold">
           {title}
-        </b>
-        <span id={`${id}-desc`} className="block text-[12px] text-mu">
+        </span>
+        <span id={`${id}-desc`} className="block text-[12px] leading-[1.45] text-mu">
           {description}
         </span>
       </span>
@@ -38,7 +34,7 @@ export function SwitchForm({
         aria-checked={checked}
         aria-labelledby={`${id}-label`}
         aria-describedby={`${id}-desc`}
-        className="relative h-7 w-[46px] shrink-0 rounded-[14px] bg-switch-off transition-colors aria-checked:bg-p before:absolute before:top-[3.5px] before:left-[3.5px] before:size-[21px] before:rounded-full before:bg-white before:transition-transform aria-checked:before:translate-x-[18px]"
+        className="relative h-[30px] w-[50px] shrink-0 rounded-full bg-soft transition-colors before:absolute before:top-[3px] before:left-[3px] before:size-6 before:rounded-full before:bg-white before:transition-transform aria-checked:bg-violet aria-checked:before:translate-x-5"
       />
     </form>
   );

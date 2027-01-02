@@ -18,7 +18,8 @@
     "space": "SafeSpace",
     "hub": "Support",
     "learn": "Learn",
-    "me": "Me"
+    "me": "Me",
+    "backToTop": "Back to top"
   },
   "home": {
     "title": "Speak. Connect. Be safe.",
@@ -37,7 +38,14 @@
     "about": "About",
     "privacy": "Privacy & Safety",
     "guidelines": "Guidelines",
-    "deleted": "Your account was deleted. Thank you for being part of HerVoice."
+    "deleted": "Your account was deleted. Thank you for being part of HerVoice.",
+    "welcomeNote": "Free · No email · No real name",
+    "greeting": "Hi, {alias}",
+    "needTitle": "What do you need?",
+    "toTalk": "To talk",
+    "toFindHelp": "To find help",
+    "toLearn": "To learn my rights",
+    "peersNote": "Peers here are not professionals. In danger? Tap Emergency."
   },
   "emergency": {
     "title": "Emergency contacts",
@@ -165,7 +173,21 @@
         "upheld": "Appeal reviewed · the decision stands",
         "overturned": "Appeal reviewed · your post was restored"
       }
-    }
+    },
+    "share": "Share",
+    "moreReplies": "More replies",
+    "showingReplies": "Showing {shown} of {total} replies",
+    "readMore": "Read more",
+    "olderNote": "You're looking at older posts.",
+    "backToNewest": "Back to newest",
+    "day": {
+      "today": "Today",
+      "yesterday": "Yesterday",
+      "week": "Earlier this week",
+      "earlier": "Older"
+    },
+    "jumpToReply": "Write a reply",
+    "repliesOldestFirst": "Replies, oldest first"
   },
   "hub": {
     "title": "Support Hub",
@@ -192,7 +214,14 @@
     "legendLabel": "What the badges mean",
     "legendListed": "Listed: from public information only.",
     "legendContacted": "Contacted: we reached out and are waiting for a reply.",
-    "legendVerified": "Verified partner: the organisation confirmed its details with us."
+    "legendVerified": "Verified partner: the organisation confirmed its details with us.",
+    "more": "More services",
+    "showing": "Showing {shown} of {total}",
+    "allCities": "All cities",
+    "cityLabel": "Filter by city",
+    "details": "Details",
+    "less": "Less",
+    "callName": "Call {name}"
   },
   "learn": {
     "title": "Learn",
@@ -207,7 +236,18 @@
       "category": "Device safety",
       "title": "Clear your traces",
       "body": "If someone else checks your phone or computer, these steps make your visit to HerVoice harder to find. Nothing here can remove spyware. If you think your phone is being watched, use a device they can't touch, like a friend's phone or a library computer.\n\n## Use private browsing\n\n- Chrome: tap ⋮, then New Incognito tab.\n- Safari on iPhone: tap the tabs button, then Private.\n- Private tabs keep no history or cookies after you close them. You'll need your recovery phrase each time.\n\n## Delete history in Chrome\n\n- Android: tap ⋮ › History › Delete browsing data. Choose a time range, tick Browsing history and Cookies and site data, then tap Delete data.\n- Computer: press Ctrl+H (Cmd+Y on a Mac), then Delete browsing data.\n- To remove only this site: open History, find HerVoice and remove those entries.\n\n## Delete history in Safari on iPhone\n\n- Open Settings › Apps › Safari › Clear History and Website Data. On older iPhones it is Settings › Safari.\n- To remove only this site: in Safari, tap the book icon › History, then swipe left on the entries.\n\n## Other places to check\n\n- Bookmarks, saved links and home screen icons. An installed HerVoice shows as \"Notes\" unless you changed it.\n- Your keyboard may suggest words you typed here. You can reset its learned words in the keyboard settings.\n- Screenshots and downloads.\n- A signed-in Google or Apple account may sync your history to other devices.\n\n## Before you put the phone down\n\nSign out in Me if the phone is shared. If someone comes close, tap Exit or press Esc twice."
-    }
+    },
+    "allTitle": "All guides",
+    "searchLabel": "Search guides",
+    "searchPlaceholder": "Search guides…",
+    "search": "Search",
+    "filterLabel": "Filter by topic",
+    "all": "All",
+    "results": "{count, plural, one {# guide} other {# guides}}",
+    "clear": "Clear search",
+    "noMatch": "No guides match. Try another word or topic.",
+    "showing": "Showing {shown} of {total}",
+    "more": "More guides"
   },
   "me": {
     "title": "Me",
@@ -258,7 +298,9 @@
     "confirmDelete": "Delete my account",
     "deleting": "Deleting…",
     "errorWrong": "That isn't this account's recovery phrase.",
-    "errorStaff": "Staff accounts are removed by an admin."
+    "errorStaff": "Staff accounts are removed by an admin.",
+    "clearTraces": "Clear my traces",
+    "savedShowAll": "Show all {count} saved"
   },
   "identity": {
     "step": "Step {n} of 2",
@@ -301,7 +343,15 @@
     "startLink": "Create an anonymous identity",
     "lostPhrase": "Lost your phrase? It can't be recovered, but you can start again with a new identity.",
     "signOut": "Sign out",
-    "signOutHint": "On a shared phone, sign out when you finish. You'll need your phrase to come back."
+    "signOutHint": "On a shared phone, sign out when you finish. You'll need your phrase to come back.",
+    "hereYouAre": "Here, you are",
+    "onlyName": "The only name anyone sees.",
+    "numberNext": "Your number is added when you continue.",
+    "continue": "Continue",
+    "chooseLabel": "Who you appear as",
+    "keyTitle": "Your 4 words\nare your key.",
+    "writeDown": "Write them down. We can't recover them.",
+    "hideThem": "Hide them from anyone who checks your phone."
   },
   "categories": {
     "hotline": "Hotline",
@@ -390,7 +440,9 @@
       "strikeHint3": "A third strike suspends this alias.",
       "suspend": "Suspend alias now",
       "suspendNote": "Only for a severe violation. Reason (no personal details)",
-      "done": "Done."
+      "done": "Done.",
+      "oldest": "Oldest waiting: {age}",
+      "limited": "showing the first {count}"
     },
     "appeals": {
       "title": "Appeals",

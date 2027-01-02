@@ -1,10 +1,12 @@
 import type { Metadata, Viewport } from "next";
-import { Be_Vietnam_Pro, Noto_Sans_Myanmar, Playfair_Display } from "next/font/google";
+import { Be_Vietnam_Pro, Bricolage_Grotesque, Padauk } from "next/font/google";
 import { cookies } from "next/headers";
 import { NextIntlClientProvider } from "next-intl";
 import { getLocale, getTranslations } from "next-intl/server";
 import { AutoLock } from "@/components/AutoLock";
+import { BackToTop } from "@/components/BackToTop";
 import { AppFrame, MainNav } from "@/components/MainNav";
+import { MotionStage } from "@/components/MotionStage";
 import { ServiceWorker } from "@/components/ServiceWorker";
 import { THEME_COOKIE, toTheme } from "@/i18n/config";
 import { getDeviceSettings } from "@/lib/device";
@@ -17,19 +19,19 @@ const beVietnam = Be_Vietnam_Pro({
   variable: "--font-be-vietnam",
   display: "swap",
 });
-// Not preloaded: the file is only fetched when Burmese glyphs appear (NFR-4).
-const notoMyanmar = Noto_Sans_Myanmar({
+// Burmese (Figma: Padauk). Not preloaded: the file is only fetched when Burmese glyphs appear (NFR-4).
+const padauk = Padauk({
   subsets: ["myanmar"],
-  weight: ["400", "600"],
-  variable: "--font-noto-myanmar",
+  weight: ["400", "700"],
+  variable: "--font-padauk",
   display: "swap",
   preload: false,
 });
-const playfair = Playfair_Display({
-  subsets: ["latin"],
-  weight: ["500"],
-  style: ["italic"],
-  variable: "--font-playfair",
+// Headings and the wordmark. One variable file covers every weight.
+const bricolage = Bricolage_Grotesque({
+  subsets: ["latin", "latin-ext", "vietnamese"],
+  axes: ["opsz"],
+  variable: "--font-bricolage",
   display: "swap",
 });
 
@@ -68,9 +70,10 @@ export const viewport: Viewport = {
 };
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
-  const [locale, t, tl, cookieStore, device] = await Promise.all([
+  const [locale, t, tc, tl, cookieStore, device] = await Promise.all([
     getLocale(),
     getTranslations("nav"),
+    getTranslations("common"),
     getTranslations("lock"),
     cookies(),
     getDeviceSettings(),
@@ -78,11 +81,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   const theme = toTheme(cookieStore.get(THEME_COOKIE)?.value);
 
   return (
-    <html
-      lang={locale}
-      data-theme={theme}
-      className={`${beVietnam.variable} ${notoMyanmar.variable} ${playfair.variable}`}
-    >
+    <html lang={locale} data-theme={theme} className={`${beVietnam.variable} ${padauk.variable} ${bricolage.variable}`}>
       <body className="min-h-dvh font-sans">
         <NextIntlClientProvider>
           <AppFrame>{children}</AppFrame>
@@ -91,7 +90,10 @@ export default async function RootLayout({ children }: { children: React.ReactNo
             labels={{ title: tl("title"), empty: tl("empty"), continue: tl("continue") }}
           />
           <ServiceWorker />
+          <MotionStage />
+          <BackToTop label={t("backToTop")} />
           <MainNav
+            brand={tc("brand")}
             label={t("label")}
             labels={{ home: t("home"), space: t("space"), hub: t("hub"), learn: t("learn"), me: t("me") }}
           />

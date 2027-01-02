@@ -12,10 +12,10 @@ function NavLink({ item }: { item: Item }) {
     <Link
       href={item.href}
       aria-current={active ? "page" : undefined}
-      className="flex min-h-11 items-center justify-between rounded-btn px-3 text-[14px] text-tx no-underline aria-[current=page]:bg-tint aria-[current=page]:font-semibold aria-[current=page]:text-pd"
+      className="flex min-h-11 items-center justify-between rounded-full px-4 text-[14px] text-tx no-underline aria-[current=page]:bg-tint aria-[current=page]:font-semibold aria-[current=page]:text-pd"
     >
       {item.label}
-      {item.count ? <span className="text-mu tabular-nums">{item.count}</span> : null}
+      {item.count ? <span className="tabular-nums">{item.count}</span> : null}
     </Link>
   );
 }
@@ -41,9 +41,9 @@ export function StaffNav({
       ))}
       {adminItems && (
         <>
-          <span className="mx-3 mt-4 mb-1 text-[12px] font-semibold text-mu">{adminLabel}</span>
+          <span className="mx-4 mt-5 mb-1 text-[12px] font-semibold text-mu">{adminLabel}</span>
           {adminNote ? (
-            <Link href="/staff/verify" className="mx-3 text-[13px] font-semibold text-pd">
+            <Link href="/staff/verify" className="mx-4 text-[13px] font-semibold text-pd">
               {adminNote}
             </Link>
           ) : (

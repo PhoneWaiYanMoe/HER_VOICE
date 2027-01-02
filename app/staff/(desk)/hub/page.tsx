@@ -26,7 +26,7 @@ export default async function StaffHubPage() {
     <>
       <div className="flex flex-wrap items-end justify-between gap-3">
         <PageIntro title={t("title")} sub={t("lead")} />
-        <Link href="/staff/hub/new" className={`${buttonStyles.primary} mb-4 h-11 text-[14px]`}>
+        <Link href="/staff/hub/new" className={`${buttonStyles.primaryCompact} mb-4`}>
           {t("new")}
         </Link>
       </div>

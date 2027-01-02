@@ -75,12 +75,7 @@ export default async function AppealsPage() {
                   className="h-11 rounded-btn border border-bd-strong bg-bg px-3"
                 />
                 <div className="flex flex-wrap gap-2">
-                  <button
-                    type="submit"
-                    name="decision"
-                    value="overturn"
-                    className={`${buttonStyles.primary} h-11 text-[14px]`}
-                  >
+                  <button type="submit" name="decision" value="overturn" className={buttonStyles.primaryCompact}>
                     {t("overturn")}
                   </button>
                   <button type="submit" name="decision" value="uphold" className={buttonStyles.outline}>

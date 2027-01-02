@@ -19,7 +19,11 @@ export function isStaffPath(pathname: string) {
 /** Leaves room for the member navigation, except on staff screens. */
 export function AppFrame({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
-  return <div className={isStaffPath(pathname) ? "" : "pb-20 min-[900px]:pb-0 min-[900px]:pl-[220px]"}>{children}</div>;
+  return (
+    <div data-app-frame className={isStaffPath(pathname) ? "" : "pb-[84px] min-[900px]:pb-0 min-[900px]:pl-[220px]"}>
+      {children}
+    </div>
+  );
 }
 
 function isActive(pathname: string, href: string) {
@@ -27,15 +31,31 @@ function isActive(pathname: string, href: string) {
 }
 
 /** Bottom tab bar on phones, left sidebar from 900px (as in the prototype). */
-export function MainNav({ label, labels }: { label: string; labels: Record<(typeof ITEMS)[number]["key"], string> }) {
+export function MainNav({
+  brand,
+  label,
+  labels,
+}: {
+  brand: string;
+  label: string;
+  labels: Record<(typeof ITEMS)[number]["key"], string>;
+}) {
   const pathname = usePathname();
   if (isStaffPath(pathname)) return null; // staff screens have their own navigation
 
   return (
     <nav
+      data-main-nav
+      style={{ viewTransitionName: "main-nav" }}
       aria-label={label}
-      className="fixed inset-x-0 bottom-0 z-20 flex border-t border-bd bg-bg pb-[env(safe-area-inset-bottom)] min-[900px]:top-16 min-[900px]:right-auto min-[900px]:w-[220px] min-[900px]:flex-col min-[900px]:gap-1 min-[900px]:border-t-0 min-[900px]:border-r min-[900px]:p-3"
+      className="fixed inset-x-0 bottom-0 z-20 flex rounded-t-[28px] bg-paper px-2 pb-[env(safe-area-inset-bottom)] shadow-[0_-6px_24px_rgba(43,18,69,.08)] min-[900px]:top-0 min-[900px]:right-auto min-[900px]:w-[220px] min-[900px]:flex-col min-[900px]:gap-1 min-[900px]:rounded-none min-[900px]:px-3 min-[900px]:shadow-[1px_0_0_var(--bd)]"
     >
+      <Link
+        href="/"
+        className="hidden h-[76px] items-center px-4 font-brand text-[24px] font-bold tracking-[-0.025em] text-pd no-underline min-[900px]:mb-3 min-[900px]:flex"
+      >
+        {brand}
+      </Link>
       {ITEMS.map((item) => {
         const active = isActive(pathname, item.href);
         return (
@@ -43,9 +63,11 @@ export function MainNav({ label, labels }: { label: string; labels: Record<(type
             key={item.href}
             href={item.href}
             aria-current={active ? "page" : undefined}
-            className="flex flex-1 flex-col items-center gap-0.5 pt-2 pb-2.5 text-[11px] text-mu no-underline aria-[current=page]:font-semibold aria-[current=page]:text-p min-[900px]:flex-none min-[900px]:flex-row min-[900px]:gap-3 min-[900px]:rounded-btn min-[900px]:px-3 min-[900px]:py-2.5 min-[900px]:text-[15px] min-[900px]:aria-[current=page]:bg-tint min-[900px]:aria-[current=page]:text-pd"
+            className="group flex h-[84px] flex-1 flex-col items-center justify-center gap-[3px] text-[11px] text-mu no-underline aria-[current=page]:font-semibold aria-[current=page]:text-pd min-[900px]:h-auto min-[900px]:flex-none min-[900px]:flex-row min-[900px]:justify-start min-[900px]:gap-3 min-[900px]:rounded-full min-[900px]:px-4 min-[900px]:py-2.5 min-[900px]:text-[15px] min-[900px]:aria-[current=page]:bg-lilac"
           >
-            <Icon name={item.icon} />
+            <span className="grid h-8 w-[54px] place-items-center rounded-full transition-transform group-active:scale-90 group-aria-[current=page]:animate-pop group-aria-[current=page]:bg-lilac min-[900px]:h-auto min-[900px]:w-auto min-[900px]:group-aria-[current=page]:animate-none min-[900px]:group-aria-[current=page]:bg-transparent">
+              <Icon name={item.icon} />
+            </span>
             {labels[item.key]}
           </Link>
         );

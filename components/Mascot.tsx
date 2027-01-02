@@ -1,3 +1,5 @@
+import { enter } from "@/lib/motion";
+
 /**
  * Mascot direction A ("Portrait friends"), from the approved design canvas.
  * Linh: long hair, lotus clip, áo dài collar. Mya: hair bun, gold flower, thanaka.
@@ -29,7 +31,8 @@ function LinhShapes() {
   );
 }
 
-function MyaShapes() {
+/** `alive` makes Mya blink now and then (big illustrations only, so feeds stay calm). */
+function MyaShapes({ alive = false }: { alive?: boolean }) {
   return (
     <>
       <circle cx="60" cy="21" r="12" fill="#211A2B" />
@@ -42,17 +45,32 @@ function MyaShapes() {
       <path d="M38 56 C35 33 48 27 60 27 C72 27 85 33 82 56 C78 42 70 36 60 36 C50 36 42 42 38 56 Z" fill="#211A2B" />
       <ellipse cx="46" cy="64" rx="6" ry="5" fill="#F3E3B8" opacity=".95" />
       <ellipse cx="74" cy="64" rx="6" ry="5" fill="#F3E3B8" opacity=".95" />
-      <circle cx="52" cy="56" r="2.6" fill="#211A2B" />
-      <circle cx="68" cy="56" r="2.6" fill="#211A2B" />
-      <circle cx="53" cy="55" r=".9" fill="#FFFFFF" />
-      <circle cx="69" cy="55" r=".9" fill="#FFFFFF" />
+      <g className={alive ? "animate-blink" : undefined}>
+        <circle cx="52" cy="56" r="2.6" fill="#211A2B" />
+        <circle cx="68" cy="56" r="2.6" fill="#211A2B" />
+        <circle cx="53" cy="55" r=".9" fill="#FFFFFF" />
+        <circle cx="69" cy="55" r=".9" fill="#FFFFFF" />
+      </g>
       <path d="M55 67 Q60 72 65 67" stroke="#8A4048" strokeWidth="2" fill="none" strokeLinecap="round" />
     </>
   );
 }
 
 /** Round avatar, cropped to head and shoulders. Decorative: the alias text names the person. */
-export function MascotAvatar({ who, size = 40 }: { who: "linh" | "mya"; size?: number }) {
+export function MascotAvatar({
+  who,
+  size = 40,
+  ground = "var(--lilac)",
+  className = "",
+  alive = false,
+}: {
+  alive?: boolean;
+  who: "linh" | "mya";
+  size?: number;
+  /** Circle colour behind the portrait. */
+  ground?: string;
+  className?: string;
+}) {
   return (
     <svg
       width={size}
@@ -60,31 +78,73 @@ export function MascotAvatar({ who, size = 40 }: { who: "linh" | "mya"; size?: n
       viewBox={who === "linh" ? "16 12 88 88" : "16 6 88 88"}
       aria-hidden="true"
       focusable="false"
-      className="block shrink-0 rounded-full bg-[#EFE9F7]"
+      className={`block shrink-0 rounded-full ${className}`}
+      style={{ background: ground }}
     >
-      <circle cx="60" cy="60" r="60" fill="#EFE9F7" />
-      {who === "linh" ? <LinhShapes /> : <MyaShapes />}
+      <rect width="120" height="120" fill={ground} />
+      {who === "linh" ? <LinhShapes /> : <MyaShapes alive={alive} />}
     </svg>
   );
 }
 
-/** Home illustration: Linh in front, Mya behind, on a soft violet ground. */
-export function HomeIllustration({ alt }: { alt: string }) {
+/**
+ * Linh and Mya standing side by side (Figma Home and Welcome back), Mya
+ * slightly behind. Waves drawn after it cover their lower half, and they spring
+ * up from behind those waves. `size` is each figure's width in px.
+ */
+export function Friends({
+  size,
+  alt,
+  className = "",
+  sun = false,
+  rise,
+}: {
+  size: number;
+  /** Omit for a decorative copy. */
+  alt?: string;
+  className?: string;
+  /** The deep violet "sun" behind them (Home). */
+  sun?: boolean;
+  /** How far they spring up and when each one starts, in px and seconds. */
+  rise: { from: number; linh: number; mya: number; move: number };
+}) {
+  // Figma: 240 px figures overlap by 122 px; the sun is 320 px.
+  const overlap = size * 0.508;
+  const width = size * 2 - overlap;
+  const height = size * 1.04;
   return (
     <svg
-      viewBox="0 0 390 196"
-      role="img"
+      viewBox={`0 0 ${width} ${height}`}
+      width={width}
+      height={height}
+      role={alt ? "img" : undefined}
       aria-label={alt}
-      className="block h-auto w-full bg-[#EFE9F7]"
-      preserveAspectRatio="xMidYMax slice"
+      aria-hidden={alt ? undefined : true}
+      focusable="false"
+      className={`block max-w-full overflow-visible ${className}`}
     >
-      <rect width="390" height="196" fill="#EFE9F7" />
-      <circle cx="195" cy="150" r="126" fill="#DFD2EF" />
-      <g transform="translate(166 30) scale(1.39)">
-        <MyaShapes />
+      {sun && (
+        <circle
+          cx={width / 2}
+          cy={size * 0.567}
+          r={size * 0.667}
+          fill="var(--deep)"
+          {...enter({ scale: 0.5, move: 1.1, fade: 0.5 }, "origin-center [transform-box:fill-box]")}
+        />
+      )}
+      <g {...enter({ delay: rise.mya, y: rise.from, move: rise.move, fade: false, spring: true })}>
+        <g className={sun ? "animate-bob-mya" : undefined}>
+          <g transform={`translate(${size - overlap} 0) scale(${size / 120})`}>
+            <MyaShapes alive />
+          </g>
+        </g>
       </g>
-      <g transform="translate(58 30) scale(1.39)">
-        <LinhShapes />
+      <g {...enter({ delay: rise.linh, y: rise.from, move: rise.move, fade: false, spring: true })}>
+        <g className={sun ? "animate-bob-linh" : undefined}>
+          <g transform={`scale(${size / 120})`}>
+            <LinhShapes />
+          </g>
+        </g>
       </g>
     </svg>
   );

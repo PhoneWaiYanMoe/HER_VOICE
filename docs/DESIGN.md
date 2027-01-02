@@ -150,6 +150,8 @@ Strikes (`apply_strike`, internal): 1 = removed with reason, 2 = back to pre-mod
 
 **Delete account** → user re-enters the phrase (re-authenticates) → `delete_account(keep_posts bool)` → either deletes the posts or sets `author_id = null` → deletes saved items, reports and the profile → the auth user is deleted on the server with the service-role key.
 
+**Motion** → the Figma timelines ("Voices as light") as CSS only, in the Motion section of `app/globals.css`. Entrances use `enter()` from `lib/motion.ts`, headlines use `components/Headline.tsx`, and waves take `flow`, `seconds` and `draw`. `MotionStage` holds entrances below the fold until they are scrolled into view. Links that go a level deeper pass `transitionTypes={PUSH}`; other navigation dissolves. All of it is off under `prefers-reduced-motion`.
+
 **Quick exit** → `window.location.replace('https://www.google.com/search?q=weather')`; triggered by the button, Esc pressed twice within 700 ms, or `devicemotion` shake: 3 jolts over 15 m/s² within 1 s (`createShakeDetector`). Where the browser asks for motion permission (iOS), Me › Quick exit shows "Turn on shake to exit". No state is kept on the device apart from the Supabase session cookie and the settings cookies below.
 
 **Device settings (Day 4)** are httpOnly cookies set by Server Actions, never `localStorage` (SAFE-3): `hv_locale`, `hv_theme`, `hv_country` (emergency numbers, EM-2: VN default, TH, MM; numbers live in `lib/emergency.ts`), `hv_disguise` (SAFE-2: every tab title becomes "Notes"/"Ghi chú"/"မှတ်စု" and the icon a plain notepad, via `generateMetadata` in the root layout), `hv_autolock` (SAFE-4: after 5 idle minutes, or on returning to the tab after that long, a full-screen "Notes" dialog covers the page; it hides the screen, it is not a password lock), `hv_app_icon` (SAFE-5: the layout links `/icons/neutral.webmanifest` ("Notes") by default or `/icons/branded.webmanifest`; a manifest request carries no cookies, so the choice is made in the page head).
@@ -191,7 +193,7 @@ The locale is stored in a cookie (no `/en/` prefix), so URLs stay short and neut
   - Other headers show the brand, Exit and Emergency.
   - The bottom nav uses 11px labels.
   - The recovery phrase warning is a neutral panel with a primary-coloured icon.
-- **Touch targets** ≥ 44 px; bottom tab bar on phones, left sidebar at ≥ 900 px.
+- **Touch targets** ≥ 44 px; bottom tab bar on phones, left sidebar at ≥ 900 px. From 1100 px (the `wide:` breakpoint) screens use two columns up to 1200 px wide; guides and threads keep a narrow reading column.
 - **Components:** Header, BottomNav/SideNav, ListRow, Panel, FilterChips (horizontal scroll), Badge, Button (primary/outline/danger), SegmentedControl, Switch, Sheet (Emergency, composer), Toast, Mascot, DemoBanner.
 
 ## 9. Security summary (detailed version goes into CLAUDE.md)

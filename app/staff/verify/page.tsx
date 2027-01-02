@@ -20,7 +20,7 @@ export default async function VerifyPage() {
   return (
     <main className="mx-auto flex max-w-[480px] flex-col gap-6 px-5 pt-16 pb-10">
       <div>
-        <span className="font-brand text-2xl text-pd italic">HerVoice</span>
+        <span className="font-brand text-2xl font-bold text-pd">HerVoice</span>
         <h1 className="mt-4 text-[28px] leading-tight font-semibold tracking-[-0.025em]">
           {hasFactor ? t("title") : t("enrollTitle")}
         </h1>

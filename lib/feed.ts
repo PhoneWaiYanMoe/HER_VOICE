@@ -96,28 +96,30 @@ async function attachAppeals<T extends FeedItem>(supabase: Supabase, items: T[])
   return items.map((i) => ({ ...i, appeal: byPost.get(i.id) ?? null }));
 }
 
-/** Published replies per post, plus the newest one for the preview. */
+/**
+ * Published reply count and the newest reply per post. The database counts
+ * (reply_stats), so a post with thousands of replies costs the same as one
+ * with two: only the newest reply of each post is fetched.
+ */
 async function withReplies(supabase: Supabase, posts: Row[], authors: Map<string, Author>): Promise<FeedPost[]> {
   if (posts.length === 0) return [];
-  const { data } = await supabase
-    .from("posts")
-    .select(COLUMNS)
-    .in(
-      "parent_id",
-      posts.map((p) => p.id),
-    )
-    .eq("status", "published")
-    .order("published_at", { ascending: false });
-  const replies = (data ?? []) as Row[];
-  const replyAuthors = await authorsFor(supabase, replies);
+  const { data: stats } = await supabase.rpc("reply_stats", { post_ids: posts.map((p) => p.id) });
+  const byPost = new Map((stats ?? []).map((s) => [s.post_id, s]));
+  const latestIds = (stats ?? []).map((s) => s.latest_id).filter(Boolean);
+  const { data } = latestIds.length
+    ? await supabase.from("posts").select(COLUMNS).in("id", latestIds)
+    : { data: [] as Row[] };
+  const latest = new Map(((data ?? []) as Row[]).map((r) => [r.id, r]));
+  const replyAuthors = await authorsFor(supabase, [...latest.values()]);
   for (const [k, v] of replyAuthors) authors.set(k, v);
 
   return posts.map((post) => {
-    const own = replies.filter((r) => r.parent_id === post.id);
+    const stat = byPost.get(post.id);
+    const newest = stat ? latest.get(stat.latest_id) : undefined;
     return {
       ...toItem(post, authors),
-      replyCount: own.length,
-      latestReply: own[0] ? toItem(own[0], authors) : null,
+      replyCount: stat?.reply_count ?? 0,
+      latestReply: newest ? toItem(newest, authors) : null,
     };
   });
 }
@@ -169,24 +171,45 @@ export async function getFeed(
   };
 }
 
-export async function getThread(id: string): Promise<{ post: FeedItem; replies: FeedItem[] } | null> {
+/** Replies shown per step in a thread ("More replies" adds this many). */
+export const REPLY_PAGE = 30;
+/** Never render more than this in one page, whatever ?show= says. */
+export const REPLY_SHOW_MAX = 300;
+
+/**
+ * A post and its replies, oldest first, the first `show` of them. The reply
+ * count comes from the database, so the page knows whether there are more.
+ */
+export async function getThread(
+  id: string,
+  show = REPLY_PAGE,
+): Promise<{ post: FeedItem; replies: FeedItem[]; replyCount: number; more: boolean } | null> {
   if (!supabasePublicEnv() || !z.uuid().safeParse(id).success) return null;
   const supabase = await createSupabaseServerClient();
 
-  const [{ data: post }, { data: replies }] = await Promise.all([
+  const [{ data: post }, { data: replies }, { data: stats }] = await Promise.all([
     supabase.from("posts").select(COLUMNS).eq("id", id).is("parent_id", null).maybeSingle(),
-    supabase.from("posts").select(COLUMNS).eq("parent_id", id).order("created_at", { ascending: true }),
+    supabase
+      .from("posts")
+      .select(COLUMNS)
+      .eq("parent_id", id)
+      .order("created_at", { ascending: true })
+      .limit(show + 1),
+    supabase.rpc("reply_stats", { post_ids: [id] }),
   ]);
   if (!post) return null;
 
-  const rows = [post as Row, ...((replies ?? []) as Row[])];
-  const authors = await authorsFor(supabase, rows);
+  const all = (replies ?? []) as Row[];
+  const page = all.slice(0, show);
+  const authors = await authorsFor(supabase, [post as Row, ...page]);
   const [main] = await attachAppeals(supabase, [toItem(post as Row, authors)]);
   return {
     post: main,
     replies: await attachAppeals(
       supabase,
-      ((replies ?? []) as Row[]).map((r) => toItem(r, authors)),
+      page.map((r) => toItem(r, authors)),
     ),
+    replyCount: stats?.[0]?.reply_count ?? 0,
+    more: all.length > show,
   };
 }
