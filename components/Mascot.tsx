@@ -1,3 +1,5 @@
+import { enter } from "@/lib/motion";
+
 /**
  * Mascot direction A ("Portrait friends"), from the approved design canvas.
  * Linh: long hair, lotus clip, áo dài collar. Mya: hair bun, gold flower, thanaka.
@@ -58,7 +60,7 @@ function MyaShapes({ alive = false }: { alive?: boolean }) {
 export function MascotAvatar({
   who,
   size = 40,
-  ground = "#D8C9EA",
+  ground = "var(--lilac)",
   className = "",
   alive = false,
 }: {
@@ -85,45 +87,63 @@ export function MascotAvatar({
   );
 }
 
-/** Welcome (2026-12-28 design): both friends, large, rising from the bottom of the violet screen. */
-export function WelcomeIllustration({ alt, className = "" }: { alt: string; className?: string }) {
+/**
+ * Linh and Mya standing side by side (Figma Home and Welcome back), Mya
+ * slightly behind. Waves drawn after it cover their lower half, and they spring
+ * up from behind those waves. `size` is each figure's width in px.
+ */
+export function Friends({
+  size,
+  alt,
+  className = "",
+  sun = false,
+  rise,
+}: {
+  size: number;
+  /** Omit for a decorative copy. */
+  alt?: string;
+  className?: string;
+  /** The deep violet "sun" behind them (Home). */
+  sun?: boolean;
+  /** How far they spring up and when each one starts, in px and seconds. */
+  rise: { from: number; linh: number; mya: number; move: number };
+}) {
+  // Figma: 240 px figures overlap by 122 px; the sun is 320 px.
+  const overlap = size * 0.508;
+  const width = size * 2 - overlap;
+  const height = size * 1.04;
   return (
     <svg
-      viewBox="0 0 390 340"
-      role="img"
+      viewBox={`0 0 ${width} ${height}`}
+      width={width}
+      height={height}
+      role={alt ? "img" : undefined}
       aria-label={alt}
-      preserveAspectRatio="xMidYMax meet"
-      className={`block h-auto w-full ${className}`}
+      aria-hidden={alt ? undefined : true}
+      focusable="false"
+      className={`block max-w-full overflow-visible ${className}`}
     >
-      <circle cx="195" cy="196" r="178" fill="#D8C9EA" />
-      {/* The outer groups move; the inner ones keep their placement. */}
-      <g className="animate-float" style={{ animationDelay: "-2.5s" }}>
-        <g transform="translate(130 38) scale(2.52)">
-          <MyaShapes alive />
+      {sun && (
+        <circle
+          cx={width / 2}
+          cy={size * 0.567}
+          r={size * 0.667}
+          fill="var(--deep)"
+          {...enter({ scale: 0.5, move: 1.1, fade: 0.5 }, "origin-center [transform-box:fill-box]")}
+        />
+      )}
+      <g {...enter({ delay: rise.mya, y: rise.from, move: rise.move, fade: false, spring: true })}>
+        <g className={sun ? "animate-bob-mya" : undefined}>
+          <g transform={`translate(${size - overlap} 0) scale(${size / 120})`}>
+            <MyaShapes alive />
+          </g>
         </g>
       </g>
-      <g className="animate-float">
-        <g transform="translate(-32 38) scale(2.52)">
-          <LinhShapes />
-        </g>
-      </g>
-    </svg>
-  );
-}
-
-/** Home "To talk" card: the two friends at the bottom of the card. Decorative. */
-export function TalkIllustration({ className = "" }: { className?: string }) {
-  return (
-    <svg viewBox="0 -10 350 200" aria-hidden="true" focusable="false" className={`block h-auto ${className}`}>
-      <circle cx="175" cy="140" r="138" fill="#D8C9EA" />
-      <g className="animate-float" style={{ animationDelay: "-2.5s" }}>
-        <g transform="translate(138 -8) scale(1.65)">
-          <MyaShapes alive />
-        </g>
-      </g>
-      <g className="animate-float">
-        <g transform="translate(20 -8) scale(1.65)">
-          <LinhShapes />
+      <g {...enter({ delay: rise.linh, y: rise.from, move: rise.move, fade: false, spring: true })}>
+        <g className={sun ? "animate-bob-linh" : undefined}>
+          <g transform={`scale(${size / 120})`}>
+            <LinhShapes />
+          </g>
         </g>
       </g>
     </svg>

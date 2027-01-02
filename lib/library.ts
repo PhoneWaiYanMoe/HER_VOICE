@@ -1,4 +1,5 @@
 import "server-only";
+import { foldForSearch, orgCategories, searchWords, type OrgCategory, type Trilingual } from "./content";
 import { createSupabaseServerClient } from "./supabase/server";
 import { supabasePublicEnv } from "./supabase/env";
 import type { Database } from "./supabase/database.types";
@@ -17,32 +18,134 @@ export type SavedKind = Database["public"]["Enums"]["saved_kind"];
 
 const ORG_COLUMNS = "id, name, description, categories, city, website, phone, verification, last_checked";
 const ARTICLE_COLUMNS = "id, slug, category, title, body, read_minutes";
+/** Lists never load article bodies: a row is a few hundred bytes. */
+const ARTICLE_LIST_COLUMNS = "id, slug, category, title, read_minutes";
 
-const verificationOrder = { verified: 0, contacted: 1, listed: 2 } as const;
+export type ArticleSummary = Omit<Article, "body">;
 
-export async function getOrganizations(): Promise<Organization[]> {
-  if (!supabasePublicEnv()) return [];
+/** Services shown per step in the Hub ("More services" adds this many), and the cap. */
+export const ORG_PAGE = 20;
+export const ORG_SHOW_MAX = 200;
+/** Guides shown as colour bands on Learn, then per step in "All guides", and the cap. */
+export const ARTICLE_BANDS = 6;
+export const ARTICLE_PAGE = 20;
+export const ARTICLE_SHOW_MAX = 200;
+
+/**
+ * HUB-1…3: one page of services. Every word must match the service's own
+ * text (name, city, descriptions, category keys) or one of the reader's
+ * labels for it, such as a translated category name or "Verified partner".
+ * Verified partners first, then the admin's order.
+ */
+export async function searchOrganizations({
+  q,
+  cat,
+  city,
+  show,
+  labels,
+}: {
+  q: string;
+  cat?: OrgCategory;
+  /** One of getOrgCities(). */
+  city?: string;
+  show: number;
+  /** The reader's labels for categories and verification stages, so "pháp lý" finds legal aid. */
+  labels: { categories: Record<OrgCategory, string>; verification: Record<Organization["verification"], string> };
+}): Promise<{ orgs: Organization[]; total: number }> {
+  if (!supabasePublicEnv()) return { orgs: [], total: 0 };
   const supabase = await createSupabaseServerClient();
-  const { data } = await supabase
+  let query = supabase
     .from("organizations")
-    .select(ORG_COLUMNS)
+    .select(ORG_COLUMNS, { count: "exact" })
     .eq("published", true)
+    .order("verification", { ascending: false })
     .order("sort_order")
-    .order("name");
-  // Verified partners first, as in the design; then the admin's order.
-  return (data ?? []).sort((a, b) => verificationOrder[a.verification] - verificationOrder[b.verification]);
+    .order("name")
+    .order("id")
+    .range(0, show - 1);
+  if (cat) query = query.contains("categories", [cat]);
+  if (city) query = query.eq("city", city);
+  for (const word of searchWords(q)) {
+    const alternatives = [`search_text.ilike.*${word}*`];
+    const cats = orgCategories.filter((c) => foldForSearch(labels.categories[c]).includes(word));
+    if (cats.length) alternatives.push(`categories.ov.{${cats.join(",")}}`);
+    const stages = (["listed", "contacted", "verified"] as const).filter((v) =>
+      foldForSearch(labels.verification[v]).includes(word),
+    );
+    if (stages.length) alternatives.push(`verification.in.(${stages.join(",")})`);
+    query = query.or(alternatives.join(","));
+  }
+  const { data, count } = await query;
+  return { orgs: data ?? [], total: count ?? 0 };
 }
 
-export async function getArticles(): Promise<Article[]> {
+/** The cities that have a published service, A–Z, for the Hub's city filter. */
+export async function getOrgCities(): Promise<string[]> {
+  if (!supabasePublicEnv()) return [];
+  const supabase = await createSupabaseServerClient();
+  const { data } = await supabase.from("organizations").select("city").eq("published", true).limit(2000);
+  const cities = new Set((data ?? []).map((row) => row.city?.trim()).filter((c): c is string => Boolean(c)));
+  return [...cities].sort((a, b) => a.localeCompare(b, "vi"));
+}
+
+/** LRN-1: the first guides in the admin's order, shown as colour bands. */
+export async function getFeaturedArticles(): Promise<ArticleSummary[]> {
   if (!supabasePublicEnv()) return [];
   const supabase = await createSupabaseServerClient();
   const { data } = await supabase
     .from("articles")
-    .select(ARTICLE_COLUMNS)
+    .select(ARTICLE_LIST_COLUMNS)
     .eq("published", true)
     .order("sort_order")
-    .order("created_at");
+    .order("created_at")
+    .order("id")
+    .limit(ARTICLE_BANDS);
   return data ?? [];
+}
+
+/** The categories in use, one per English name (the key), for the filter chips. */
+export async function getArticleCategories(): Promise<Trilingual[]> {
+  if (!supabasePublicEnv()) return [];
+  const supabase = await createSupabaseServerClient();
+  const { data } = await supabase.from("articles").select("category").eq("published", true).limit(2000);
+  const byKey = new Map<string, Trilingual>();
+  for (const row of data ?? []) {
+    const category = (row.category ?? {}) as Trilingual;
+    if (category.en && !byKey.has(category.en)) byKey.set(category.en, category);
+  }
+  return [...byKey.values()].sort((a, b) => a.en!.localeCompare(b.en!));
+}
+
+/**
+ * "All guides": the guides after the bands, or every guide matching a
+ * category or search, `show` at a time.
+ */
+export async function getArticleList({
+  q,
+  cat,
+  show,
+}: {
+  q: string;
+  cat?: string;
+  show: number;
+}): Promise<{ articles: ArticleSummary[]; total: number }> {
+  if (!supabasePublicEnv()) return { articles: [], total: 0 };
+  const supabase = await createSupabaseServerClient();
+  const words = searchWords(q);
+  const filtered = Boolean(cat || words.length);
+  const skip = filtered ? 0 : ARTICLE_BANDS;
+  let query = supabase
+    .from("articles")
+    .select(ARTICLE_LIST_COLUMNS, { count: "exact" })
+    .eq("published", true)
+    .order("sort_order")
+    .order("created_at")
+    .order("id")
+    .range(skip, skip + show - 1);
+  if (cat) query = query.eq("category->>en", cat);
+  for (const word of words) query = query.ilike("search_text", `%${word}%`);
+  const { data, count } = await query;
+  return { articles: data ?? [], total: Math.max(0, (count ?? 0) - skip) };
 }
 
 export async function getArticle(slug: string): Promise<Article | null> {

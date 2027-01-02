@@ -30,6 +30,20 @@ export function foldForSearch(text: string): string {
     .trim();
 }
 
+/**
+ * Search words for the database: folded like the search_text columns
+ * (public.fold), only letters, combining marks (Burmese vowel signs), digits
+ * and "+", at most 6 words. Nothing that could change the meaning of a
+ * PostgREST filter gets through.
+ */
+export function searchWords(query: string): string[] {
+  return foldForSearch(query)
+    .split(" ")
+    .map((w) => w.replace(/[^\p{L}\p{M}\p{N}+]/gu, ""))
+    .filter(Boolean)
+    .slice(0, 6);
+}
+
 /** HUB-3: every word of the query must appear somewhere in the entry's text. */
 export function matchesSearch(query: string, haystack: string[]): boolean {
   const words = foldForSearch(query).split(" ").filter(Boolean);

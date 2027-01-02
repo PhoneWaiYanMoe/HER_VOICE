@@ -2,13 +2,15 @@ import Link from "next/link";
 import { getFormatter, getTranslations } from "next-intl/server";
 import { Icon } from "@/components/Icon";
 import { MascotAvatar } from "@/components/Mascot";
-import { Badge, stagger } from "@/components/ui";
 import type { FeedItem, FeedPost } from "@/lib/feed";
+import { enter, PUSH } from "@/lib/motion";
+import { isLong } from "@/lib/when";
 import { AppealForm, EmergencyLink } from "./AppealForm";
 import { DeleteButton } from "./DeleteButton";
 import { ReportButton } from "./ReportButton";
 
 type Viewer = { memberId: string | null };
+type Side = "left" | "right";
 
 async function labels() {
   const [t, format] = await Promise.all([getTranslations("space"), getFormatter()]);
@@ -16,9 +18,17 @@ async function labels() {
   return { t, when };
 }
 
+/** Voice text (Figma: Be Vietnam Pro Medium 20; Burmese in Padauk 21 with tall lines). */
+const VOICE_TEXT = {
+  feed: "text-[20px] leading-[1.4] font-medium tracking-[-0.01em]",
+  thread: "text-[24px] leading-[1.42] font-medium tracking-[-0.01em]",
+};
+const BURMESE =
+  "[&:lang(my)]:text-[21px] [&:lang(my)]:leading-[1.65] [&:lang(my)]:font-normal [&:lang(my)]:tracking-normal";
+
 function Body({ item, className = "" }: { item: FeedItem; className?: string }) {
   return (
-    <p lang={item.lang} className={`break-words whitespace-pre-line ${className}`}>
+    <p lang={item.lang} className={`break-words whitespace-pre-line ${BURMESE} ${className}`}>
       {item.body}
     </p>
   );
@@ -37,7 +47,7 @@ async function StatusDetails({ item }: { item: FeedItem }) {
   const { t } = await labels();
   const status = hiddenStatus(item);
   return (
-    <div className="text-[12px] text-mu">
+    <div className="text-[12px] leading-[1.45] text-mu">
       <p>{t(`statusNote.${status}`)}</p>
       {status === "removed" && item.rejectReason && (
         <p className="mt-1">
@@ -65,168 +75,238 @@ async function StatusDetails({ item }: { item: FeedItem }) {
   );
 }
 
-/** The member's own item that others can't see (SS-8): pending, hidden or removed. */
+function StatusBadge({ children }: { children: React.ReactNode }) {
+  return (
+    <span className="shrink-0 rounded-full bg-gold px-2.5 py-1 text-[12px] leading-[17px] font-semibold text-[#211a2b]">
+      {children}
+    </span>
+  );
+}
+
+/** The member's own item that others can't see (SS-8): the mist "Pending post" card. */
 export async function OwnUnpublishedCard({ item }: { item: FeedItem }) {
   const { t, when } = await labels();
   const status = hiddenStatus(item);
+  const meta = [t("you"), when(item), item.tag && t(`tags.${item.tag}`)].filter(Boolean).join(" · ");
   return (
-    <article className="animate-rise rounded-card border border-bd bg-bg px-5 pt-4 pb-3">
-      <div className="flex items-center gap-2.5 text-[14px] text-mu" role="status">
-        <Icon name="clock" size={20} className="shrink-0 text-p" />
-        <span className="flex-1">
-          <b className="font-semibold text-tx">{t(`status.${status}`)}</b> · {when(item)}
-          {item.tag && <> · {t(`tags.${item.tag}`)}</>}
-        </span>
-        <DeleteButton postId={item.id} icon="default" />
+    <article {...enter({ delay: 0.5, y: 30 }, "flex flex-col gap-2.5 rounded-[26px] bg-mist px-5 pt-[18px] pb-2")}>
+      <div className="flex items-center justify-between gap-3" role="status">
+        <span className="text-[13px] text-mu">{meta}</span>
+        <StatusBadge>{t(`status.${status}`)}</StatusBadge>
       </div>
-      <Body item={item} className="mt-2 mb-2 text-[17px]" />
+      <Body item={item} className="text-[17px] leading-[1.42] font-medium tracking-[-0.01em]" />
       <StatusDetails item={item} />
+      <div>
+        <DeleteButton postId={item.id} tone="link" />
+      </div>
     </article>
   );
 }
 
-function AuthorLine({
+/** Avatar, name and "2h · Safety · Burmese", mirrored for a right-hand speaker. */
+function Speaker({
   item,
   meta,
   you,
   formerMember,
-  size = 44,
-  ground,
-  muted = "text-mu",
-  action,
+  side,
 }: {
   item: FeedItem;
   meta: string;
   you: string | null;
   formerMember: string;
-  size?: number;
-  ground?: string;
-  muted?: string;
-  action?: React.ReactNode;
+  side: Side;
 }) {
   return (
-    <div className="flex items-center gap-3">
-      <MascotAvatar who={item.author?.avatar ?? "linh"} size={size} ground={ground} />
-      <div className="min-w-0 flex-1 leading-[1.35]">
-        <b className="text-[15px] font-semibold">
+    <div className={`flex items-center gap-2.5 ${side === "right" ? "flex-row-reverse text-right" : ""}`}>
+      <MascotAvatar who={item.author?.avatar ?? "linh"} size={46} />
+      <div className="min-w-0 leading-[1.4]">
+        <b className="block text-[14px] font-semibold text-tx">
           {item.author?.alias ?? formerMember}
-          {you && <span className={`font-normal ${muted}`}> · {you}</span>}
+          {you && <span className="font-normal text-mu"> · {you}</span>}
         </b>
-        <div className={`text-[12px] ${muted}`}>{meta}</div>
+        <span className="block text-[12px] leading-[1.45] text-mu">{meta}</span>
       </div>
-      {action}
     </div>
   );
 }
 
-/** Post text, large as in the 2026-12-28 design. Burmese needs a smaller size and taller lines. */
-const POST_TEXT =
-  "text-[21px] leading-[1.38] font-medium tracking-[-0.015em] [&:lang(my)]:text-[19px] [&:lang(my)]:leading-[1.8] [&:lang(my)]:tracking-normal";
-
 /**
- * A published post in the feed or at the top of a thread. Feed cards
- * alternate between a lilac and a deep violet card (`tone`).
+ * One voice: the speaker, then a speech bubble with the speaker-side top
+ * corner tucked in. Left voices are lilac, right voices deep violet (Figma
+ * "Voice" frames). The feed alternates sides, and each voice comes in from
+ * its own side of the screen.
  */
-export async function PostCard({
-  post,
-  viewer,
-  linkToThread,
-  tone = "tint",
-  index = 0,
+function Voice({
+  item,
+  side,
+  size,
+  meta,
+  you,
+  formerMember,
+  delay,
+  clamp,
+  children,
+  actions,
 }: {
-  post: FeedPost;
-  viewer: Viewer;
-  linkToThread: boolean;
-  tone?: "tint" | "deep";
-  /** Position in the feed, for the staggered entrance. */
-  index?: number;
+  item: FeedItem;
+  side: Side;
+  size: "feed" | "thread";
+  meta: string;
+  you: string | null;
+  formerMember: string;
+  /** Seconds before it comes in. */
+  delay: number;
+  /** Shorten a long body to a few lines; the caller adds "Read more". */
+  clamp?: boolean;
+  children?: React.ReactNode;
+  actions: React.ReactNode;
 }) {
-  const { t, when } = await labels();
-  const isOwn = viewer.memberId !== null && post.authorId === viewer.memberId;
-  const meta = [when(post), post.tag && t(`tags.${post.tag}`), t(`langs.${post.lang}`)].filter(Boolean).join(" · ");
-  const deep = tone === "deep";
-  const muted = deep ? "text-on-deep-mu" : "text-mu";
-  const action = isOwn ? (
-    <DeleteButton postId={post.id} backToFeed={!linkToThread} icon={deep ? "deep" : "default"} />
-  ) : (
-    viewer.memberId && <ReportButton postId={post.id} icon={deep ? "deep" : "default"} />
-  );
-  const replies = (
-    <>
-      <Icon name="space" size={20} />
-      {post.replyCount}
-    </>
-  );
-
+  const right = side === "right";
   return (
     <article
-      style={stagger(index)}
-      className={`animate-rise rounded-card px-5 pt-[18px] pb-3 ${deep ? "bg-deep text-on-deep" : "bg-tint text-tx"}`}
+      {...enter(
+        { delay, x: right ? 320 : -320, move: 0.9, fade: 0.3, spring: true },
+        `relative flex max-w-[440px] flex-col gap-2 ${right ? "self-end" : "self-start"} ${
+          size === "thread" ? "w-[85%]" : "w-[80%]"
+        }`,
+      )}
     >
-      <AuthorLine
-        item={post}
-        meta={meta}
-        you={isOwn ? t("you") : null}
-        formerMember={t("formerMember")}
-        ground={deep ? "#D8C9EA" : "#FFFFFF"}
-        muted={muted}
-        action={action}
-      />
-      <Body item={post} className={`mt-3 mb-1.5 ${POST_TEXT}`} />
-      {linkToThread && post.latestReply && (
-        <div className={`mt-3 rounded-[18px] px-4 py-3 text-[14px] ${deep ? "bg-white/10" : "bg-bg"}`}>
-          <b className="text-[13px] font-semibold">{post.latestReply.author?.alias ?? t("formerMember")}</b>{" "}
-          <span className={`text-[12px] ${muted}`}>· {when(post.latestReply)}</span>
-          <Body item={post.latestReply} className="line-clamp-3" />
-        </div>
-      )}
-      {linkToThread ? (
-        <Link
-          href={`/space/${post.id}`}
-          aria-label={t("replyCount", { count: post.replyCount })}
-          className="inline-flex min-h-11 items-center gap-2 text-[14px] font-semibold text-inherit no-underline"
-        >
-          {replies}
-        </Link>
-      ) : (
-        <p className="flex min-h-11 items-center gap-2 text-[14px] font-semibold">
-          <span className="sr-only">{t("replies", { count: post.replyCount })}</span>
-          <span aria-hidden="true" className="contents">
-            {replies}
-          </span>
-        </p>
-      )}
+      <Speaker item={item} meta={meta} you={you} formerMember={formerMember} side={side} />
+      <div
+        className={`flex flex-col gap-3 rounded-[30px] px-5 pt-[18px] pb-1.5 ${
+          right ? "rounded-tr-[8px] bg-deep text-white" : "rounded-tl-[8px] bg-lilac text-tx"
+        }`}
+      >
+        <Body item={item} className={`${VOICE_TEXT[size]} ${clamp ? "line-clamp-6" : ""}`} />
+        {children}
+        <div className="-mt-2 flex items-center justify-between gap-3">{actions}</div>
+      </div>
     </article>
   );
 }
 
-/** A reply inside a thread. The author also sees their own unpublished replies, with a badge. */
-export async function ReplyRow({ reply, viewer }: { reply: FeedItem; viewer: Viewer }) {
+/** A published post in the feed (alternating sides) or at the top of a thread (right, larger). */
+export async function PostCard({
+  post,
+  viewer,
+  linkToThread,
+  side = "right",
+  delay = 0.2,
+}: {
+  post: FeedPost;
+  viewer: Viewer;
+  linkToThread: boolean;
+  side?: Side;
+  /** Seconds before it comes in. */
+  delay?: number;
+}) {
+  const { t, when } = await labels();
+  const isOwn = viewer.memberId !== null && post.authorId === viewer.memberId;
+  const meta = [when(post), post.tag && t(`tags.${post.tag}`), t(`langs.${post.lang}`)].filter(Boolean).join(" · ");
+  const deep = side === "right";
+  const tone = deep ? "deep" : "quiet";
+  const secondary = isOwn ? (
+    <DeleteButton postId={post.id} backToFeed={!linkToThread} tone={tone} />
+  ) : (
+    viewer.memberId && <ReportButton postId={post.id} tone={tone} />
+  );
+  const strong = `text-[13px] font-semibold ${deep ? "text-white" : "text-pd"}`;
+  const clamp = linkToThread && isLong(post.body);
+
+  return (
+    <Voice
+      item={post}
+      side={side}
+      size={linkToThread ? "feed" : "thread"}
+      meta={meta}
+      you={isOwn ? t("you") : null}
+      formerMember={t("formerMember")}
+      delay={delay}
+      clamp={clamp}
+      actions={
+        <>
+          {linkToThread ? (
+            <Link
+              href={`/space/${post.id}`}
+              transitionTypes={PUSH}
+              className={`inline-flex min-h-11 items-center no-underline ${strong}`}
+            >
+              {t("replyCount", { count: post.replyCount })}
+            </Link>
+          ) : (
+            <p className={`flex min-h-11 items-center ${strong}`}>{t("replies", { count: post.replyCount })}</p>
+          )}
+          {secondary}
+        </>
+      }
+    >
+      {clamp && (
+        <Link
+          href={`/space/${post.id}`}
+          transitionTypes={PUSH}
+          className={`-mt-1 inline-flex min-h-11 items-center gap-1 self-start text-[14px] font-semibold underline underline-offset-4 ${
+            deep ? "text-white" : "text-pd"
+          }`}
+        >
+          {t("readMore")}
+          <Icon name="arrow" size={16} />
+        </Link>
+      )}
+      {linkToThread && post.latestReply && (
+        <div className={`rounded-[18px] px-3.5 py-3 ${deep ? "bg-violet text-white" : "bg-paper text-tx"}`}>
+          <p className="text-[13px] leading-[1.45] font-semibold">
+            {post.latestReply.author?.alias ?? t("formerMember")} · {when(post.latestReply)}
+          </p>
+          <Body item={post.latestReply} className="mt-1 line-clamp-3 text-[14px] leading-[1.45]" />
+        </div>
+      )}
+    </Voice>
+  );
+}
+
+/** A reply inside a thread: a lilac voice on the left. The author also sees their own unpublished replies. */
+export async function ReplyRow({
+  reply,
+  viewer,
+  delay,
+  anchor,
+}: {
+  reply: FeedItem;
+  viewer: Viewer;
+  /** Seconds before it comes in. */
+  delay: number;
+  /** id for "More replies" to jump to. */
+  anchor?: string;
+}) {
   const { t, when } = await labels();
   const isOwn = viewer.memberId !== null && reply.authorId === viewer.memberId;
   const unpublished = reply.status !== "published";
 
   return (
-    <li className={`px-5 py-4 ${unpublished ? "bg-tint" : ""}`}>
-      <div className="flex items-start justify-between gap-2">
-        <AuthorLine
-          item={reply}
-          size={36}
-          meta={[when(reply), t(`langs.${reply.lang}`)].join(" · ")}
-          you={isOwn ? t("you") : null}
-          formerMember={t("formerMember")}
-        />
-        {unpublished && <Badge>{t(`status.${hiddenStatus(reply)}`)}</Badge>}
-      </div>
-      <Body item={reply} className="mt-2 pl-12 text-[16px]" />
-      {unpublished && (
-        <div className="pl-12">
-          <StatusDetails item={reply} />
-        </div>
-      )}
-      <div className="flex justify-end">
-        {isOwn ? <DeleteButton postId={reply.id} /> : viewer.memberId && <ReportButton postId={reply.id} />}
-      </div>
+    <li id={anchor} className="flex scroll-mt-24 flex-col">
+      <Voice
+        item={reply}
+        side="left"
+        size="feed"
+        meta={[when(reply), t(`langs.${reply.lang}`)].join(" · ")}
+        you={isOwn ? t("you") : null}
+        formerMember={t("formerMember")}
+        delay={delay}
+        actions={
+          <>
+            <span />
+            {isOwn ? <DeleteButton postId={reply.id} /> : viewer.memberId && <ReportButton postId={reply.id} />}
+          </>
+        }
+      >
+        {unpublished && (
+          <div className="flex flex-col items-start gap-1.5">
+            <StatusBadge>{t(`status.${hiddenStatus(reply)}`)}</StatusBadge>
+            <StatusDetails item={reply} />
+          </div>
+        )}
+      </Voice>
     </li>
   );
 }

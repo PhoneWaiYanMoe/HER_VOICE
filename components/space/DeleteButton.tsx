@@ -6,18 +6,17 @@ import { useTranslations } from "next-intl";
 import { deleteMyPost, type SpaceState } from "@/app/actions/space";
 import { Sheet } from "@/components/Sheet";
 import { FormMessage, buttonStyles } from "@/components/ui";
-import { MoreButton, type MoreTone } from "./ReportButton";
+import { actionStyle, type ActionTone } from "./ReportButton";
 
 /** SS-7: delete your own post or reply, after a confirmation. */
 export function DeleteButton({
   postId,
   backToFeed = false,
-  icon,
+  tone = "quiet",
 }: {
   postId: string;
   backToFeed?: boolean;
-  /** Show as the card's "⋯" button. */
-  icon?: MoreTone;
+  tone?: ActionTone;
 }) {
   const router = useRouter();
   const t = useTranslations("space");
@@ -37,24 +36,16 @@ export function DeleteButton({
 
   return (
     <>
-      {icon ? (
-        <MoreButton tone={icon} label={t("delete")} onClick={() => setOpen(true)} />
-      ) : (
-        <button
-          type="button"
-          onClick={() => setOpen(true)}
-          className="inline-flex min-h-11 items-center text-[13px] text-mu"
-        >
-          {t("delete")}
-        </button>
-      )}
+      <button type="button" onClick={() => setOpen(true)} className={actionStyle[tone]}>
+        {t("delete")}
+      </button>
       <Sheet open={open} onClose={() => setOpen(false)} title={t("deleteTitle")} closeLabel={tc("close")}>
         <form action={action} className="flex flex-col gap-4">
-          <p className="text-[14px] text-mu">{t("deleteLead")}</p>
+          <p className="text-[15px] text-mu">{t("deleteLead")}</p>
           <input type="hidden" name="postId" value={postId} />
           <FormMessage tone="error">{state.status === "error" && t(`errors.${state.error}`)}</FormMessage>
           <div className="flex gap-2">
-            <button type="button" onClick={() => setOpen(false)} className={`${buttonStyles.outline} flex-1`}>
+            <button type="button" onClick={() => setOpen(false)} className={`${buttonStyles.mist} flex-1`}>
               {t("cancel")}
             </button>
             <button type="submit" disabled={pending} className={`${buttonStyles.danger} flex-1`}>

@@ -36,7 +36,18 @@ export async function requireStaff(options: { admin?: boolean } = {}): Promise<S
   return staff;
 }
 
-export type StaffCounts = { queue: number; urgent: number; pending: number; hidden: number; appeals: number };
+export type StaffCounts = {
+  queue: number;
+  urgent: number;
+  pending: number;
+  hidden: number;
+  appeals: number;
+  /** When the oldest item in the queue arrived, or null when it is empty. */
+  oldest: string | null;
+};
+
+/** The queue page shows at most this many items (urgent first, then oldest). */
+export const QUEUE_LIMIT = 100;
 
 export async function getStaffCounts(): Promise<StaffCounts> {
   const supabase = await createSupabaseServerClient();
@@ -48,6 +59,7 @@ export async function getStaffCounts(): Promise<StaffCounts> {
     pending: c.pending ?? 0,
     hidden: c.hidden ?? 0,
     appeals: c.appeals ?? 0,
+    oldest: c.oldest ?? null,
   };
 }
 
@@ -86,7 +98,7 @@ export async function getQueue(tab: QueueTab): Promise<QueueItem[]> {
     .is("author_deleted_at", null)
     .order("urgent", { ascending: false })
     .order("created_at", { ascending: true })
-    .limit(100);
+    .limit(QUEUE_LIMIT);
   query = tab === "pending" || tab === "hidden" ? query.eq("status", tab) : query.in("status", ["pending", "hidden"]);
   if (tab === "urgent") query = query.eq("urgent", true);
 

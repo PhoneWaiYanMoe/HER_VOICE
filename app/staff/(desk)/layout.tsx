@@ -18,7 +18,7 @@ export default async function StaffLayout({ children }: { children: React.ReactN
     <div className="mx-auto flex min-h-dvh max-w-[1280px] flex-wrap">
       <aside className="flex max-w-[232px] flex-[1_1_200px] flex-col px-4 py-6 max-[640px]:max-w-none">
         <div className="flex items-center gap-2 px-4 pb-6">
-          <span className="font-brand text-[26px] text-pd italic">HerVoice</span>
+          <span className="font-brand text-[26px] font-bold text-pd">HerVoice</span>
           <Badge tone="chip">{t("badge")}</Badge>
         </div>
         <StaffNav

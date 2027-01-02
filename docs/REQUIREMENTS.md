@@ -96,7 +96,7 @@ IDs are referenced in the plan and the tests.
 - **INFO-4** These pages are linked from the footer, not the main navigation.
 
 ### 3.10 Demo support (DEMO)
-- **DEMO-1** A seed script loads about 15 fictional posts across all languages and tags, replies, 3 Support Hub entries and 3 Learn articles.
+- **DEMO-1** A seed script (`npm run db:seed`) loads 30 fictional posts across all languages and tags, 79 replies, 24 invented Support Hub entries and 14 Learn articles.
 - **DEMO-2** A reset script wipes community data and reseeds it.
 - **DEMO-3** A site-wide "Demo" banner can be turned on or off with an environment variable.
 - **DEMO-4** A demo moderator account for the live approval walkthrough.

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { createDoubleEscDetector, createShakeDetector, quickExit } from "@/lib/quick-exit";
 
 /**
@@ -11,13 +11,15 @@ import { createDoubleEscDetector, createShakeDetector, quickExit } from "@/lib/q
 export function QuickExitButton({
   label,
   ariaLabel,
-  onDeep = false,
+  dark = false,
 }: {
   label: string;
   ariaLabel: string;
-  /** Outlined white pill, for the deep violet Welcome header. */
-  onDeep?: boolean;
+  /** White text, for the night and deep violet pages. */
+  dark?: boolean;
 }) {
+  const buttonRef = useRef<HTMLButtonElement>(null);
+
   useEffect(() => {
     const onEscape = createDoubleEscDetector();
     const handler = (event: KeyboardEvent) => {
@@ -28,9 +30,30 @@ export function QuickExitButton({
       const a = event.acceleration;
       if (a && onShake(performance.now(), a.x ?? 0, a.y ?? 0, a.z ?? 0)) quickExit();
     };
+    // While one page moves over another (a view transition, under half a second)
+    // the browser sends taps past the moving page. A tap on Exit must still count.
+    const tapDuringTransition = (event: PointerEvent) => {
+      const box = buttonRef.current?.getBoundingClientRect();
+      const missed =
+        event.target === document.documentElement ||
+        event.target === document.body ||
+        (event.target instanceof HTMLElement && "appFrame" in event.target.dataset);
+      if (
+        box &&
+        missed &&
+        event.clientX >= box.left &&
+        event.clientX <= box.right &&
+        event.clientY >= box.top &&
+        event.clientY <= box.bottom
+      ) {
+        quickExit();
+      }
+    };
+    window.addEventListener("pointerdown", tapDuringTransition);
     window.addEventListener("keydown", handler);
     window.addEventListener("devicemotion", motion);
     return () => {
+      window.removeEventListener("pointerdown", tapDuringTransition);
       window.removeEventListener("keydown", handler);
       window.removeEventListener("devicemotion", motion);
     };
@@ -38,11 +61,12 @@ export function QuickExitButton({
 
   return (
     <button
+      ref={buttonRef}
       type="button"
       onClick={() => quickExit()}
       aria-label={ariaLabel}
-      className={`h-11 whitespace-nowrap rounded-full px-4 text-[13px] font-semibold ${
-        onDeep ? "border border-[#a98bcb] text-white" : "bg-tint text-pd"
+      className={`h-11 whitespace-nowrap rounded-full border-[1.5px] border-soft px-4 text-[13px] font-semibold transition-[scale] active:scale-95 ${
+        dark ? "text-white" : "text-pd"
       }`}
     >
       {label}

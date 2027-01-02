@@ -27,7 +27,16 @@
      white text, from the 2026-12-28 redesign. */
   --deep: #5c3585;
   --on-deep: #ffffff;
-  --on-deep-mu: #e3d8f1;
+  --on-deep-mu: #e4d8f1;
+  /* "Voices as light" (Figma, 2026-12-29): the bands of colour each screen is
+     built from, darkest to lightest. Bands keep their colour in dark mode;
+     only the light ones (lilac, mist, paper) turn dark. */
+  --night: #2b1245;
+  --violet: #8b5bbf;
+  --soft: #b9a0d6;
+  --lilac: #e4d8f1;
+  --mist: #f5f0fa;
+  --paper: #ffffff;
   color-scheme: light;
 }
 
@@ -51,6 +60,12 @@
   --on-p: #1a0b2a;
   --on-al: #2a0a08;
   --deep: #3d2a58;
+  --night: #120a1c;
+  --violet: #6a4896;
+  --soft: #4a3a60;
+  --lilac: #2a2236;
+  --mist: #1f1a27;
+  --paper: #15111b;
   color-scheme: dark;
 }
 
@@ -75,11 +90,20 @@
     --on-p: #1a0b2a;
     --on-al: #2a0a08;
     --deep: #3d2a58;
+    --night: #120a1c;
+    --violet: #6a4896;
+    --soft: #4a3a60;
+    --lilac: #2a2236;
+    --mist: #1f1a27;
+    --paper: #15111b;
     color-scheme: dark;
   }
 }
 
 @theme inline {
+  /* From here a screen has room for two columns beside the 220 px sidebar. */
+  --breakpoint-wide: 1100px;
+
   --color-p: var(--p);
   --color-pd: var(--pd);
   --color-p-soft: var(--p-soft);
@@ -102,9 +126,17 @@
   --color-deep: var(--deep);
   --color-on-deep: var(--on-deep);
   --color-on-deep-mu: var(--on-deep-mu);
+  --color-night: var(--night);
+  --color-violet: var(--violet);
+  --color-soft: var(--soft);
+  --color-lilac: var(--lilac);
+  --color-mist: var(--mist);
+  --color-paper: var(--paper);
 
-  --font-sans: var(--font-be-vietnam), var(--font-noto-myanmar), ui-sans-serif, system-ui, sans-serif;
-  --font-brand: var(--font-playfair), Georgia, serif;
+  --font-sans: var(--font-be-vietnam), var(--font-padauk), ui-sans-serif, system-ui, sans-serif;
+  /* Headings. Bricolage has no Burmese, so Burmese headings use Padauk. */
+  --font-display: var(--font-bricolage), var(--font-padauk), ui-sans-serif, system-ui, sans-serif;
+  --font-brand: var(--font-bricolage), ui-sans-serif, sans-serif;
   --radius-btn: 12px;
   --radius-panel: 20px;
   --radius-badge: 6px;
@@ -126,9 +158,12 @@ body {
   line-height: 1.8;
 }
 
-:focus-visible {
-  outline: 3px solid var(--p);
-  outline-offset: 2px;
+/* In the base layer, so a component can replace it with its own focus style. */
+@layer base {
+  :focus-visible {
+    outline: 3px solid var(--p);
+    outline-offset: 2px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -143,40 +178,306 @@ body {
   }
 }
 
-/* Welcome has no tab bar (2026-12-28 design). The page marks itself, so the
-   layout doesn't need to know who is signed in. */
-body:has([data-no-main-nav]) [data-main-nav] {
-  display: none;
-}
-body:has([data-no-main-nav]) [data-app-frame] {
-  padding: 0;
-}
-
 /* ---------------------------------------------------------------------------
-   Motion (2026-12-29). CSS only, so it needs no script and keeps the CSP
-   strict. Everything is switched off by the prefers-reduced-motion block
-   above. Stagger a list with style={{ "--i": index }}.
+   Motion. The timings are the Figma timelines' own ("Voices as light").
+   CSS only, so it adds no library and keeps the CSP strict. Everything is
+   switched off by the prefers-reduced-motion block above. Entrances use
+   `backwards`, so once finished they leave no stacking context behind.
    ------------------------------------------------------------------------- */
-@keyframes hv-rise {
-  from {
-    opacity: 0;
-    transform: translateY(16px);
+:root {
+  --ease-fade: cubic-bezier(0, 0, 0.58, 1);
+  --ease-in-out: cubic-bezier(0.42, 0, 0.58, 1);
+  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --spring: cubic-bezier(0.3, 1.25, 0.5, 1);
+}
+/* The design's spring (stiffness 100, damping 15, mass 1): about 3% past, then back. */
+@supports (animation-timing-function: linear(0, 1)) {
+  :root {
+    --spring: linear(
+      0,
+      0.0275,
+      0.0969,
+      0.1914,
+      0.2982,
+      0.4081,
+      0.5143,
+      0.6124,
+      0.7,
+      0.7757,
+      0.8394,
+      0.8915,
+      0.9329,
+      0.9649,
+      0.9886,
+      1.0056,
+      1.0169,
+      1.0239,
+      1.0274,
+      1.0284,
+      1.0276,
+      1.0256,
+      1.0229,
+      1.0199,
+      1.0168,
+      1.0138,
+      1.011,
+      1.0085,
+      1.0064,
+      1.0046,
+      1.0031,
+      1.0019,
+      1.001,
+      1.0003,
+      0.9998,
+      0.9995,
+      0.9993,
+      0.9992,
+      0.9992,
+      0.9992,
+      1
+    );
   }
 }
+
+/* Entrances: lib/motion.ts enter() sets the variables. Names start with
+   hv-in- so MotionStage can hold the ones below the fold. */
+@keyframes hv-in-fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes hv-in-move {
+  from {
+    transform: translate(var(--in-x, 0px), var(--in-y, 24px)) scale(var(--in-scale, 1));
+  }
+}
+@utility enter {
+  animation:
+    hv-in-fade var(--in-fade, 0.4s) var(--ease-fade) var(--in-delay, 0s) backwards,
+    hv-in-move var(--in-move, 0.7s) var(--in-ease, var(--ease-expo)) var(--in-delay, 0s) backwards;
+}
+@utility enter-move {
+  animation: hv-in-move var(--in-move, 0.7s) var(--in-ease, var(--ease-expo)) var(--in-delay, 0s) backwards;
+}
+/* Headlines: words or letters rise into focus one after another (Headline). */
+@keyframes hv-in-text {
+  from {
+    opacity: 0;
+    transform: translateY(var(--hl-rise, 36px));
+    filter: blur(var(--hl-blur, 0px));
+  }
+}
+@utility enter-text {
+  animation: hv-in-text var(--hl-each, 0.5s) var(--ease-fade) var(--hl-delay, 0s) backwards;
+}
+
+/* A simple list: style={{ "--i": index }} staggers it. */
+@keyframes hv-in-rise {
+  from {
+    transform: translateY(24px);
+  }
+}
+@utility animate-rise {
+  animation:
+    hv-in-fade 0.4s var(--ease-fade) calc(var(--i, 0) * 70ms) backwards,
+    hv-in-rise 0.7s var(--ease-expo) calc(var(--i, 0) * 70ms) backwards;
+}
 @keyframes hv-pop {
-  0% {
+  from {
     opacity: 0;
     transform: scale(0.7);
   }
-  60% {
-    transform: scale(1.05);
+}
+@utility animate-pop {
+  animation: hv-pop 0.6s var(--spring) calc(var(--i, 0) * 50ms) backwards;
+}
+
+/* Waves drift sideways by exactly one wavelength, so the loop is seamless. */
+@keyframes hv-drift {
+  to {
+    transform: translateX(calc(var(--wave, 195px) * -1));
   }
 }
-/* Downwards: the friends stand on the bottom edge, which clips them. */
-@keyframes hv-float {
-  50% {
-    transform: translateY(6px);
+@utility animate-drift {
+  animation: hv-drift var(--drift, 5s) linear infinite;
+}
+@utility animate-drift-back {
+  animation: hv-drift var(--drift, 5s) linear infinite reverse;
+}
+
+/* A thread is drawn from left to right as if by hand. */
+@keyframes hv-in-draw {
+  from {
+    clip-path: inset(0 100% 0 0);
   }
+  to {
+    clip-path: inset(0);
+  }
+}
+@utility animate-draw {
+  animation: hv-in-draw var(--draw, 1.2s) cubic-bezier(0.42, 0, 1, 1) var(--draw-delay, 0.8s) backwards;
+}
+/* "Clear your traces": the line is drawn, wiped away behind itself, and comes back. */
+@keyframes hv-trace {
+  0%,
+  12% {
+    clip-path: inset(0);
+  }
+  36%,
+  40% {
+    clip-path: inset(0 0 0 98%);
+  }
+  54%,
+  100% {
+    clip-path: inset(0);
+  }
+}
+@utility animate-trace {
+  animation:
+    hv-in-draw 1.2s var(--ease-in-out) 1s backwards,
+    hv-trace 5s var(--ease-in-out) 2.2s infinite;
+}
+/* SVG paths with pathLength set: --len is the whole path, --seen how much is drawn. */
+@keyframes hv-stroke {
+  from {
+    stroke-dashoffset: var(--len, 1);
+  }
+  to {
+    stroke-dashoffset: calc(var(--len, 1) - var(--seen, var(--len, 1)));
+  }
+}
+@utility animate-stroke {
+  animation: hv-stroke var(--draw, 1.4s) var(--ease-in-out) var(--draw-delay, 0s) backwards;
+}
+/* Rings with 12 waves: a twelfth of a turn is a seamless loop. */
+@keyframes hv-turn {
+  to {
+    transform: rotate(30deg);
+  }
+}
+@utility animate-turn {
+  transform-box: view-box;
+  transform-origin: center;
+  animation: hv-turn 5s linear infinite;
+}
+
+/* New post: three voices swell and settle, each in its own rhythm. */
+@keyframes hv-voice-gold {
+  0%,
+  100% {
+    transform: scaleY(1);
+  }
+  13.3% {
+    transform: scaleY(0.5);
+  }
+  26.7% {
+    transform: scaleY(1.15);
+  }
+  40% {
+    transform: scaleY(0.6);
+  }
+  53.3% {
+    transform: scaleY(1);
+  }
+  73.3% {
+    transform: scaleY(0.3);
+  }
+}
+@keyframes hv-voice-soft {
+  0%,
+  100% {
+    transform: scaleY(1);
+  }
+  13.3% {
+    transform: scaleY(0.6);
+  }
+  26.7% {
+    transform: scaleY(0.9);
+  }
+  40% {
+    transform: scaleY(0.7);
+  }
+  53.3% {
+    transform: scaleY(0.8);
+  }
+  73.3% {
+    transform: scaleY(0.3);
+  }
+}
+@keyframes hv-voice-lilac {
+  0%,
+  100% {
+    transform: scaleY(0.7);
+  }
+  13.3% {
+    transform: scaleY(1.1);
+  }
+  26.7% {
+    transform: scaleY(0.6);
+  }
+  40% {
+    transform: scaleY(1);
+  }
+  53.3% {
+    transform: scaleY(0.7);
+  }
+  73.3% {
+    transform: scaleY(0.3);
+  }
+}
+@keyframes hv-voice-in {
+  from {
+    transform: scaleY(0.12);
+  }
+}
+@utility animate-voice-gold {
+  animation:
+    hv-voice-in 0.5s var(--ease-in-out),
+    hv-voice-gold 4.5s var(--ease-in-out) 0.5s infinite;
+}
+@utility animate-voice-soft {
+  animation:
+    hv-voice-in 0.5s var(--ease-in-out),
+    hv-voice-soft 4.5s var(--ease-in-out) 0.5s infinite;
+}
+@utility animate-voice-lilac {
+  animation:
+    hv-voice-in 0.5s var(--ease-in-out),
+    hv-voice-lilac 4.5s var(--ease-in-out) 0.5s infinite;
+}
+
+/* Linh and Mya spring up from behind the waves, then bob (Home). */
+@keyframes hv-bob-linh {
+  0%,
+  56%,
+  100% {
+    transform: translateY(0);
+  }
+  27.5% {
+    transform: translateY(-6px);
+  }
+  78% {
+    transform: translateY(-4px);
+  }
+}
+@keyframes hv-bob-mya {
+  0%,
+  61%,
+  100% {
+    transform: translateY(0);
+  }
+  31% {
+    transform: translateY(-6px);
+  }
+  81.6% {
+    transform: translateY(-4px);
+  }
+}
+@utility animate-bob-linh {
+  animation: hv-bob-linh 4.55s var(--ease-in-out) 1.45s infinite;
+}
+@utility animate-bob-mya {
+  animation: hv-bob-mya 4.35s var(--ease-in-out) 1.65s infinite;
 }
 @keyframes hv-blink {
   0%,
@@ -188,15 +489,39 @@ body:has([data-no-main-nav]) [data-app-frame] {
     transform: scaleY(0.1);
   }
 }
-@keyframes hv-nudge {
-  50% {
-    transform: translateX(4px);
+@utility animate-blink {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: hv-blink 4.5s ease-in-out infinite;
+}
+/* "Call hotline" breathes, so the eye finds it. */
+@keyframes hv-call {
+  0%,
+  18%,
+  32%,
+  50%,
+  100% {
+    transform: scale(1);
+  }
+  6%,
+  38% {
+    transform: scale(1.04);
   }
 }
+@utility animate-call {
+  animation: hv-call 5s var(--ease-in-out) 2s infinite;
+}
+
+/* Sheets and Emergency slide up; New post drops in from the top. The backdrop fades in. */
 @keyframes hv-sheet {
   from {
     opacity: 0;
     transform: translateY(48px);
+  }
+}
+@keyframes hv-drop {
+  from {
+    transform: translateY(-100%);
   }
 }
 @keyframes hv-fade {
@@ -204,54 +529,68 @@ body:has([data-no-main-nav]) [data-app-frame] {
     opacity: 0;
   }
 }
-@keyframes hv-word {
-  from {
-    opacity: 0;
-    transform: translateY(10px);
-    filter: blur(6px);
-  }
-}
-
-@utility animate-rise {
-  animation: hv-rise 0.55s cubic-bezier(0.2, 0.7, 0.2, 1) both;
-  animation-delay: calc(var(--i, 0) * 70ms);
-}
-@utility animate-pop {
-  animation: hv-pop 0.45s cubic-bezier(0.3, 1.4, 0.5, 1) both;
-  animation-delay: calc(var(--i, 0) * 50ms);
-}
-@utility animate-word {
-  animation: hv-word 0.5s ease-out both;
-  animation-delay: calc(var(--i, 0) * 160ms + 150ms);
-}
-@utility animate-sheet {
-  animation: hv-sheet 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) 0.25s both;
-}
-@utility animate-fade {
-  animation: hv-fade 0.3s ease-out both;
-}
-@utility animate-nudge {
-  animation: hv-nudge 2.4s ease-in-out infinite;
-}
-/* SVG groups: move around their own box, not the canvas origin. */
-@utility animate-float {
-  transform-box: fill-box;
-  animation: hv-float 5s ease-in-out infinite;
-}
-@utility animate-blink {
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: hv-blink 4.5s ease-in-out infinite;
-}
-
-/* Sheets and the Emergency dialog slide up; the backdrop fades in. */
 dialog[open] {
-  animation: hv-sheet 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+  animation: hv-sheet 0.35s var(--ease-expo);
+}
+dialog[open][data-drop] {
+  animation: hv-drop 0.5s var(--spring);
 }
 dialog[open]::backdrop {
   animation: hv-fade 0.3s ease-out;
 }
 /* Opened rows (Find help, Me pickers) ease their content in. */
+@keyframes hv-open {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
 details[open] > :not(summary) {
-  animation: hv-rise 0.3s ease-out;
+  animation: hv-open 0.3s ease-out;
+}
+
+/* Page changes (components/Page.tsx): a dissolve between tabs, a push from the
+   right when going a level deeper. The tab bar stays where it is. */
+@keyframes hv-push-in {
+  from {
+    transform: translateX(100%);
+  }
+}
+@keyframes hv-push-out {
+  to {
+    transform: translateX(-100%);
+  }
+}
+::view-transition {
+  /* Taps reach the live page; QuickExitButton covers the page being moved. */
+  pointer-events: none;
+}
+::view-transition-old(.dissolve) {
+  animation: none;
+}
+::view-transition-new(.dissolve) {
+  animation: hv-fade 0.3s ease-out both;
+}
+::view-transition-old(.push) {
+  animation: hv-push-out 0.45s var(--ease-in-out) both;
+}
+::view-transition-new(.push) {
+  animation: hv-push-in 0.45s var(--ease-in-out) both;
+}
+::view-transition-group(main-nav) {
+  z-index: 100;
+  animation: none;
+}
+::view-transition-old(main-nav) {
+  display: none;
+}
+::view-transition-new(main-nav) {
+  animation: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
 }

@@ -16,9 +16,10 @@
     "label": "Chính",
     "home": "Trang chủ",
     "space": "SafeSpace",
-    "hub": "Trợ giúp",
+    "hub": "Hỗ trợ",
     "learn": "Học hỏi",
-    "me": "Tôi"
+    "me": "Tôi",
+    "backToTop": "Lên đầu trang"
   },
   "home": {
     "title": "Lên tiếng. Kết nối. An toàn.",
@@ -173,10 +174,23 @@
         "overturned": "Đã xem xét · bài của bạn đã được khôi phục"
       }
     },
-    "share": "Chia sẻ"
+    "share": "Chia sẻ",
+    "moreReplies": "Xem thêm trả lời",
+    "showingReplies": "Đang hiện {shown} trên {total} trả lời",
+    "readMore": "Đọc tiếp",
+    "olderNote": "Bạn đang xem các bài cũ hơn.",
+    "backToNewest": "Về bài mới nhất",
+    "day": {
+      "today": "Hôm nay",
+      "yesterday": "Hôm qua",
+      "week": "Trong tuần này",
+      "earlier": "Cũ hơn"
+    },
+    "jumpToReply": "Viết trả lời",
+    "repliesOldestFirst": "Trả lời, cũ nhất trước"
   },
   "hub": {
-    "title": "Tìm trợ giúp",
+    "title": "Trung tâm hỗ trợ",
     "sub": "Các tổ chức tại Việt Nam bạn có thể liên hệ.",
     "searchLabel": "Tìm dịch vụ",
     "searchPlaceholder": "Tìm dịch vụ…",
@@ -200,7 +214,14 @@
     "legendLabel": "Ý nghĩa các nhãn",
     "legendListed": "Đã liệt kê: chỉ dựa trên thông tin công khai.",
     "legendContacted": "Đã liên hệ: chúng tôi đã liên lạc và đang chờ phản hồi.",
-    "legendVerified": "Đối tác đã xác minh: tổ chức đã xác nhận thông tin với chúng tôi."
+    "legendVerified": "Đối tác đã xác minh: tổ chức đã xác nhận thông tin với chúng tôi.",
+    "more": "Xem thêm dịch vụ",
+    "showing": "Đang hiện {shown} trên {total}",
+    "allCities": "Mọi thành phố",
+    "cityLabel": "Lọc theo thành phố",
+    "details": "Chi tiết",
+    "less": "Thu gọn",
+    "callName": "Gọi {name}"
   },
   "learn": {
     "title": "Học hỏi",
@@ -215,7 +236,18 @@
       "category": "An toàn thiết bị",
       "title": "Xoá dấu vết",
       "body": "Nếu có người khác kiểm tra điện thoại hoặc máy tính của bạn, các bước dưới đây giúp việc bạn vào HerVoice khó bị phát hiện hơn. Không bước nào gỡ được phần mềm theo dõi. Nếu bạn nghĩ điện thoại đang bị theo dõi, hãy dùng một thiết bị họ không đụng tới được, như điện thoại của bạn bè hoặc máy tính ở thư viện.\n\n## Dùng chế độ duyệt riêng tư\n\n- Chrome: bấm ⋮, rồi chọn Thẻ ẩn danh mới.\n- Safari trên iPhone: bấm nút thẻ, rồi chọn Riêng tư.\n- Thẻ riêng tư không lưu lịch sử hay cookie sau khi đóng. Mỗi lần vào, bạn sẽ cần cụm từ khôi phục.\n\n## Xoá lịch sử trong Chrome\n\n- Android: bấm ⋮ › Lịch sử › Xoá dữ liệu duyệt web. Chọn khoảng thời gian, đánh dấu Lịch sử duyệt web và Cookie và dữ liệu trang web, rồi bấm Xoá dữ liệu.\n- Máy tính: nhấn Ctrl+H (Cmd+Y trên Mac), rồi chọn Xoá dữ liệu duyệt web.\n- Chỉ xoá trang này: mở Lịch sử, tìm HerVoice và xoá các mục đó.\n\n## Xoá lịch sử trong Safari trên iPhone\n\n- Mở Cài đặt › Ứng dụng › Safari › Xoá lịch sử và dữ liệu trang web. Trên iPhone đời cũ: Cài đặt › Safari.\n- Chỉ xoá trang này: trong Safari, bấm biểu tượng quyển sách › Lịch sử, rồi vuốt sang trái trên các mục.\n\n## Những chỗ khác cần kiểm tra\n\n- Dấu trang, đường dẫn đã lưu và biểu tượng trên màn hình chính. HerVoice khi cài đặt sẽ hiện tên \"Notes\" trừ khi bạn đổi.\n- Bàn phím có thể gợi ý những từ bạn đã gõ ở đây. Bạn có thể đặt lại từ đã học trong cài đặt bàn phím.\n- Ảnh chụp màn hình và tệp đã tải.\n- Tài khoản Google hoặc Apple đang đăng nhập có thể đồng bộ lịch sử sang thiết bị khác.\n\n## Trước khi đặt điện thoại xuống\n\nĐăng xuất trong mục Tôi nếu dùng chung điện thoại. Nếu có người đến gần, bấm Thoát hoặc nhấn Esc hai lần."
-    }
+    },
+    "allTitle": "Tất cả hướng dẫn",
+    "searchLabel": "Tìm hướng dẫn",
+    "searchPlaceholder": "Tìm hướng dẫn…",
+    "search": "Tìm",
+    "filterLabel": "Lọc theo chủ đề",
+    "all": "Tất cả",
+    "results": "{count} hướng dẫn",
+    "clear": "Xoá tìm kiếm",
+    "noMatch": "Không có hướng dẫn phù hợp. Hãy thử từ hoặc chủ đề khác.",
+    "showing": "Đang hiện {shown} trên {total}",
+    "more": "Xem thêm hướng dẫn"
   },
   "me": {
     "title": "Tôi",
@@ -243,9 +275,9 @@
     "tryIt": "Thử ngay",
     "shakeEnable": "Bật lắc để thoát",
     "shakeOn": "Đã bật lắc để thoát",
-    "disguise": "Ngụy trang thẻ thành \"Ghi chú\"",
+    "disguise": "Ngụy trang thẻ trình duyệt",
     "disguiseDesc": "Thẻ hiện \"Ghi chú\" với biểu tượng đơn giản",
-    "autolock": "Khoá sau 5 phút",
+    "autolock": "Tự khoá sau 5 phút",
     "autolockDesc": "Hiện màn hình trống khi không dùng",
     "appIcon": "Ứng dụng đã cài",
     "appIconDesc": "Tên và biểu tượng trên màn hình chính",
@@ -253,7 +285,7 @@
     "appIconBranded": "HerVoice",
     "safetyNote": "Thoát nhanh rời trang ngay lập tức và không thể quay lại bằng nút Back. Nó không xoá được lịch sử trình duyệt hay chặn phần mềm theo dõi.",
     "tracesLink": "Cách xoá dấu vết",
-    "country": "Số khẩn cấp",
+    "country": "Số khẩn cấp cho",
     "countryDesc": "Nơi bạn đang ở, không phải ngôn ngữ của bạn",
     "account": "Tài khoản",
     "deleteAccount": "Xoá tài khoản",
@@ -267,7 +299,8 @@
     "deleting": "Đang xoá…",
     "errorWrong": "Đó không phải cụm từ khôi phục của tài khoản này.",
     "errorStaff": "Tài khoản nhân viên do quản trị viên xoá.",
-    "clearTraces": "Xoá dấu vết của tôi"
+    "clearTraces": "Xoá dấu vết của tôi",
+    "savedShowAll": "Xem tất cả {count} mục đã lưu"
   },
   "identity": {
     "step": "Bước {n}/2",
@@ -290,8 +323,8 @@
     "hiddenWord": "Đã ẩn",
     "warningStrong": "Hãy ghi lại hoặc ghi nhớ.",
     "warning": "Chúng tôi không thể khôi phục giúp bạn. Đừng lưu ở nơi người kiểm tra điện thoại của bạn có thể tìm thấy.",
-    "kept": "Tôi đã cất chúng ở nơi an toàn",
-    "enter": "Vào HerVoice",
+    "kept": "Tôi đã cất cụm từ ở nơi an toàn",
+    "enter": "Vào SafeSpace",
     "whyTitle": "Vì sao không cần email?",
     "whyBody": "Ngay cả khi cơ sở dữ liệu bị lộ, không có gì trong đó nhận diện được bạn. Cụm từ chỉ được lưu dưới dạng mã băm, giống như mật khẩu.",
     "alreadyIn": "Bạn đang đăng nhập với tên {alias}.",
@@ -407,7 +440,9 @@
       "strikeHint3": "Cảnh cáo lần 3 khoá biệt danh này.",
       "suspend": "Khoá biệt danh ngay",
       "suspendNote": "Chỉ dùng cho vi phạm nghiêm trọng. Lý do (không ghi thông tin cá nhân)",
-      "done": "Xong."
+      "done": "Xong.",
+      "oldest": "Chờ lâu nhất: {age}",
+      "limited": "đang hiện {count} mục đầu"
     },
     "appeals": {
       "title": "Khiếu nại",

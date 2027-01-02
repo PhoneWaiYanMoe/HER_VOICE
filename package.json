@@ -14,7 +14,8 @@
     "db:push": "supabase db push",
     "db:types": "supabase gen types typescript --remote --schema public > lib/supabase/database.types.ts && prettier --write lib/supabase/database.types.ts",
     "test:rls": "node scripts/vitest.mjs run --config vitest.rls.config.mts",
-    "staff:create": "node scripts/create-staff.mjs"
+    "staff:create": "node scripts/create-staff.mjs",
+    "db:seed": "node scripts/seed.mjs"
   },
   "dependencies": {
     "@scure/bip39": "^2.5.0",

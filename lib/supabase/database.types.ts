@@ -89,6 +89,7 @@ export type Database = {
           id: string;
           published: boolean;
           read_minutes: number;
+          search_text: string | null;
           slug: string;
           sort_order: number;
           title: NonNullable<Json>;
@@ -102,6 +103,7 @@ export type Database = {
           id?: string;
           published?: boolean;
           read_minutes?: number;
+          search_text?: never;
           slug: string;
           sort_order?: number;
           title?: NonNullable<Json>;
@@ -114,6 +116,7 @@ export type Database = {
           id?: string;
           published?: boolean;
           read_minutes?: number;
+          search_text?: never;
           slug?: string;
           sort_order?: number;
           title?: NonNullable<Json>;
@@ -197,6 +200,7 @@ export type Database = {
           name: string;
           phone: string | null;
           published: boolean;
+          search_text: string | null;
           sort_order: number;
           updated_at: string;
           verification: Database["public"]["Enums"]["verification"];
@@ -213,6 +217,7 @@ export type Database = {
           name: string;
           phone?: string | null;
           published?: boolean;
+          search_text?: never;
           sort_order?: number;
           updated_at?: string;
           verification?: Database["public"]["Enums"]["verification"];
@@ -228,6 +233,7 @@ export type Database = {
           name?: string;
           phone?: string | null;
           published?: boolean;
+          search_text?: never;
           sort_order?: number;
           updated_at?: string;
           verification?: Database["public"]["Enums"]["verification"];
@@ -516,6 +522,10 @@ export type Database = {
         Args: { p_member: string; p_reason: string };
         Returns: undefined;
       };
+      article_search_text: {
+        Args: { category: Json; title: Json };
+        Returns: string;
+      };
       audit: {
         Args: {
           p_action: string;
@@ -527,6 +537,7 @@ export type Database = {
       };
       delete_account: { Args: { p_keep_posts?: boolean }; Returns: undefined };
       delete_my_post: { Args: { p_post_id: string }; Returns: undefined };
+      fold: { Args: { t: string }; Returns: string };
       is_admin: { Args: Record<PropertyKey, never>; Returns: boolean };
       is_staff: { Args: Record<PropertyKey, never>; Returns: boolean };
       matches_danger_phrase: { Args: { p_body: string }; Returns: boolean };
@@ -556,6 +567,15 @@ export type Database = {
       mod_unsuspend: {
         Args: { p_member: string; p_reason?: string };
         Returns: undefined;
+      };
+      org_search_text: {
+        Args: {
+          categories: string[];
+          city: string;
+          description: Json;
+          name: string;
+        };
+        Returns: string;
       };
       post_for_decision: {
         Args: {
@@ -593,6 +613,14 @@ export type Database = {
       rate_limit: {
         Args: { p_default: number; p_name: string };
         Returns: number;
+      };
+      reply_stats: {
+        Args: { post_ids: string[] };
+        Returns: {
+          latest_id: string;
+          post_id: string;
+          reply_count: number;
+        }[];
       };
       require_admin: { Args: Record<PropertyKey, never>; Returns: undefined };
       require_staff: { Args: Record<PropertyKey, never>; Returns: undefined };

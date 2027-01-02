@@ -30,7 +30,7 @@ export function DeleteAccount({ labels }: { labels: Labels }) {
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="inline-flex h-11 items-center justify-center px-2 text-[14px] font-semibold text-al"
+        className="inline-flex h-[50px] flex-1 items-center justify-center rounded-full bg-paper px-5 text-[15px] font-semibold text-[#b3261e] transition-[scale] active:scale-[.97]"
       >
         {labels.button}
       </button>
@@ -47,7 +47,7 @@ export function DeleteAccount({ labels }: { labels: Labels }) {
               autoCorrect="off"
               spellCheck={false}
               maxLength={200}
-              className="h-12 rounded-btn border border-bd-strong bg-bg px-3.5 text-tx outline-none focus:border-p"
+              className="h-14 rounded-[22px] border-[1.5px] border-soft bg-paper px-5 text-[17px] text-tx outline-none focus:border-p"
             />
           </label>
           <fieldset className="flex flex-col gap-1">
@@ -63,7 +63,7 @@ export function DeleteAccount({ labels }: { labels: Labels }) {
           </fieldset>
           <FormMessage tone="error">{state.status === "error" ? labels.errors[state.error] : undefined}</FormMessage>
           <div className="flex gap-2">
-            <button type="button" onClick={() => setOpen(false)} className={`${buttonStyles.outline} flex-1`}>
+            <button type="button" onClick={() => setOpen(false)} className={`${buttonStyles.mist} flex-1`}>
               {labels.cancel}
             </button>
             <button type="submit" disabled={pending} className={`${buttonStyles.danger} flex-1`}>

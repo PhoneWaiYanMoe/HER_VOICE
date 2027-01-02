@@ -35,7 +35,7 @@ export function QuickExitControls({
       <button
         type="button"
         onClick={() => quickExit()}
-        className="h-10 rounded-full bg-bg px-4 text-[13px] font-semibold whitespace-nowrap text-pd"
+        className="h-[42px] rounded-full bg-lilac px-4 text-[13px] font-semibold whitespace-nowrap text-pd transition-[scale] active:scale-95"
       >
         {tryLabel}
       </button>
